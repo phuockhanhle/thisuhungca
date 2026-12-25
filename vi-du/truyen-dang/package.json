@@ -1,0 +1,17 @@
+{
+  "name": "truyen-dang",
+  "private": true,
+  "engines": { "node": ">=22.19" },
+  "scripts": {
+    "chuan-bi": "mkdir -p lib assets/fonts && cp node_modules/gsap/dist/gsap.min.js node_modules/three/build/three.module.js node_modules/three/build/three.core.js lib/ && python3 fonts.py && python3 hinh.py && python3 dung.py",
+    "tieng": "python3 mix.py"
+  },
+  "dependencies": {
+    "@fontsource/bona-nova-sc": "5.3.1",
+    "@fontsource/cormorant-garamond": "5.3.1",
+    "@fontsource/lxgw-wenkai-tc": "5.3.2",
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.71",
+    "three": "0.188.0"
+  }
+}
