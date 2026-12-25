@@ -7,3 +7,8 @@ Kịch bản và tư liệu cho các video về lịch sử và thần thoại V
 - [Backlog kênh](BACKLOG.md) (ý tưởng xếp theo ưu tiên, lịch đề xuất, việc cần nghiên cứu)
 - [Lĩnh Nam chích quái: 22 kịch bản video](linh-nam-chich-quai/22-kich-ban.md) (dàn ý, phần sử liệu chưa kiểm chứng)
 - [Lĩnh Nam chích quái: 22 kịch bản TikTok](linh-nam-chich-quai/22-kich-ban-tiktok.md) (lời dẫn, chữ trên màn hình và hình cho từng cảnh)
+
+## Cách làm video
+
+- [Skill dựng video thơ sử thi](.claude/skills/video-tho-su-thi/SKILL.md) (quy trình, kỹ thuật cảnh, âm thanh, lỗi cần tránh, cách nối với OpenMontage). Claude Code tự nhận khi mở repo này.
+- [Mã nguồn mẫu: Đề vách núi Truyền Đăng](vi-du/truyen-dang/README.md) (bản nháp 1, kèm danh sách điểm cần sửa)

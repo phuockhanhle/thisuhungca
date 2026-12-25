@@ -1,0 +1,11 @@
+node_modules/
+.hyperframes/
+snapshots/
+assets/
+src/
+lib/three.*.js
+lib/gsap.min.js
+fonts.css
+*.mp4
+soat.jpg
+index.html
