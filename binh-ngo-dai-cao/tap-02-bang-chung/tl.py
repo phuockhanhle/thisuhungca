@@ -1,5 +1,6 @@
 from moc import *
 
+BAI = dict(ten='Bình Ngô đại cáo', tac_gia='Nguyễn Trãi', dich='Bản dịch Ngô Tất Tố')
 FPS = 30; DUR = 94.0
 # mỗi đoạn: (giây đầu, giây cuối trong file giọng, giây đặt vào phim)
 ST = [(0,2.8,8.4),(2.9,5.88,11.3),(6.0,6.97,14.5),(7.05,9.38,15.7),(9.45,11.88,18.1),(12.05,14.42,20.7),(14.48,16.88,23.3),(17.03,18.72,26.0),(18.73,20.24,27.8)]
