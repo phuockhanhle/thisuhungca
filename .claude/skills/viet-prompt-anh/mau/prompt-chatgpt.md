@@ -10,7 +10,7 @@ TẬP: <tên tập>
 SỐ ẢNH: <n>. Mỗi ảnh là một file riêng. Không ghép nhiều cảnh vào một ảnh.
 
 === PHONG CÁCH CHUNG (áp cho mọi ảnh) ===
-Vertical 9:16 ink wash painting on aged warm parchment, sepia and black ink, expressive dry brushwork with fine detail, single accent colour faded brick red, soft mist between layers, clear foreground, midground and background.
+Vertical 9:16 ink wash painting on aged warm parchment, sepia and black ink, bold expressive dry brushwork with visible bristle streaks and deep pooled black ink, crisp edges, no uniform fine grain or canvas texture, single accent colour faded brick red, soft mist between layers, clear foreground, midground and background.
 Nếu tôi có đính kèm ảnh mẫu: lấy đúng nét vẽ, màu và chất giấy của ảnh đó, không chép bố cục.
 
 === LỖI LOẠI NGAY (có một lỗi là phải vẽ lại) ===

@@ -1,6 +1,8 @@
-# Tập 2: Bắt hay giết?
+# Tập phụ: Bắt hay giết?
 
-Mã BN05 trong [backlog](../BACKLOG.md). Bản nháp, chưa thu tiếng.
+Mã BN05 trong [backlog](../BACKLOG.md). **Đã dựng xong**, 88,4 giây, nhưng không nằm trong mạch chính: tập 2 chính thức là [bốn cái tên làm bằng chứng](../tap-02-bang-chung/kich-ban.md). Có thể đăng riêng. Lời móc cuối phim đang dẫn sang chuyện 500 chiếc thuyền (BN23), nên đăng ngay trước tập đó hoặc sửa lại đoạn kết.
+
+Lấy lại giọng: ElevenLabs, flow `HJMKJevGtP0uRclMXpbw`, thơ `NsfR2HoXnQPy8DVnesJY`, bình `bl82pVUsIf2FJknFm64M`.
 
 **Ý chính:** Hai câu thơ kể ngược với sử: người "bị bắt" thật ra bị chém, người "bị giết" thật ra bị bắt.
 

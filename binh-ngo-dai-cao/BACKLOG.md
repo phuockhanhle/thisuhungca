@@ -19,22 +19,26 @@ Mỗi tập chỉ một chữ. Hai chữ hay thì làm hai tập.
 - 🔎 viết theo trí nhớ, **phải tra trước khi viết kịch bản**.
 - 💭 cách hiểu của mình. Lên phim phải nói "có thể", "nhiều người cho rằng", không nói như sự thật.
 
-## Mùa 1: 10 tập, xếp theo thứ tự đăng
+## Mùa 1: 11 tập, xếp theo thứ tự đăng
+
+Thứ tự này chốt lại ngày 26/12/2026. Ba tập đầu là một mạch hỏi và đáp, các tập sau đi theo bài cáo.
 
 | Tập | Mã | Chữ | Điều bất ngờ | Trạng thái |
 | --- | --- | --- | --- | --- |
-| 1 | BN04 | 帝 đế | Không nói "hùng cứ", nói "xưng đế" | **Đã dựng xong** |
-| 2 | BN05 | 擒 / 殪 bắt / giết | Hai câu thơ chép ngược với sử | [Có kịch bản và prompt ảnh](tap-02-toa-do-o-ma/kich-ban.md) |
-| 3 | BN23 | 不殺 bất sát | Vì sao giặc được cấp 500 thuyền mà vẫn run | Đủ nguồn chính |
-| 4 | BN09 | 竹 trúc | Câu chửi giặc Minh vốn dùng để chửi một hoàng đế Trung Hoa | Đủ nguồn chính |
+| 1 | BN04 | 帝 đế | Không nói "hùng cứ", nói "xưng đế" | **Đã dựng xong** · [thư mục](tap-01-chu-de/kich-ban.md) |
+| 2 | BN15 | 故 cho nên | Dựa vào đâu mà dám xưng đế: bốn cái tên là bằng chứng | **Đã dựng xong** · [thư mục](tap-02-bang-chung/kich-ban.md) |
+| 3 | BN06 | 赤子 xích tử | "Con đỏ" là đứa bé mới sinh; 20 năm vừa đủ để nó thành người lính | **Làm tiếp tập này** · [kịch bản](tap-03-xich-tu/kich-ban.md) và [prompt ảnh](tap-03-xich-tu/prompt-anh.md) đã viết, chờ duyệt lời |
+| 4 | BN09 | 竹 trúc | Câu chửi giặc Minh vốn dùng để chửi một hoàng đế Trung Hoa | Đủ nguồn chính, chưa viết kịch bản |
 | 5 | BN11 | 左 bên trái | Chỗ trống trên cỗ xe là để chờ ai | Đủ nguồn chính |
 | 6 | BN13 | 氓隸 manh lệ | Bản dịch quen thuộc làm rơi mất người cày và kẻ ở | Cần tra điển |
 | 7 | BN10 | 膽 mật | Người nếm mật năm xưa là vua Việt, và ông diệt nước Ngô | Đủ nguồn, có phần suy luận |
 | 8 | BN18 | 狡童 giảo đồng | Gọi hoàng đế nhà Minh là thằng nhãi | Cần tra thêm |
 | 9 | BN21 | 飲象 voi uống | Tập xướng: hình lớn nhất của cả bài | Chỉ cần nguyên văn |
-| 10 | BN24 | 息 nghỉ | Bài cáo thắng trận kết bằng chữ "nghỉ" | Đủ nguồn chính |
+| 10 | BN23 | 不殺 bất sát | Vì sao giặc được cấp 500 thuyền mà vẫn run | Đủ nguồn chính |
+| 11 | BN24 | 息 nghỉ | Bài cáo thắng trận kết bằng chữ "nghỉ" | Đủ nguồn chính |
+| Phụ | BN05 | 擒 / 殪 bắt / giết | Hai câu thơ chép ngược với sử | **Đã dựng xong**, để dành · [thư mục](phu-toa-do-o-ma/kich-ban.md) |
 
-Vì sao thứ tự này: tập 2 kết bằng chiếc thuyền bị đục, tập 3 mở bằng 500 chiếc thuyền. Tập 4 và 8 là hai tập giận, tập 5 và 6 là hai tập ấm, xen nhau cho đỡ một giọng. Tập 10 khép vòng với câu mở đầu "yên dân".
+Vì sao thứ tự này: tập 1 hỏi "dựa vào đâu", tập 2 trả lời, rồi hứa kể 20 năm nhà Minh. Tập 3 kết bằng "chặt hết trúc Nam Sơn", tập 4 mở bằng chính câu đó. Tập phụ kết bằng chiếc thuyền bị đục, nên đăng ngay trước tập 10.
 
 Nhịp đề xuất: một tập mỗi tuần. Sau tập 4, xem số liệu giữ người xem ở giây 3 và giây 15 rồi mới làm tiếp.
 
@@ -45,7 +49,6 @@ Nhịp đề xuất: một tập mỗi tuần. Sau tập 4, xem số liệu gi�
 | BN01 | P2 | 吳 Ngô | Đánh quân Minh, sao tên bài lại là "Ngô" |
 | BN02 | P2 | 誥 cáo | "Đại cáo" từng là tên văn bản của chính vua khai quốc nhà Minh |
 | BN03 | P2 | 弔 điếu | Tên của một cuộc hành quân bắt đầu bằng chữ thương xót |
-| BN06 | P2 | 赤子 xích tử | "Con đỏ" là đứa bé mới sinh |
 | BN12 | P2 | 旅 lữ | Một lữ là bao nhiêu người, và ai từng dựng lại nước từ một lữ |
 | BN14 | P2 | 醪 rượu | Rượu không rót ra chén, mà đổ xuống sông |
 | BN17 | P2 | 心 lòng | Đánh vào chỗ không có thành |
@@ -55,7 +58,6 @@ Nhịp đề xuất: một tập mỗi tuần. Sau tập 4, xem số liệu gi�
 | BN27 | P2 | 予 ta | "Ta" là Lê Lợi, nhưng tay cầm bút là Nguyễn Trãi |
 | BN07 | P3 | 昆蟲 côn trùng | Bản cáo trạng kể cả tội với sâu bọ, cây cỏ |
 | BN08 | P3 | 杼柚 khung cửi | Đo một cuộc chiếm đóng bằng khung cửi trống |
-| BN15 | P3 | 劉龑 / 趙禼 Lưu Cung, Triệu Tiết | Hai kẻ thua mà ít ai nhớ tên |
 | BN16 | P3 | 破 phá | Trúc chẻ tro bay: vì sao là trúc |
 | BN19 | P3 | 油 dầu | Đem dầu chữa cháy |
 | BN22 | P3 | 縛 trói | Hoàng Phúc tự trói mình ra hàng |
@@ -93,27 +95,27 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Hình:** đoàn quân dừng bên đường, nhường lối cho người gánh gồng chạy loạn.
 - **Còn tra:** xuất xứ "điếu dân phạt tội" (Mạnh Tử, Thiên tự văn).
 
-### BN04 · 帝 · đế — đã dựng (tập 1)
+### BN04 · 帝 · đế — tập 1, đã dựng
 
 - **Câu:** 與漢唐宋元而各帝一方, *dữ Hán Đường Tống Nguyên nhi các đế nhất phương*
 - **Ảnh đã có, dùng lại được:** bia, trai, vanhien, nuisong, phongtuc, bac, bonvua, haokiet.
 
-### BN05 · 擒 / 殪 · bắt / giết — tập 2
+### BN05 · 擒 / 殪 · bắt / giết — tập phụ, đã dựng
 
 - **Câu:** 唆都既擒於鹹子關，烏馬又殪於白藤海。 *Toa Đô ký cầm ư Hàm Tử quan, Ô Mã hựu ế ư Bạch Đằng hải.*
 - **Hook:** Có hai câu trong Bình Ngô đại cáo, sử chép ngược lại.
 - **Lời giải:** ✅ Theo Toàn thư, Toa Đô bị chém ở Tây Kết năm 1285, còn Ô Mã Nhi mới là người bị bắt sống, ở Bạch Đằng năm 1288. ✅ Bản dịch Trần Trọng Kim đã đổi lại hai động từ cho khớp sử.
 - **Chốt:** Chữ có thể ngược. Kết cục thì không.
-- **Đầy đủ:** [kịch bản](tap-02-toa-do-o-ma/kich-ban.md) · [prompt ảnh](tap-02-toa-do-o-ma/prompt-anh.md)
+- **Đầy đủ:** [kịch bản](phu-toa-do-o-ma/kich-ban.md) · [prompt ảnh](phu-toa-do-o-ma/prompt-anh.md)
 
-### BN06 · 赤子 · xích tử
+### BN06 · 赤子 · xích tử — tập 3
 
 - **Câu:** 焮蒼生於虐焰，陷赤子於禍坑。 *Hân thương sinh ư ngược diệm, hãm xích tử ư họa khanh.*
 - **Hook:** "Vùi con đỏ xuống dưới hầm tai vạ." Con đỏ là ai?
-- **Lời giải:** 🔎 *Xích tử* là đứa bé mới sinh, da còn đỏ. Người xưa dùng chữ này gọi dân: dân là con mới đẻ, người cầm quyền phải bế.
+- **Lời giải:** ✅ *Xích tử* là đứa bé mới sinh, da còn đỏ. ✅ Kinh Thư, thiên Khang cáo, dặn người cầm quyền giữ dân như giữ con đỏ.
 - **Chốt:** Ông không đếm số người chết. Ông chỉ cho ta thấy họ nhỏ thế nào.
 - **Hình:** người mẹ ôm bọc vải đỏ chạy trong khói. Không vẽ cảnh giết chóc.
-- **Còn tra:** câu "như bảo xích tử" trong Kinh Thư.
+- **Đầy đủ:** [kịch bản](tap-03-xich-tu/kich-ban.md) · [prompt ảnh](tap-03-xich-tu/prompt-anh.md)
 
 ### BN07 · 昆蟲 · côn trùng
 
@@ -138,7 +140,8 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Hook:** Câu chửi giặc nổi tiếng nhất nước ta vốn được viết để chửi một hoàng đế Trung Hoa.
 - **Lời giải:** ✅ Năm 617, bài hịch của Lý Mật kể tội Tuỳ Dạng Đế có đúng cặp hình: chặt hết trúc Nam Sơn chưa ghi hết tội, tháo hết nước Đông Hải chưa rửa hết ác. ✅ Trúc, vì xưa viết lên thẻ tre. 💭 Người phương Bắc đọc tới đây sẽ nhận ra câu văn của chính họ.
 - **Chốt:** Ông lấy lời họ từng dành cho bạo chúa của họ, trả lại cho họ.
-- **Hình:** rừng trúc bị đốn tới chân trời; thẻ tre chất thành núi; sóng biển tràn vào sân.
+- **Mở đầu:** nối câu kết tập 3, "câu ấy, ông mượn của ai?"
+- **Hình:** rừng trúc bị đốn tới chân trời (dùng lại *rung-truc* của tập 3); thẻ tre chất thành núi; sóng biển tràn vào sân.
 - **Còn tra:** nguyên văn trong Cựu Đường thư, quyển 53 (hiện mới thấy qua bản trích).
 
 ### BN27 · 予 · ta
@@ -194,7 +197,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Hình:** rượu loang trong nước nhìn từ dưới lên; hàng quân cúi xuống bờ sông. Hợp cách loang mực.
 - **Cẩn thận:** đây là điển cố, không phải chép việc Lam Sơn có thật.
 
-### BN15 · 劉龑, 趙禼 · Lưu Cung, Triệu Tiết
+### BN15 · 故 · cho nên (Lưu Cung, Triệu Tiết, Toa Đô, Ô Mã) — tập 2, đã dựng
 
 - **Câu:** 故劉龑貪功以取敗，而趙禼好大以促亡。 *Cố Lưu Cung tham công dĩ thủ bại, nhi Triệu Tiết hiếu đại dĩ xúc vong.*
 - **Hook:** Bốn kẻ thù bị nêu tên. Hai kẻ đầu, gần như không ai nhớ.
@@ -263,17 +266,17 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Lời giải:** 🔎 *Diện phược* là nghi thức xin hàng thời cổ. 🔎 Hoàng Phúc cai trị Giao Chỉ nhiều năm, sau được thả về.
 - **Còn tra:** Minh sử, truyện Hoàng Phúc. Nhân vật phức tạp, chưa tra thì chưa làm.
 
-### BN23 · 不殺 · bất sát — tập 3
+### BN23 · 不殺 · bất sát — tập 10
 
 - **Câu:** 神武不殺，予亦體上帝好生之心。 *Thần võ bất sát, dư diệc thể thượng đế hiếu sinh chi tâm.*
 - **Hook:** Quân thua được cấp 500 chiếc thuyền để về nước. Ra tới biển, họ vẫn run. Vì sao?
 - **Lời giải:** ✅ Năm 1289, Ô Mã Nhi được nhà Trần cho thuyền đưa về, nửa đêm thuyền bị đục. ✅ Năm 1426, Vương Thông đã xin hoà, nhưng Trần Phong và Lương Nhữ Hốt đem đúng chuyện ấy ra can, nên ông không dám rút, và đánh thêm một năm nữa. ✅ Cuối năm 1427, nhiều người xin giết hết quân hàng. Lê Lợi từ chối: trả thù là thường tình, nhưng người nhân không muốn giết người.
 - **Chốt:** Lần này, không ai đục thuyền.
-- **Hình:** đoàn thuyền ra khơi lúc rạng sáng; lính Minh bám mạn thuyền nhìn xuống nước. Dùng lại *thuyen-dem* và *khong-dam-len* của tập 2.
+- **Hình:** đoàn thuyền ra khơi lúc rạng sáng; lính Minh bám mạn thuyền nhìn xuống nước. Dùng lại *thuyen-dem* và *khong-dam-len* trong `anh/`.
 - **Nguồn:** Đại Việt thông sử (truyện Trần Phong, Lương Nhữ Hốt); Việt Nam sử lược, quyển I, chương XIV. Còn đối chiếu lời Lê Lợi với Toàn thư.
 - **Đây là tập mạnh nhất về cảm xúc.** Làm kỹ.
 
-### BN24 · 息 · nghỉ — tập 10
+### BN24 · 息 · nghỉ — tập 11
 
 - **Câu:** 予以全軍為上，而欲民之得息。 *Dư dĩ toàn quân vi thượng, nhi dục dân chi đắc tức.*
 - **Hook:** Thắng trận rồi, điều ông muốn nhất chỉ là một chữ rất nhỏ.
@@ -313,11 +316,29 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - Ngô Tất Tố mất năm 1954. Theo luật Việt Nam (50 năm sau khi tác giả mất) thì đã hết hạn. Vẫn ghi tên người dịch, và đối chiếu sách in: bản trên mạng hay sai chữ.
 - Bản dịch khác: tự dịch từ nguyên văn cho chắc.
 
+## Kho ảnh dùng chung
+
+[anh/](anh/) có 14 ảnh 1152×2048 kèm độ sâu, dùng ngay khi dựng.
+
+| Ảnh | Cảnh |
+| --- | --- |
+| bia | Bia đá trống bên sông, để khắc chữ |
+| trai | Nguyễn Trãi viết bên đèn |
+| vanhien, phongtuc | Văn hiến, phong tục |
+| nuisong | Núi sông từ trên cao, sông đỏ |
+| bac | Triều đình phương Bắc |
+| bonvua | Bốn vị vua |
+| haokiet | Tướng trên ngựa giơ gươm |
+| ham-tu, bach-dang | Trận Hàm Tử; cọc Bạch Đằng |
+| ao-ngu, bi-bat | Áo ngự phủ lên; tướng bị trói |
+| thuyen-dem, khong-dam-len | Thuyền bị đục trong đêm; lính Minh đứng trước thuyền trống |
+
 ## Xong một tập khi
 
 - [ ] Mọi mục 🔎 của tập đã đổi thành ✅, có tên sách và chỗ tra.
 - [ ] Mục 💭 được nói bằng giọng phỏng đoán.
 - [ ] Prompt ảnh viết theo skill [viet-prompt-anh](../.claude/skills/viet-prompt-anh/SKILL.md), ảnh đã soát bằng mắt.
+- [ ] Dựng theo skill [dung-binh-tho](../.claude/skills/dung-binh-tho/SKILL.md), móc cuối phim đúng với tập kế tiếp trong bảng trên.
 - [ ] Bật nhãn nội dung AI khi đăng.
 - [ ] Cập nhật cột trạng thái ở bảng trên.
 

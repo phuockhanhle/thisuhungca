@@ -14,7 +14,7 @@ description: Viết prompt tạo bộ ảnh cho một tập video của kênh Th
 Lấy bảng cảnh trong kịch bản của tập. Chưa có bảng cảnh thì dừng và làm bảng đó trước; prompt không cứu được kế hoạch mơ hồ.
 
 - Gộp cảnh: một ảnh dùng được cho 2–3 cảnh nếu đổi khung và chuyển động. Mỗi tập 5–8 ảnh.
-- Xem ảnh đã có trước khi đặt ảnh mới. Ghi rõ ảnh nào dùng lại.
+- Xem ảnh đã có trong `binh-ngo-dai-cao/anh/` trước khi đặt ảnh mới. Mở ảnh ra nhìn, đừng đoán theo tên. Ghi rõ ảnh nào dùng lại.
 - Chữ, bản đồ có tên, cán cân, mũi tên, chữ Hán: **để code vẽ**, không nhờ ảnh AI.
 
 ### 2. Viết cho mỗi ảnh bốn thứ
@@ -51,6 +51,8 @@ Rút ra từ tập 1; vi phạm là phải cắt lại khung hoặc chữ đè l
 Trang phục, vũ khí, kiến trúc đúng thời, ghi nguồn vào kế hoạch. Chưa tra được thì tả trung tính và ghi "phỏng dựng".
 
 Model hay lái sang Trung Hoa hoặc Nhật Bản. Tả bằng vật cụ thể (nón rộng vành, nhà mái rạ, cau, trâu, thuyền nan), đừng chỉ viết "Vietnamese".
+
+Ảnh từ ChatGPT hay mềm hơn ảnh tập 1, có vân li ti đều khắp. Phần phong cách chung trong mẫu đã có câu chống lỗi này, giữ nguyên câu đó.
 
 Không tả máu me cận cảnh. Không vẽ chân dung người có thật ở thời có ảnh chụp.
 
@@ -94,4 +96,6 @@ Lỗi nhỏ (chữ lạ, tay thừa ngón) thì sửa. Sai bố cục hoặc sai
 - [ ] Trong khối prompt không có dấu ba nháy ngược, để chép một lần là hết.
 - [ ] Có câu cho trường hợp chỉ vẽ được một ảnh mỗi lượt không?
 
-Ví dụ hoàn chỉnh: `binh-ngo-dai-cao/tap-02-toa-do-o-ma/`.
+Ảnh đạt thì chuyển sang skill `dung-binh-tho`: `dung.py nhan THU_MUC_ANH`.
+
+Ví dụ hoàn chỉnh: `binh-ngo-dai-cao/tap-03-xich-tu/`; bộ đã vẽ xong và lên phim: `binh-ngo-dai-cao/phu-toa-do-o-ma/`.
