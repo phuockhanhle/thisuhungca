@@ -56,7 +56,7 @@ Hịch, cáo, thơ chiến thắng, chí nam nhi. Gộp: Hào khí Đại Việt
 | HK2 | ✅ Xong | Thuật hoài | Phạm Ngũ Lão |  | A+B+D |  |
 | HK3 | P1 | Nam quốc sơn hà và hai vị thần sông Như Nguyệt | Khuyết danh; Lĩnh Nam chích quái, truyện 19 | Đêm trước trận đánh, hai người chết đến xin tòng quân. | C | Ghi rõ dị bản 981 và 1077; tác giả chưa xác định. Có kịch bản TikTok số 3 |
 | HK4 | P1 | "Đánh cho để dài tóc" | Quang Trung | Họ ra trận để giữ một mái tóc. | C+D | Nguồn và dị bản của lời hiểu dụ |
-| HK5 | P1 | Bình Ngô đại cáo | Nguyễn Trãi | Thắng trận rồi, nhưng ông không mở đầu bằng chiến thắng. | C | Chọn một đoạn 4–6 câu; tự dịch |
+| HK5 | P1 | Bình Ngô đại cáo | Nguyễn Trãi | Thắng trận rồi, nhưng ông không mở đầu bằng chiến thắng. | C | Đã tách thành series riêng: [backlog Bình Ngô đại cáo](binh-ngo-dai-cao/BACKLOG.md) |
 | HK6 | P2 | Văn tế nghĩa sĩ Cần Giuộc | Nguyễn Đình Chiểu | Hôm qua họ còn cầm cày. Hôm nay họ chạy về phía súng. | C | Chọn đoạn; trang phục nghĩa sĩ |
 | HK7 | P2 | Bạch Đằng giang phú | Trương Hán Siêu | Dòng sông này từng ba lần nuốt cả hạm đội. | C | Bài dài, chỉ lấy một đoạn |
 | HK8 | P2 | Tụng giá hoàn kinh sư | Trần Quang Khải | Vừa thắng trận, ông đã nhắc mọi người đừng vội mừng. | A | Bốn câu, dễ làm |

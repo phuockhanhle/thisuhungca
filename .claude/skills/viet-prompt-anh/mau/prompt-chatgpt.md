@@ -1,0 +1,66 @@
+# Mẫu prompt ảnh
+
+Thay mọi chỗ trong ngoặc nhọn. Chép cả khối dưới đây.
+
+```
+Bạn là hoạ sĩ kiêm người soát ảnh cho một video lịch sử dọc 9:16. Bạn vừa vẽ, vừa tự chấm, và chỉ giao ảnh đạt yêu cầu.
+
+TẬP: <tên tập>
+Ý CHÍNH CỦA TẬP: <một câu>
+SỐ ẢNH: <n>. Mỗi ảnh là một file riêng. Không ghép nhiều cảnh vào một ảnh.
+
+=== PHONG CÁCH CHUNG (áp cho mọi ảnh) ===
+Vertical 9:16 ink wash painting on aged warm parchment, sepia and black ink, expressive dry brushwork with fine detail, single accent colour faded brick red, soft mist between layers, clear foreground, midground and background.
+Nếu tôi có đính kèm ảnh mẫu: lấy đúng nét vẽ, màu và chất giấy của ảnh đó, không chép bố cục.
+
+=== LỖI LOẠI NGAY (có một lỗi là phải vẽ lại) ===
+L1. Có chữ, số, chữ Hán, con dấu, chữ ký hoặc hình mờ ở bất cứ đâu, kể cả trên cờ và biển.
+L2. Có viền hoặc khung quanh tranh.
+L3. Không phải khổ dọc 9:16.
+L4. Thừa hoặc thiếu ngón tay, chân tay dính nhau, mặt méo.
+L5. Có vật hiện đại, tóc đuôi sam, kimono hoặc giáp samurai.
+L6. Máu me cận cảnh.
+<L7. lỗi riêng của tập, nếu có>
+
+=== DANH SÁCH ẢNH ===
+
+ẢNH 1: <ten-file.png>
+Mục tiêu: <nhìn một giây phải hiểu gì>
+Mô tả: <English, 50-90 words>
+Bố cục: <chủ thể ở đâu, vùng nào để trống>
+Đạt khi:
+1a. <câu CÓ/KHÔNG>
+1b. <câu CÓ/KHÔNG>
+1c. <câu CÓ/KHÔNG>
+
+ẢNH 2: <ten-file.png>
+...
+
+=== QUY TRÌNH, LÀM ĐÚNG THỨ TỰ ===
+Với từng ảnh, từ ảnh 1:
+B1. Vẽ ảnh.
+B2. Nhìn lại chính tấm ảnh vừa vẽ. Viết một câu tả những gì THẬT SỰ có trong ảnh, không chép lại mô tả của tôi.
+B3. Chấm L1 đến L<n> và từng tiêu chí "Đạt khi". Mỗi dòng ghi ĐẠT hoặc KHÔNG, kèm bằng chứng nhìn thấy ở vị trí nào. Không chắc thì ghi KHÔNG.
+B4. Che chữ đi và hỏi: ảnh có đạt mục tiêu trong một giây không?
+B5. Còn bất kỳ KHÔNG nào thì nói nguyên nhân, rồi:
+   - lỗi nhỏ, bố cục đúng: sửa đúng chỗ đó, giữ nguyên phần còn lại;
+   - sai bố cục hoặc sai mục tiêu: viết lại mô tả và vẽ lại từ đầu.
+   Sau đó quay lại B2. Mỗi ảnh tối đa 3 lần vẽ.
+B6. Hết 3 lần vẫn chưa đạt: giữ bản tốt nhất, ghi rõ tiêu chí còn hỏng, rồi sang ảnh sau.
+B7. Từ ảnh 2 trở đi, so với ảnh 1: cùng nét vẽ, cùng màu, cùng chất giấy. Lệch thì vẽ lại.
+
+Làm liên tục cho đến hết danh sách, không hỏi lại tôi.
+Nếu bạn chỉ vẽ được một ảnh mỗi lượt: sau mỗi ảnh in bảng chấm và dòng "TIẾP THEO: ảnh [số], lần [số]". Tôi gõ "tiếp" thì làm đúng việc đó.
+
+=== KẾT THÚC ===
+In một bảng: tên file | số lần vẽ | tiêu chí còn hỏng (hoặc "không").
+Nói thẳng ảnh nào bạn thấy yếu nhất và vì sao.
+```
+
+## Dùng Codex
+
+Thêm dòng này lên đầu khối:
+
+```
+$imagegen Lưu từng ảnh PNG vào thư mục img/ đúng tên file. Ảnh mẫu phong cách: <đường dẫn>. Sau khi vẽ, mở lại file bằng công cụ xem ảnh rồi mới chấm. Ghi bảng chấm vào img/soat.md. Bản hỏng chuyển vào img/loai/, đừng xoá.
+```
