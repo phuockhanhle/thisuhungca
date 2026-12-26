@@ -1,6 +1,6 @@
 ---
 name: do-hoa-thuy-mac
-description: Vẽ tranh thuỷ mặc chuyển động với vết mực loang: giọt mực rơi, một nét bút chạy qua sông núi, cảnh thấm ra từ nét. Có núi đá vôi Việt Nam vẽ bằng code, và bóc được nét mực của tranh ChatGPT để tranh đó tự loang ra giấy. Dùng khi cần tranh thuỷ mặc, tranh mực, mực loang, vết mực, ink wash, sumi-e, ink bleed, cho phim hoặc làm ảnh nền.
+description: Vẽ tranh thuỷ mặc chuyển động với vết mực loang, có giọt mực rơi, một nét bút chạy qua sông núi, cảnh thấm ra từ nét. Có núi đá vôi Việt Nam vẽ bằng code, và bóc được nét mực của tranh ChatGPT để tranh đó tự loang ra giấy. Dùng khi cần tranh thuỷ mặc, tranh mực, mực loang, vết mực, ink wash, sumi-e, ink bleed, cho phim hoặc làm ảnh nền.
 ---
 
 # Tranh thuỷ mặc và mực loang

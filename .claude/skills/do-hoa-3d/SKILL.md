@@ -16,7 +16,7 @@ AI chỉ vẽ ảnh tĩnh. Chuyển động, ánh sáng, sương, lửa, máy qu
 3. Sửa `canh.json`. Mọi khoá: [references/canh-json.md](references/canh-json.md).
 4. `$D xay DU_AN`. Lệnh báo chữ ra ngoài vùng an toàn và máy quay làm lộ mép ảnh. **Mở `assets/<ảnh>_lop.jpg` ra nhìn**: mỗi vật phải nằm trọn trong một lớp.
 5. `$D xem DU_AN 0.5,2,4,...` rồi mở `xem.jpg`. Mỗi cảnh xem khung đầu, khung cuối và giữa lần chuyển cảnh. Rẻ, nên làm nhiều lần. **Chưa xem hết các cảnh thì chưa xuất.**
-6. `$D xuat DU_AN phim.mp4`. Máy 2 nhân không GPU: THOI_GIAN_XUAT. Máy có GPU thì đặt `CO_GPU=1`.
+6. `$D xuat DU_AN phim.mp4`. Máy 2 nhân không GPU: 22 giây phim mất khoảng 16 phút, giữ tiến trình sống tới khi xong. Máy có GPU thì đặt `CO_GPU=1`.
 
 Cài đặt: [chung/README.md](../chung/README.md).
 
