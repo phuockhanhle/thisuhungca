@@ -1,0 +1,8 @@
+# file sinh ra khi dựng phim
+out/
+binh-ngo-dai-cao/*/audio/*.mp3
+binh-ngo-dai-cao/*/audio/*.wav
+binh-ngo-dai-cao/*/audio/*.f32
+__pycache__/
+.DS_Store
+.claude/skills/dung-binh-tho/mau/out/
