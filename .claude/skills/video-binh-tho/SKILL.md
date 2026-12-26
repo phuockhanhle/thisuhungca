@@ -1,17 +1,17 @@
 ---
-name: dung-binh-tho
-description: Dựng trọn một video bình thơ dọc 9:16 cho kênh Thi Sử Hùng Ca, từ kịch bản ra file mp4 đăng TikTok, theo đúng kiểu series Bình Ngô đại cáo (ảnh mực trên giấy cổ, máy quay 2.5D, chữ hiện theo giọng, logo góc, chữ ký cuối). Dùng khi người dùng nói làm tập tiếp theo, dựng video, sửa một tập đã có, đổi đoạn kết, hoặc gắn logo kênh lên một clip bất kỳ.
+name: video-binh-tho
+description: Làm trọn video dọc bình luận thơ, hịch, cáo cho kênh Thi Sử Hùng Ca, từ chọn đoạn, viết hook và lời bình tới file mp4 đăng TikTok (xướng thơ, rồi lời bình có phụ đề, ảnh mực 2.5D, logo và chữ ký). Dùng khi người dùng muốn bình thơ, giải nghĩa một câu thơ, viết hoặc sửa kịch bản bình, viết hook, làm tập tiếp theo của Bình Ngô đại cáo hay series bình khác, sửa một tập đã có. Không dùng cho video chỉ đọc thơ.
 ---
 
-# Dựng video bình thơ
+# Video bình thơ
 
 Mỗi tập là một thư mục, có ba file Python ngắn. Bộ máy chung nằm trong `scripts/`, không phải viết lại.
 
 | File của tập | Chứa gì |
 | --- | --- |
 | `kich-ban.md` | Lời, bảng cảnh, nguồn. **Đọc trước tiên** |
-| `prompt-anh.md` | Prompt để người dùng dán vào ChatGPT |
-| `tl.py` | Dòng thời gian: cắt giọng, đặt vào phim |
+| `prompt-anh.md`, `bang-mau.json` | Prompt để người dùng dán vào ChatGPT, bảng màu của reference |
+| `tl.py` | Tên bài và tác giả (`BAI`), lời thơ chia dòng (`THO`), dòng thời gian |
 | `canh.py` | Hình: mỗi cảnh một hàm |
 | `am.py` | Tiếng: nhạc, trống, đàn, gió |
 | `audio/*.json` | Mốc từng chữ. File mp3 giọng không có trong repo |
@@ -20,41 +20,41 @@ Mỗi tập là một thư mục, có ba file Python ngắn. Bộ máy chung n�
 Lệnh chung, chạy **trong thư mục của tập**:
 
 ```
-D=<gốc repo>/.claude/skills/dung-binh-tho/scripts/dung.py
+D=<gốc repo>/.claude/skills/video-binh-tho/scripts/dung.py
 python3 $D            # in danh sách lệnh
 ```
 
-## Người dùng bảo "làm tiếp" thì làm gì
+## Việc nào đọc file nào
 
-1. Đọc `binh-ngo-dai-cao/BACKLOG.md`, bảng mùa 1. Tập tiếp theo là tập đầu tiên chưa ghi "Đã dựng xong".
-2. Đọc `kich-ban.md` của tập đó. Người dùng có thể đã sửa: **bản trong file là bản đúng**.
+| Người dùng muốn | Đọc |
+| --- | --- |
+| Chọn đoạn, viết hook, viết lời bình, sửa kịch bản | [references/kich-ban.md](references/kich-ban.md) |
+| Prompt ảnh, soát ảnh | skill `do-hoa-anh` |
+| Thu giọng, mốc chữ | [chung/giong-doc.md](../chung/giong-doc.md) |
+| Vẽ cảnh | [references/ve-canh.md](references/ve-canh.md) |
+| Trộn tiếng | [references/tieng.md](references/tieng.md) |
+
+**Bảo "làm tập tiếp theo":**
+
+1. Đọc BACKLOG của series (Bình Ngô đại cáo: `binh-ngo-dai-cao/BACKLOG.md`). Tập tiếp theo là tập đầu tiên chưa ghi "Đã dựng xong".
+2. Đọc `kich-ban.md` của tập đó. Người dùng có thể đã sửa: **bản trong file là bản đúng**. Chưa có thì viết theo `references/kich-ban.md`.
 3. Hỏi đúng một lần: lời đã chốt chưa. Đổi lời sau khi thu giọng là phải khớp lại gần hết.
 4. Xem ảnh đã có chưa. Chưa có thì đưa khối prompt trong `prompt-anh.md`, rồi **làm giọng trong lúc chờ ảnh**.
 5. Đi tiếp theo quy trình dưới.
 
-## Cài đặt một lần
-
-```
-python3 -m venv ~/.venv-thisu && source ~/.venv-thisu/bin/activate
-pip install -r .claude/skills/dung-binh-tho/requirements.txt
-```
-
-Cần thêm `ffmpeg` (Mac: `brew install ffmpeg`). Trong môi trường của Claude trên web thì `pip install --break-system-packages`. Hai model (độ sâu 99 MB, nghe tiếng Việt 60 MB) tự tải lần đầu vào `~/.cache/thi-su`.
+Cài đặt: [chung/README.md](../chung/README.md).
 
 ## Quy trình
 
 ### 1. Tạo tập
 
-`python3 $D tao binh-ngo-dai-cao/tap-04-ten-chu` chép ba file mẫu và tạo `audio/`, `img/`. Thư mục đã có kịch bản vẫn chạy được, kịch bản giữ nguyên.
+`python3 $D tao <series>/tap-04-ten-chu` chép ba file mẫu và tạo `audio/`, `img/`. Thư mục đã có kịch bản vẫn chạy được, kịch bản giữ nguyên.
+
+Mở `tl.py`, **điền `BAI` trước tiên**: tên bài, tác giả, bản dịch. Hai chỗ trên phim lấy từ đây: dòng đầu phần thơ và chữ ký cuối. Rồi chép lời thơ vào `THO`, mỗi dòng là một cảnh, dấu `|` là chỗ xuống dòng; máy so từng chữ với giọng đọc và báo chỗ lệch.
 
 ### 2. Giọng
 
-Dùng connector ElevenLabs, model `eleven_v4`. Chi tiết và lỗi hay gặp: [references/giong-doc.md](references/giong-doc.md).
-
-- Xướng thơ: `3vgkUMzfIXcZwpDAF4z5` (giọng của kênh, clone).
-- Bình: `KJmTHSk3TjHp87WObL98` (Ba Lúc).
-- Thơ một file, bình một file. Mỗi file 2 bản đọc, chọn một, đổi tên thành `tho.mp3/json` và `binh.mp3/json`.
-- `dung.py nghe` để bắt lỗi đọc. **Đừng tin bản chép của ElevenLabs**: nó lấy lại chữ mình gửi lên, nên đọc sai vẫn hiện đúng.
+Thơ một file, bình một file, mỗi file 2 bản đọc. Chọn một, đổi tên thành `audio/tho.mp3`, `tho.json`, `binh.mp3`, `binh.json`. Số đọc thành chữ, trên phụ đề đổi lại thành số bằng `phu_de`.
 
 ### 3. Dòng thời gian
 
@@ -64,9 +64,9 @@ Cả phim 85–95 giây. Dài quá thì cắt lời, đừng tua nhanh giọng.
 
 ### 4. Ảnh
 
-`python3 $D nhan THU_MUC_ANH` cắt 9:16, phóng nét, tính độ sâu, lưu vào `img/`. Rồi **mở từng ảnh ra nhìn**, soát theo tiêu chí trong `prompt-anh.md` (cách soát: skill `viet-prompt-anh`).
+`python3 $D nhan THU_MUC_ANH` cắt 9:16, phóng nét, tính độ sâu, lưu vào `img/`. Rồi **mở từng ảnh ra nhìn**, soát theo skill `do-hoa-anh`, kể cả phép đo màu.
 
-Ảnh chưa về vẫn dựng được: dùng tạm ảnh trong `../anh/`.
+Ảnh chưa về vẫn dựng được: ảnh thiếu được vẽ thử trên giấy trống, chỉ khi `xuat` mới báo lỗi. Ảnh tìm theo thứ tự `img/`, `../anh/`, kho chung (có sẵn `bia`).
 
 ### 5. Hình
 
@@ -76,20 +76,17 @@ Vẽ thử nhiều lần, vì rẻ: `python3 $D soi 0.5,3,8,12.4,...` rồi nhì
 
 ### 6. Tiếng
 
-Viết `am.py`, chạy `python3 $D tieng`. Lệnh in độ chênh giữa giọng và nền ở ba phần. Dưới 5 dB thì hạ `nen`. Chi tiết: [references/am-thanh.md](references/am-thanh.md).
+Viết `am.py`, chạy `python3 $D tieng`. Lệnh in độ chênh giữa giọng và nền ở ba phần. Dưới 5 dB thì hạ `nen`. Chi tiết: [references/tieng.md](references/tieng.md).
 
 ### 7. Xuất và kiểm
 
 `python3 $D xuat binh-tho-tap-3-xich-tu.mp4`. Một phim 90 giây mất chừng 4–5 phút trên máy 2 nhân, nhanh hơn nhiều trên Mac nhiều nhân.
 
-Trước khi giao:
+Kiểm theo [chung/khung-hinh.md](../chung/khung-hinh.md), thêm ba điều riêng của loại này:
 
-- [ ] Nhìn ảnh ghép `out/*.soat.jpg`: không khung đen, chữ không đè mặt người, chữ không bị cắt.
-- [ ] Âm lượng quanh −14 LUFS, đỉnh dưới −1 dBFS.
-- [ ] `dung.py nghe` trên file phim: câu móc tập sau nghe đúng.
 - [ ] Móc cuối phim **đúng với tập kế tiếp trong BACKLOG**. Từng sai chỗ này, phải làm lại đoạn kết.
-- [ ] Logo góc có suốt phim, tắt trước chữ ký. Chữ ký 3 giây.
-- [ ] Nói với người dùng điều chưa kiểm được: chưa ai nghe bằng tai.
+- [ ] `dung.py nghe` trên file phim: câu móc tập sau nghe đúng.
+- [ ] Tên bài, tác giả, người dịch ở chữ ký là của bài này.
 
 ### 8. Lưu lại
 
@@ -110,17 +107,8 @@ Chuyển ảnh dùng chung được sang `../anh/`. Cập nhật BACKLOG và ghi
 - **Đổi đoạn kết:** thu riêng câu mới thành `audio/ket.mp3`, thêm `SK` trong `tl.py` (xem `tap-01-chu-de/tl.py`), sửa cảnh cuối, xuất lại.
 - **Dựng lại tập cũ trên máy mới:** giọng không có trong repo. Lấy lại từ ElevenLabs bằng generation id ghi ở `kich-ban.md`, lưu thành `audio/tho.mp3`, `binh.mp3`, `ket.mp3`. Mốc chữ thì có sẵn.
 
-## Gắn logo lên clip khác
-
-```
-python3 $D logo CLIP.mp4 RA.mp4
-```
-
-Gắn logo góc và nối chữ ký 3 giây. Nhận mọi khổ hình, có tiếng hay không. Dùng CapCut thì lấy hai file trong `tai-san/`: `logo-goc-1080x1920.png` (đặt lớp trên, kéo hết clip) và `chu-ky-cuoi.mp4` (nối vào cuối).
-
 ## Điều người dùng đã chốt
 
-- Tập kể **mình đã làm gì để có quyền nói câu đó**, không chấm đúng sai cho Nguyễn Trãi.
-- Mỗi tập một chữ. Kết tập này dẫn đúng sang tập sau.
 - Logo ở góc suốt phim và chữ ký ở cuối, mọi tập.
 - Bình bằng lời kể cho bạn nghe, không văn mẫu.
+- Riêng series Bình Ngô đại cáo: mỗi tập một chữ, kết tập này dẫn đúng sang tập sau, và kể **mình đã làm gì để có quyền nói câu đó** chứ không chấm đúng sai cho Nguyễn Trãi.

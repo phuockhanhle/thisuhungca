@@ -39,7 +39,7 @@ def c14(t):
 | `text(o,chữ,x,y,phông,cỡ,màu,alpha,phóng)` | Một dòng chữ. `y` là mép trên |
 | `hien(o,chữ,y,cỡ,màu,t,t0,big)` | Chữ hiện ở `t0`; `big` 1,2–1,45 thì đập xuống. Tự co cho vừa ngang |
 | `lines(o,t,[tw(0,5),tw(5,7)],y,cỡ,màu,t0,t1)` | Dòng thơ, chữ sáng dần theo giọng. `tw(a,b)` lấy theo chỉ số chữ |
-| `head(o,t,a,b)` | Tên bài, tác giả, hiện ở dòng thơ đầu |
+| `head(o,t,a,b)` | Tên bài, tác giả lấy từ `BAI`, hiện ở dòng thơ đầu |
 | `bw(chữ, từ giây)` | Giây đọc một chữ trong lời bình |
 | `cap(o)` | Dải tối sau phụ đề. Gọi ở mọi cảnh có phụ đề |
 | `phu_de("Dòng,\|dòng...", {39:(2,9,'1428,')})` | Ngắt phụ đề theo ý, báo lỗi nếu lệch lời. Phần sau đổi số đọc thành số viết |
@@ -55,12 +55,11 @@ def c14(t):
 
 Màu: `KEM` chữ trên nền tối, `MUC` chữ trên giấy, `SON` và `DO` đỏ, `VANG` phụ. Kiểu bóng: `**D` cho nền tối, `**L` cho nền giấy. Phông: `SC` tiêu đề và thơ, `VN` phụ đề, `HAN` chữ Hán.
 
-## Vùng an toàn
+## Chỗ đặt chữ
 
-- Chữ nằm trong x 120–880, y 300–1240. Phải và dưới là nút của TikTok.
-- Logo góc chiếm y 130–245. Đừng đặt chữ ở đó.
-- Phụ đề ở y 1205. Che mặt hoặc chủ thể thì dời bằng `ycap`.
-- Mặt người không để chữ đè. Đặt chữ vào vùng trống mà prompt ảnh đã yêu cầu.
+Theo [chung/khung-hinh.md](../../chung/khung-hinh.md): x 120–880, y 300–1240, tránh logo góc y 130–245. Riêng loại này: phụ đề ở y 1205, che mặt hoặc chủ thể thì dời bằng `ycap`; đặt chữ vào vùng trống mà prompt ảnh đã yêu cầu.
+
+Muốn một cảnh 3D sâu hơn (máy quay đi xuyên qua các lớp, bay qua vịnh): dựng cảnh đó bằng `do-hoa-3d`, xuất ra clip riêng rồi ghép vào.
 
 ## Công thức hay dùng
 

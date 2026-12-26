@@ -1,6 +1,6 @@
 # Đề vách núi Truyền Đăng (bản nháp 1)
 
-Bài thơ Lê Thánh Tông khắc trên núi Bài Thơ, 1468. Dài 45,5 giây, 1080×1920, 24 khung/giây. Đây là **bản mẫu kỹ thuật, chưa phải bản đăng**. Cách làm: [skill video-tho-su-thi](../../.claude/skills/video-tho-su-thi/SKILL.md).
+Bài thơ Lê Thánh Tông khắc trên núi Bài Thơ, 1468. Dài 45,5 giây, 1080×1920, 24 khung/giây. Đây là **bản mẫu kỹ thuật, chưa phải bản đăng**. Phim mới thì dùng skill [do-hoa-3d](../../.claude/skills/do-hoa-3d/SKILL.md) và [video-doc-tho-do-hoa](../../.claude/skills/video-doc-tho-do-hoa/SKILL.md): các kỹ thuật chính ở đây đã được viết lại thành bộ máy dùng chung.
 
 ## Chạy lại
 

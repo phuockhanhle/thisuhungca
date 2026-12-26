@@ -1,6 +1,7 @@
 numpy
-opencv-python-headless
+opencv-contrib-python-headless
 pillow
 scipy
 onnxruntime
 sherpa-onnx
+cairocffi

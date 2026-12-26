@@ -1,69 +1,55 @@
 ---
-name: video-tho-su-thi
-description: Dựng video dọc cho thơ, hịch, cáo và truyện cổ Việt Nam bằng three.js + GSAP + HyperFrames, giọng ElevenLabs khớp từng chữ. Dùng khi làm hoặc sửa một tập của kênh Thi Sử Hùng Ca, khi cần cảnh bay xuyên 3D, ảnh nổi 2.5D, chữ Hán khắc đá, hạt tạo hình, hoặc khi OpenMontage cần một cảnh three.js tự viết.
+name: video-doc-tho-do-hoa
+description: Dựng video dọc chỉ đọc thơ, trên nền đồ hoạ 3D và VFX (ảnh tách lớp, bay xuyên cảnh, khắc bia, hạt vàng, mưa lửa), cho kênh Thi Sử Hùng Ca. Dùng khi người dùng muốn video đọc thơ sử thi, thơ chiến trận, hịch, cáo, thơ có nhân vật, hoặc video thơ hoành tráng, không có lời bình. Không dùng khi cần lời bình (video-binh-tho) hoặc tranh mực tĩnh lặng (video-doc-tho-thuy-mac).
 ---
 
-# Video thơ sử thi
+# Video đọc thơ, đồ hoạ 3D
 
-AI chỉ vẽ ảnh tĩnh, đọc giọng và làm nhạc. Chuyển động, ánh sáng, khói lửa, máy quay do code vẽ, nên sửa được từng chi tiết. Bản mẫu chạy được: `vi-du/truyen-dang/`.
+Chỉ có thơ và hình. Không lời dẫn, không giảng giải. Dài 20–60 giây.
+
+Hình do skill `do-hoa-3d` dựng, ảnh do `do-hoa-anh` xin từ ChatGPT: **đọc hai skill đó khi tới bước của chúng**. Skill này lo ý tưởng, lời, giọng, nhịp, cổng duyệt và xuất phim.
 
 ## Nguyên tắc
 
-1. **Một bài, một ẩn dụ.** Tìm chỗ bài thơ *đổi trạng thái* rồi cho hình đổi theo. *Truyền Đăng*: "yển vũ, tu văn" → kiếm hoá thành bút. Không có ẩn dụ thì chưa dựng.
+1. **Một bài, một ẩn dụ.** Tìm chỗ bài thơ *đổi trạng thái* rồi cho hình đổi theo. *Truyền Đăng*: "yển vũ, tu văn" thì kiếm hoá thành bút. Không có ẩn dụ thì chưa dựng.
 2. **Màu theo ý thơ,** không mặc định lửa đỏ chiến trường. Thơ thái bình đi từ đêm sang bình minh.
-3. **Duyệt rẻ trước, xuất đắt sau.** Người dùng duyệt ở bốn cổng dưới đây. Không xuất cả phim khi chưa qua cổng 3.
-4. **Mỗi cảnh một file.** Sửa cảnh nào xuất lại cảnh đó.
-5. **Khung hình chỉ phụ thuộc vào `t`.** Không đồng hồ thật, không `Math.random()`.
+3. **Duyệt rẻ trước, xuất đắt sau.** Bốn cổng dưới đây.
+
+## Bốn cổng duyệt
+
+| Cổng | Đưa người dùng xem | Được duyệt mới làm |
+| --- | --- | --- |
+| 1. Lời và ý tưởng | Lời chốt, dị bản, nguồn, ẩn dụ, bảng cảnh (câu → hình → kiểu cảnh → chuyển động) | Thu giọng |
+| 2. Giọng | Hai bản đọc; người dùng chọn **bằng tai** | Xin ảnh |
+| 3. Khung tĩnh | `xem.jpg`: mỗi cảnh 2–3 khung, có chữ thật | Trộn tiếng, xuất |
+| 4. Phim | File đã nén, kèm điều chưa kiểm được | Đăng |
 
 ## Quy trình
 
-| Cổng | Đưa người dùng xem | Được duyệt mới làm |
-|---|---|---|
-| 1. Lời và ý tưởng | Lời chốt, dị bản, nguồn, ẩn dụ, bảng cảnh (câu → hình → chuyển động) | Tạo giọng |
-| 2. Giọng | Hai bản đọc; người dùng chọn **bằng tai** | Tạo ảnh |
-| 3. Phim nháp | Giọng thật + mỗi cảnh 1–2 khung tĩnh, khổ 540×960, ghép theo đúng mốc | Dựng chuyển động |
-| 4. Từng cảnh | Từng file cảnh ngắn | Ghép, trộn tiếng, xuất bản cuối |
+`$D` là `python3 .claude/skills/do-hoa-3d/scripts/dung.py`, `$V` là `.claude/skills/video-doc-tho-do-hoa/scripts`, `$C` là `.claude/skills/chung/scripts/cong_cu.py`.
 
-1. **Chốt lời.** Đối chiếu nguyên văn ít nhất hai nguồn, ghi dị bản, ghi ai dịch. Đổi lời sau bước này là làm lại gần hết.
-2. **Giọng.** Xem `references/am-thanh.md`. Lấy mốc từng chữ, rồi xếp từng câu lên trục thời gian; chèn lặng *giữa* câu, không kéo giãn giọng.
-3. **Tra trang phục, vũ khí, kiến trúc đúng thời,** lưu nguồn. Rồi mới viết câu lệnh ảnh.
-4. **Ảnh.** Nhiều vật nhỏ (đảo, thuyền, lính) đặt chung một bảng nền trong suốt rồi tách bằng `scripts/tach_anh.py`, rẻ hơn tạo từng ảnh. Dùng chung một câu tả chất liệu và một hướng sáng cho mọi ảnh.
-5. **Dựng cảnh.** Chọn cách A, B, C, D trong `references/ky-thuat-canh.md`.
-6. **Chụp thử** ở lúc nhiều thứ trên màn hình nhất và ở giữa mỗi lần chuyển cảnh: `npx hyperframes snapshot . --at 0.8,3.6,8.6`.
-7. **`npx hyperframes check .` phải sạch lỗi thật** trước khi xuất (xem Bẫy).
-8. **Xuất:** `npx hyperframes render . --fps 24 --crf 15 -o phim.mp4`, rồi `scripts/soat_phim.py phim.mp4 soat.jpg` và nhìn tấm ảnh ghép.
-9. **Nén:** `ffmpeg -i phim.mp4 -c:v libx264 -crf 20 -maxrate 9M -bufsize 18M -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart dang.mp4`
+1. **Chốt lời.** Đối chiếu nguyên văn ít nhất hai nguồn, ghi dị bản, ghi ai dịch.
+2. **Giọng.** Cả bài đọc một lần. Cách thu, lấy mốc chữ: [chung/giong-doc.md](../chung/giong-doc.md). Cần thời gian cho hình thì chèn lặng *giữa* câu bằng `tieng.doan_giong`, không kéo giãn giọng.
+3. **Tra trang phục, vũ khí, kiến trúc đúng thời,** lưu nguồn. Rồi mới xin ảnh.
+4. **Ảnh** theo `do-hoa-anh`. Rút bảng màu trước, dùng chung cho mọi ảnh và cho `canh.json`.
+5. **Dựng cảnh** theo `do-hoa-3d`. Mốc `vao` của chữ là mốc giọng cộng giây đặt giọng. Đầu cảnh đặt sớm hơn chữ đầu của câu khoảng 0,3 giây.
+6. **Tiếng:** `python3 $V/tieng.py <dự-án> --giong tho.mp3 --luc 1.2`, rồi `$D xay <dự-án>` một lần để trang nhận file tiếng. Trống, chiêng, đục đá, gió tự đặt theo `rung`, `loe`, `khac`, `vao`. Chỉnh tay bằng khoá `tieng` trong `canh.json` (xem đầu file `tieng.py`).
+7. **Xuất, gắn logo:**
 
-## Chữ trên hình (1080×1920)
+   ```
+   $D xuat <dự-án> phim.mp4
+   python3 $C logo phim.mp4 dang.mp4          # phim nền giấy sáng thì thêm --sang
+   ```
+8. **Kiểm** theo [chung/khung-hinh.md](../chung/khung-hinh.md).
 
-- **Vùng an toàn cho cả TikTok, Reels và Shorts: x 120–880, y 300–1240.** Riêng TikTok: x 120–950, y 250–1240. Đo bằng HyperFrames 0.10.71; đo lại khi nền tảng đổi giao diện.
-- Tối đa 2 dòng chính và 1 dòng phiên âm. Dòng chính 80–90 px, phiên âm từ 45 px.
-- Chữ không theo giọng: giữ ít nhất 0,5 giây + 0,3 giây mỗi từ.
-- Phông phải đủ dấu tiếng Việt. Đã thử tốt: Bona Nova SC (dáng khắc đá), Cormorant Garamond. Chữ Hán phồn thể: LXGW WenKai TC, chỉ lấy các tệp con chứa chữ cần dùng.
-- Khi từng từ hiện dần, dòng canh giữa trông lệch. Hiện cả dòng rồi *sáng dần* từng từ sẽ yên mắt hơn.
+## Nhịp
 
-## Bẫy đã gặp
+| Phần | Giây | Hình |
+| --- | --- | --- |
+| Mở | 0–2 | Khung đầu đã chuyển động. Không mở từ màn đen dài |
+| Thơ | theo giọng | Mỗi câu hoặc cặp câu một cảnh, 3–6 giây. Xen cảnh rộng với cảnh gần |
+| Cao trào | 2–4 | Chỗ ẩn dụ đổi trạng thái: `hat`, `khac`, hoặc `rung` cộng `loe`. **Một lần** |
+| Lặng | 0,5–1 | Trước câu quan trọng nhất: hình gần đứng yên, nền gần im |
+| Kết | 2–3 | Tên bài, tác giả. Chữ ký do lệnh `logo` nối |
 
-| Hiện tượng | Nguyên nhân và cách sửa |
-|---|---|
-| Xuất phim tự huỷ sau khoảng 1 phút | Chạy bằng `&` trong shell rồi shell thoát. Giữ tiến trình cha sống, hoặc dùng `--background` |
-| `check` báo lỗi `requestanimationframe_in_composition` ở `three.module.js` | Báo nhầm: nằm trong thư viện, cảnh không gọi tới. Lỗi ở tệp *của mình* thì phải sửa |
-| Vàng cháy thành vàng chanh | Bộ đệm 8 bit bị tràn. Dùng `HalfFloatType`, nén vùng sáng theo kênh lớn nhất rồi mới pha về trắng ấm |
-| Mặt trời xám sau khối hạt | Lớp nền tối phủ lên vùng đã tràn trắng. Cho mặt trời mọc sau khi hạt tan |
-| Đèn, hạt thành vệt khổng lồ trong bóng nước | `gl_PointSize` tính theo pixel, bộ đệm phản chiếu nhỏ hơn. Nhân tỉ lệ khi vẽ lượt phản chiếu |
-| Núi vỡ hạt khi máy bay sát | Tấm tranh quá gần. Mờ dần khi cách dưới 24 đơn vị và cho đường bay vòng qua |
-| Lửa lơ lửng cạnh đỉnh núi | Đừng đoán toạ độ. Tìm điểm cao nhất từ kênh trong suốt lúc tải ảnh |
-| Đảo lộ là miếng bìa khi nhìn từ trên | Tấm tranh chỉ hợp góc ngẩng dưới khoảng 15°. Nhìn từ trên thì cần khối 3D thật (Blender, GLB) |
-| Nhấp nháy, thiếu ảnh khi xuất | Dùng số ngẫu nhiên có hạt giống; báo sẵn sàng qua `window.__hf.buildReady` |
-
-## Trước khi giao
-
-- [ ] `hyperframes check` không còn lỗi thật, chữ trong vùng an toàn
-- [ ] `soat_phim.py`: khung nhảy đột ngột chỉ trùng cú loé cố ý, độ lớn quanh −14 LUFS
-- [ ] Người dùng đã nghe bằng tai. Máy chép lời chỉ bắt được sai chữ, không bắt được sai sắc thái
-- [ ] Đúng tác giả, người dịch; có ghi dị bản, giai thoại
-- [ ] Nói rõ chi tiết nào phỏng dựng; bật nhãn nội dung AI
-
-## Dùng cùng OpenMontage
-
-Xem `references/openmontage.md`.
+Làm bằng OpenMontage thì đọc [references/openmontage.md](references/openmontage.md).

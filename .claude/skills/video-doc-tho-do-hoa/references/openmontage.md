@@ -6,7 +6,7 @@
 
 ## Cài
 
-Chép thư mục `video-tho-su-thi` vào `.agents/skills/` của bản OpenMontage trên máy. Trong yêu cầu, bảo agent đọc `.agents/skills/video-tho-su-thi/SKILL.md` trước khi viết đề xuất.
+Chép ba thư mục `video-doc-tho-do-hoa`, `do-hoa-3d` và `chung` vào `.agents/skills/` của bản OpenMontage trên máy, giữ nguyên tên vì chúng gọi nhau bằng đường dẫn tương đối. Trong yêu cầu, bảo agent đọc `.agents/skills/video-doc-tho-do-hoa/SKILL.md` trước khi viết đề xuất.
 
 ## Những thứ phải khoá ngay ở đề xuất
 
@@ -22,6 +22,6 @@ Chép thư mục `video-tho-su-thi` vào `.agents/skills/` của bản OpenMonta
 
 ## Mẫu yêu cầu
 
-> Đọc `.agents/skills/video-tho-su-thi/SKILL.md`. Làm tập [tên bài] theo pipeline cinematic, runtime hyperframes, chế độ atelier. Giọng ElevenLabs [mã giọng], eleven_v4, tiếng Việt, có mốc từng chữ. Dừng cho tôi duyệt: bảng cảnh, giọng, phim nháp 540×960, rồi từng cảnh. Không xuất bản cuối khi tôi chưa duyệt từng cảnh.
+> Đọc `.agents/skills/video-doc-tho-do-hoa/SKILL.md`. Làm tập [tên bài] theo pipeline cinematic, runtime hyperframes, chế độ atelier. Giọng ElevenLabs [mã giọng], eleven_v4, tiếng Việt, có mốc từng chữ. Dừng cho tôi duyệt: bảng cảnh, giọng, phim nháp 540×960, rồi từng cảnh. Không xuất bản cuối khi tôi chưa duyệt từng cảnh.
 
 OpenMontage dùng giấy phép AGPL-3.0. Giữ mã của họ ở repo riêng, đừng chép vào repo này.

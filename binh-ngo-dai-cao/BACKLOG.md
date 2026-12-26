@@ -322,7 +322,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 
 | Ảnh | Cảnh |
 | --- | --- |
-| bia | Bia đá trống bên sông, để khắc chữ |
+| bia | Bia đá trống bên sông, để khắc chữ. Nằm ở kho chung `.claude/skills/chung/tai-san/anh`, vẫn gọi bằng tên `bia` |
 | trai | Nguyễn Trãi viết bên đèn |
 | vanhien, phongtuc | Văn hiến, phong tục |
 | nuisong | Núi sông từ trên cao, sông đỏ |
@@ -337,8 +337,8 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 
 - [ ] Mọi mục 🔎 của tập đã đổi thành ✅, có tên sách và chỗ tra.
 - [ ] Mục 💭 được nói bằng giọng phỏng đoán.
-- [ ] Prompt ảnh viết theo skill [viet-prompt-anh](../.claude/skills/viet-prompt-anh/SKILL.md), ảnh đã soát bằng mắt.
-- [ ] Dựng theo skill [dung-binh-tho](../.claude/skills/dung-binh-tho/SKILL.md), móc cuối phim đúng với tập kế tiếp trong bảng trên.
+- [ ] Prompt ảnh viết theo skill [do-hoa-anh](../.claude/skills/do-hoa-anh/SKILL.md), ảnh đã soát bằng mắt.
+- [ ] Dựng theo skill [video-binh-tho](../.claude/skills/video-binh-tho/SKILL.md), móc cuối phim đúng với tập kế tiếp trong bảng trên.
 - [ ] Bật nhãn nội dung AI khi đăng.
 - [ ] Cập nhật cột trạng thái ở bảng trên.
 

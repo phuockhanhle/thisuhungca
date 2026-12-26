@@ -1,9 +1,9 @@
 ---
-name: viet-prompt-anh
-description: Viết prompt tạo bộ ảnh cho một tập video của kênh Thi Sử Hùng Ca, dựa trên kế hoạch hoặc kịch bản của tập, để dán thẳng vào ChatGPT hoặc Codex. Prompt có mục tiêu và tiêu chí đạt cho từng ảnh, bắt model tự soát rồi vẽ lại ảnh chưa đạt. Dùng khi người dùng muốn có ảnh cho một tập, muốn prompt ảnh từ plan, hoặc gửi ảnh về để soát và viết prompt sửa.
+name: do-hoa-anh
+description: Tạo ảnh cho video của kênh Thi Sử Hùng Ca bằng ChatGPT. Viết prompt dán thẳng vào ChatGPT hoặc Codex, lấy bảng màu từ một ảnh reference rồi bắt cả bộ ảnh theo đúng màu đó, soát ảnh trả về, viết prompt sửa hoặc kéo màu lại bằng code. Dùng khi cần ảnh cho một tập, cần prompt ảnh từ kịch bản, muốn ảnh mới cùng màu với một ảnh có sẵn, hoặc khi người dùng gửi ảnh về để soát.
 ---
 
-# Viết prompt ảnh từ kế hoạch
+# Ảnh từ ChatGPT, bám màu reference
 
 Đầu ra là **một khối văn bản duy nhất**. Người dùng chép, dán vào ChatGPT, không phải sửa gì. Tên file ảnh trong prompt trùng tên dùng khi dựng phim.
 
@@ -14,10 +14,26 @@ description: Viết prompt tạo bộ ảnh cho một tập video của kênh Th
 Lấy bảng cảnh trong kịch bản của tập. Chưa có bảng cảnh thì dừng và làm bảng đó trước; prompt không cứu được kế hoạch mơ hồ.
 
 - Gộp cảnh: một ảnh dùng được cho 2–3 cảnh nếu đổi khung và chuyển động. Mỗi tập 5–8 ảnh.
-- Xem ảnh đã có trong `binh-ngo-dai-cao/anh/` trước khi đặt ảnh mới. Mở ảnh ra nhìn, đừng đoán theo tên. Ghi rõ ảnh nào dùng lại.
+- Xem ảnh đã có trong kho của series (ví dụ `binh-ngo-dai-cao/anh/`) trước khi đặt ảnh mới. Mở ảnh ra nhìn, đừng đoán theo tên. Ghi rõ ảnh nào dùng lại.
 - Chữ, bản đồ có tên, cán cân, mũi tên, chữ Hán: **để code vẽ**, không nhờ ảnh AI.
 
-### 2. Viết cho mỗi ảnh bốn thứ
+### 2. Rút bảng màu từ ảnh reference
+
+Hỏi người dùng ảnh nào là chuẩn màu. Không có thì dùng 1–2 ảnh đã đăng của series.
+
+```
+S=.claude/skills/do-hoa-anh/scripts
+python3 $S/bang_mau.py rut REF.jpg [REF2.jpg] --ra <tập>/bang-mau.json
+```
+
+Lệnh in một đoạn tiếng Anh có tên màu, mã hex, tỉ lệ và màu nhấn. Chép nguyên đoạn vào mục BẢNG MÀU của prompt. Lệnh cũng vẽ `bang-mau.jpg`, một dải ô màu.
+
+- **Nhìn `bang-mau.jpg` trước khi dùng.** Màu nhấn phải đúng thứ người dùng thích ở ảnh đó. Sai thì sửa thẳng trong đoạn chép.
+- Bộ ảnh có cả cảnh ngày và cảnh đêm thì đưa **hai** reference, một sáng một tối. Một ảnh ban ngày không dạy được màu của bóng tối.
+- Reference chỉ để lấy màu và chất liệu. Prompt đã có câu cấm chép bố cục, giữ nguyên.
+- Ảnh reference của người khác: chỉ lấy màu, không nhắc tên hoạ sĩ còn sống hay tên tác phẩm trong prompt.
+
+### 3. Viết cho mỗi ảnh bốn thứ
 
 | Mục | Câu hỏi phải trả lời |
 | --- | --- |
@@ -35,18 +51,18 @@ Tiêu chí tốt là thứ đếm được hoặc chỉ tay vào được.
 | Bố cục đẹp | Từ mép trên xuống 1/3 khung chỉ có trời hoặc sương |
 | Nhiều cảm xúc | Mắt nhìn xuống tờ giấy, tay cầm bút, ngòi bút chưa chạm giấy |
 
-### 3. Áp quy tắc bố cục cho phim
+### 4. Áp quy tắc bố cục cho phim
 
 Rút ra từ tập 1; vi phạm là phải cắt lại khung hoặc chữ đè lên mặt người.
 
 - Khổ dọc 9:16. Chữ thơ đặt trong vùng y 15–35% hoặc 48–62% chiều cao khung. Mỗi ảnh nói rõ vùng nào để trống.
 - Đầu người không cao hơn mốc 35% nếu vùng trên dành cho chữ.
 - Mặt phẳng để khắc chữ (bia, giấy, ván) phải trống trơn, nhìn thẳng, rộng khoảng nửa bề ngang trở lên.
-- Ba lớp xa gần tách bạch, có sương ở giữa, để làm chuyển động chiều sâu.
+- Ba lớp xa gần tách bạch, có sương ở giữa: `do-hoa-3d` sẽ cắt ảnh theo các lớp này. Vật ở gần không dính liền với vật ở xa.
 - Chủ thể cách mép khung ít nhất 8%, vì máy quay sẽ phóng vào.
 - Vật có thể bay hoặc rung (cờ, áo choàng, lửa) dùng màu đỏ gạch: script tìm vùng đỏ để làm gợn sóng.
 
-### 4. Tra trước khi tả
+### 5. Tra trước khi tả
 
 Trang phục, vũ khí, kiến trúc đúng thời, ghi nguồn vào kế hoạch. Chưa tra được thì tả trung tính và ghi "phỏng dựng".
 
@@ -56,7 +72,7 @@ Model hay lái sang Trung Hoa hoặc Nhật Bản. Tả bằng vật cụ thể 
 
 Không tả máu me cận cảnh. Không vẽ chân dung người có thật ở thời có ảnh chụp.
 
-### 5. Ghép vào mẫu
+### 6. Ghép vào mẫu
 
 Dùng `mau/prompt-chatgpt.md`, thay hết chỗ trong ngoặc nhọn. Dùng Codex thì thêm phần cuối của file mẫu.
 
@@ -65,16 +81,27 @@ Lưu kết quả vào thư mục của tập, tên `prompt-anh.md`, rồi đưa 
 Khi đưa, nhắc ba điều:
 
 - Chọn chế độ **Thinking**. Theo OpenAI, chế độ này tạo được nhiều ảnh từ một prompt và tự kiểm lại ảnh.
-- Đính kèm 1–2 ảnh mẫu phong cách từ tập trước, nếu có.
+- Đính kèm đúng ảnh reference đã rút màu, kèm `bang-mau.jpg`.
 - ChatGPT dừng giữa chừng thì gõ **tiếp**.
 
-### 6. Soát ảnh khi người dùng gửi về
+### 7. Soát ảnh khi người dùng gửi về
 
 ```
-python .claude/skills/viet-prompt-anh/scripts/kiem_anh.py THU_MUC_ANH --prompt prompt-anh.md
+python3 $S/kiem_anh.py THU_MUC_ANH --prompt prompt-anh.md     # tên, khổ, viền, vùng trống cho chữ
+python3 $S/bang_mau.py do THU_MUC_ANH --theo bang-mau.json     # lệch màu bao nhiêu, lệch về phía nào
 ```
 
-Script kiểm tên, khổ, cỡ, viền và độ trống của vùng chữ, rồi ghép `soat-anh.jpg`. Sau đó **tự nhìn từng ảnh** theo tiêu chí. Đừng tin bảng tự chấm của ChatGPT: model chấm bài của chính nó thường dễ dãi.
+Script không biết ảnh vẽ đúng nội dung hay không. **Tự nhìn từng ảnh** theo tiêu chí. Đừng tin bảng tự chấm của ChatGPT: model chấm bài của chính nó thường dễ dãi.
+
+| Kết quả đo màu | Làm gì |
+| --- | --- |
+| ĐẠT (tới 12% điểm ảnh lạc màu) | Dùng luôn |
+| CÂN (12–25%) | `bang_mau.py can THU_MUC_ANH --theo bang-mau.json --ra da-can`, rồi mở ảnh ra nhìn |
+| LỆCH (trên 25%) | Thử `can` trước. Màu nhấn bị mất hoặc ảnh bệt đi thì gửi prompt sửa màu |
+
+`can` giữ nguyên sáng tối, chỉ kéo sắc màu về reference, nên lệch màu đều cả ảnh thì không cần vẽ lại. Nó không cứu được ảnh thiếu hẳn màu nhấn.
+
+Phép đo chỉ so màu, không so độ sáng: cảnh đêm cùng bảng màu vẫn đạt. Ngưỡng chỉnh theo 13 ảnh của Bình Ngô đại cáo (12 ảnh đạt, `nuisong` xám hơn nên ra CÂN) và các bản cố ý làm lệch màu; chưa thử với ảnh ChatGPT vẽ theo prompt có bảng màu. Kênh đổi hẳn phong cách thì đo lại.
 
 Ảnh chưa đạt thì viết prompt sửa ngắn, chỉ cho ảnh đó:
 
@@ -85,6 +112,14 @@ Phải thành: <thấy gì, ở đâu>.
 Vẽ xong, nhìn lại và trả lời CÓ hoặc KHÔNG: <tiêu chí>. KHÔNG thì sửa tiếp, tối đa 3 lần.
 ```
 
+Prompt sửa màu:
+
+```
+Giữ nguyên hình vẽ, nét cọ và bố cục của <ten.png>. Chỉ sửa màu.
+Đang sai: <chép lời của lệnh đo: ngả xanh lạnh, màu rực quá...>.
+Phải thành: đúng bảng màu đã cho, cùng màu giấy với ảnh reference đính kèm.
+```
+
 Lỗi nhỏ (chữ lạ, tay thừa ngón) thì sửa. Sai bố cục hoặc sai mục tiêu thì vẽ lại từ đầu, vì sửa dần thường làm ảnh bệt đi.
 
 ## Tự kiểm prompt trước khi giao
@@ -93,9 +128,18 @@ Lỗi nhỏ (chữ lạ, tay thừa ngón) thì sửa. Sai bố cục hoặc sai
 - [ ] Người chưa đọc kịch bản có hiểu từng ảnh để làm gì không?
 - [ ] Mọi tiêu chí có trả lời được bằng mắt không? Xoá tiêu chí cần kiến thức ngoài ảnh.
 - [ ] Mô tả và tiêu chí có mâu thuẫn không (ví dụ "trời trống" mà lại có cờ ở phần trên)?
+- [ ] Đoạn BẢNG MÀU đã thay bằng đoạn của lệnh `rut`, và không mô tả ảnh nào dùng màu ngoài bảng?
 - [ ] Trong khối prompt không có dấu ba nháy ngược, để chép một lần là hết.
 - [ ] Có câu cho trường hợp chỉ vẽ được một ảnh mỗi lượt không?
 
-Ảnh đạt thì chuyển sang skill `dung-binh-tho`: `dung.py nhan THU_MUC_ANH`.
+## Ảnh đạt rồi thì đi đâu
+
+| Làm video | Lệnh |
+| --- | --- |
+| Bình thơ | `dung.py nhan THU_MUC_ANH` (skill `video-binh-tho`) |
+| Đọc thơ, cảnh 3D | Chép vào `<dự-án>/anh/` (skill `do-hoa-3d`) |
+| Đọc thơ, thuỷ mặc | `tach_muc.py` bóc nét mực khỏi giấy (skill `do-hoa-thuy-mac`) |
+
+Cần vật rời trên nền trong suốt (thuyền, đảo, lính) cho cảnh bay 3D: xin ChatGPT một bảng nhiều vật, nền trong suốt, cùng hướng sáng, rồi tách bằng `do-hoa-3d/scripts/tach_anh.py`.
 
 Ví dụ hoàn chỉnh: `binh-ngo-dai-cao/tap-03-xich-tu/`; bộ đã vẽ xong và lên phim: `binh-ngo-dai-cao/phu-toa-do-o-ma/`.

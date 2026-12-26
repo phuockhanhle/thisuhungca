@@ -1,47 +1,35 @@
 ---
-name: thuy-mac-loang-muc
-description: Làm video dọc 1080×1920 kiểu tranh thuỷ mặc loang mực cho kênh Thi Sử Hùng Ca, trong đó giọt mực rơi, một nét bút chạy qua sông núi, cảnh thấm ra từ nét và thơ hiện theo giọng đọc. Dùng khi người dùng muốn làm video thơ hoặc phong cảnh kiểu thuỷ mặc, tranh mực, loang mực, ink wash, sumi-e, hoặc nói "cách E".
+name: do-hoa-thuy-mac
+description: Vẽ tranh thuỷ mặc chuyển động với vết mực loang: giọt mực rơi, một nét bút chạy qua sông núi, cảnh thấm ra từ nét. Có núi đá vôi Việt Nam vẽ bằng code, và bóc được nét mực của tranh ChatGPT để tranh đó tự loang ra giấy. Dùng khi cần tranh thuỷ mặc, tranh mực, mực loang, vết mực, ink wash, sumi-e, ink bleed, cho phim hoặc làm ảnh nền.
 ---
 
-# Video thuỷ mặc loang mực
+# Tranh thuỷ mặc và mực loang
 
-Một nét bút không đứt chạy suốt bức tranh cuộn khổ ngang. Máy quay bám ngòi bút, núi sông thấm ra từ nét, chữ hiện theo giọng đọc. Mỗi bài thơ chỉ cần một file `canh.json`. Không phải sửa code.
+Một nét bút không đứt chạy suốt bức tranh cuộn khổ ngang. Máy quay bám ngòi bút, núi sông thấm ra từ nét. Mỗi cảnh chỉ cần một file `canh.json`, không phải sửa code. Skill này chỉ lo **hình**. Lời thơ, giọng, xuất phim có tiếng: skill `video-doc-tho-thuy-mac`.
 
-Hợp với bài ngắn, tĩnh, có phong cảnh: thơ thiền, thơ thu, thơ đề núi. Không hợp với cảnh trận đánh hay cận mặt nhân vật.
+Hợp với bài tĩnh, có phong cảnh. Không hợp với trận đánh hay cận mặt: dùng `do-hoa-3d`.
 
 ## Quy trình
 
-Trong các lệnh dưới, `$S` là thư mục chứa file này.
+`$S` là `.claude/skills/do-hoa-thuy-mac`. Cài đặt: [chung/README.md](../chung/README.md).
 
-1. **Chốt lời thơ.** Đối chiếu nguyên văn với nguồn, ghi đúng tác giả và người dịch. Đổi lời về sau là phải khớp lại chữ và xuất lại.
-2. **Có giọng đọc và mốc từng chữ.**
-   - Đọc cả bài một lần liền mạch, một sắc thái. Không ghép nhiều lần đọc. Chỉ đọc thơ, không thêm lời dẫn, trừ khi người dùng muốn.
-   - Giọng ElevenLabs: lấy trường `words` nó trả về, bỏ các mục thuộc chỉ dẫn trong ngoặc vuông.
-   - Người dùng tự thu: `python3 $S/scripts/moc_chu.py giong.mp3 "toàn bộ lời" --luc 3.0`. `--luc` là giây đặt giọng vào video.
-3. **Tạo dự án:** `bash $S/scripts/moi.sh <dự-án> [$S/vi-du/qua-deo-ngang.json]`
-4. **Sửa `canh.json`**, rồi `python3 $S/scripts/dung_tranh.py <dự-án>`. Mở `cuon.jpg` để xem cả bức cuộn, có vạch toạ độ và giây tại từng điểm của nét.
-5. **Chụp thử:** `bash $S/scripts/xem.sh <dự-án> 0.4,1.5,3,5,8,11`, rồi mở `xem.jpg`. Sửa tới khi ổn. Chưa xuất cả video.
-6. **Tiếng:** `python3 $S/scripts/tieng.py <dự-án> [--giong giong.mp3 --luc 3.0]`, sau đó chạy lại `dung_tranh.py` một lần để trang nhận file tiếng.
-7. **Xuất và nén:**
+1. **Tạo dự án:** `bash $S/scripts/moi.sh <dự-án> [$S/vi-du/de-truyen-dang.json]`
+2. **Sửa `canh.json`**, rồi `python3 $S/scripts/dung_tranh.py <dự-án>`. Mở `cuon.jpg` để xem cả bức cuộn, có vạch toạ độ và giây tại từng điểm của nét.
+3. **Chụp thử:** `bash $S/scripts/xem.sh <dự-án> 0.4,1.5,3,5,8,11`, rồi mở `xem.jpg`. Sửa tới khi ổn. Chưa xuất cả phim.
+4. **Xuất:** theo skill `video-doc-tho-thuy-mac`. Cần một tấm ảnh tĩnh thì chụp giây cuối:
 
    ```
-   cd <dự-án>
-   npx --yes hyperframes@0.10.65 render . --fps 24 -o goc.mp4 --no-browser-gpu
-   ffmpeg -i goc.mp4 -c:v libx264 -crf 19 -maxrate 12M -bufsize 24M -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart dang-tiktok.mp4
+   npx --yes hyperframes@0.10.71 snapshot <dự-án> --at 14.5 --no-browser-gpu -o <thư-mục-ra>
    ```
-
-   Trên máy 2 nhân không có GPU, 16 giây mất khoảng 7 phút. Chạy nền với giới hạn thời gian dài. Máy có GPU thì bỏ `--no-browser-gpu`.
-8. **Kiểm tra video đã nén:** xem lại một dải khung hình, và nhờ người dùng nghe bằng tai. Claude không nghe được, đừng nói là đã nghe.
-
-Cần có: Node.js 22.19+, Python 3 với `numpy` và `opencv-python-headless`, `gcc`, `ffmpeg`, `git`.
 
 ## canh.json
 
-Toạ độ tính bằng pixel trên bức cuộn: x sang phải, y xuống dưới, cao 1920. Xem hai mẫu trong `vi-du/`: `cao-tat-thi-chung.json` (đủ cành và hoa) và `qua-deo-ngang.json` (tối giản).
+Toạ độ tính bằng pixel trên bức cuộn: x sang phải, y xuống dưới, cao 1920. Ba mẫu trong `vi-du/`: `cao-tat-thi-chung.json` (cành và hoa mai), `qua-deo-ngang.json` (tối giản), `de-truyen-dang.json` (vịnh núi đá vôi Việt Nam).
 
 | Khoá | Ý nghĩa |
 |---|---|
-| `thoi_luong` | Độ dài video, giây |
+| `thoi_luong` | Độ dài, giây |
+| `dich_y` | Đẩy cả bức tranh xuống bấy nhiêu điểm ảnh, chữ giữ nguyên. Dùng khi núi chạm vào thơ (các mẫu dùng 90–125) |
 | `duong` | Các điểm nét bút đi qua: `[x, y]` hoặc `[x, y, giây]`. Điểm đầu là chỗ giọt mực rơi. Điểm đầu và điểm cuối bắt buộc có giây, các điểm giữa có giây khi cần khớp giọng |
 | `nui` | Núi gần: `tranh`, `x` (tâm), `chan` (y chân núi), `co` (tỉ lệ), `dam` (0–1), `lat` (lật ngang). Liệt kê từ sau ra trước |
 | `nui_xa` | Núi xa mờ, trôi chậm bằng nửa. `x` tính trên lớp riêng: điểm ở mép trái màn hình là nửa vị trí máy quay |
@@ -51,20 +39,38 @@ Toạ độ tính bằng pixel trên bức cuộn: x sang phải, y xuống dư�
 | `canh` | Cành mọc từ nét: `[vị trí 0–1 dọc nét, góc rad, dài, dày]`. Góc âm là hướng lên |
 | `hoa` | Một bông: `vi_tri`, `co` (tối đa 98), `giay` nở. `nu: false` để bỏ nụ |
 | `chu` | Mỗi đoạn: `dong` (1–2 dòng) và `vao` (giây hiện từng chữ), hoặc `tu` và `den` để chia đều. `ra` là giây tắt. Tuỳ chọn `x`, `y`, `co` |
-| `ten_bai`, `trien` | `chu`, `giay`, `y` |
+| `ten_bai`, `trien` | `chu`, `giay`. Mặc định tên bài nằm ngay dưới đoạn thơ cuối, dấu triện đi liền sau. Đổi chỗ bằng `x`, `y` |
 | `but` | Tuỳ chọn. `rong` và `kho` dọc nét, dạng `[[vị trí 0–1, giá trị], ...]`. Khô càng cao, vết lông bút càng rõ |
 | `toc_do_loang` | Mặc định 1. Tăng thì mực thấm nhanh hơn |
 | `hat_giong` | Đổi số này để có dáng cành, gợn nước khác |
 
-Mười sáu ngọn núi có sẵn nằm trong `vi-du/kho-nui.jpg`. Muốn dùng núi riêng, đặt PNG nền trong suốt vào `<dự-án>/tranh/ten.png` rồi ghi `"tranh": "ten"`. Ảnh nên rộng ít nhất 600 px.
+Chữ mặc định bắt đầu ở x 120, y 300, cỡ 90. Dòng dài quá vùng an toàn tự thu nhỏ.
 
-## Nguyên tắc dàn cảnh
+## Ba nguồn tranh
+
+| Nguồn | Tên trong `tranh` | Hợp với |
+| --- | --- | --- |
+| **Núi đá vôi Việt Nam**, vẽ bằng code | `dv1`–`dv8`, xem `vi-du/kho-da-voi.jpg` | Hạ Long, Ninh Bình, Cao Bằng, Phong Nha |
+| Núi thuỷ mặc có sẵn | `s1p0`–`s2p7`, xem `vi-du/kho-nui.jpg` | Thơ thiền, núi cao chung chung. Mang dáng tranh Trung Hoa |
+| **Tranh riêng của bạn** (ChatGPT vẽ) | Tên file trong `<dự-án>/tranh/` | Bài gắn với một nơi cụ thể: đèo, làng, chùa, cánh đồng |
+
+Muốn thêm dáng núi đá vôi khác: `python3 $S/scripts/nui_da_voi.py <dự-án>/tranh --so 8 --hat 5`. Đổi `--hat` là ra bộ núi mới.
+
+**Đưa tranh ChatGPT vào loang mực:** tranh phải là nét mực trên giấy trơn.
+
+```
+python3 $S/scripts/tach_muc.py anh/lang.png <dự-án>/tranh/lang.png [--vung 0,0.1,1,0.6] [--rong 1180]
+```
+
+Lệnh bóc nét mực khỏi nền giấy, làm mép tan không đều như mực thấm hết giấy. Rồi đặt vào `nui` như một ngọn núi: `{"tranh": "lang", "x": 1900, "chan": 1520}`. Nền giấy còn dính thì tăng `--nguong`, mất nét nhạt thì giảm.
+
+## Dàn cảnh
 
 - **Nét bút dẫn nghĩa bài thơ.** Quyết định nét hoá thành gì ở câu cuối (cành mai, mái chùa, con đường) rồi mới xếp núi.
-- **Khớp giọng bằng mốc giây trên `duong`.** Cảnh hiện ở nơi ngòi bút đi qua, nên muốn núi hiện đúng câu nào thì cho nét tới x đó ngay trước câu ấy.
+- **Khớp nhịp bằng mốc giây trên `duong`.** Cảnh hiện ở nơi ngòi bút đi qua, nên muốn núi hiện đúng câu nào thì cho nét tới x đó ngay trước câu ấy.
 - **Tốc độ 400–700 px/giây.** Script in ra tốc độ nhanh nhất. Bài dài thì đi chậm lại: bức cuộn rộng tối đa 8192 px.
-- **Chừa phần trên cho chữ.** Hai dòng chữ mặc định nằm từ y 190 đến 425, nên đỉnh núi gần nên thấp hơn y 500.
-- **Khung cuối phải thoáng.** Dừng `nuoc` và thuyền trước khung cuối để tên bài và dấu triện không đè lên. Script cảnh báo khi bị đè. Tránh đặt chữ quan trọng dưới y 1550 vì giao diện TikTok che.
+- **Chừa phần trên cho chữ.** Hai dòng thơ và tên bài nằm từ y 300 đến 590, nên đỉnh núi gần nên thấp hơn y 620. Sửa nhanh bằng `dich_y`.
+- **Khung cuối phải thoáng.** Tên bài và dấu triện hiện ở đây. Script cảnh báo khi chữ ra ngoài vùng an toàn hoặc đè lên thuyền, gợn nước.
 - **Một màu nhấn duy nhất,** đỏ son, dành cho câu cuối và dấu triện.
 - **Mỗi đoạn chữ đứng yên ít nhất nửa giây** sau khi chữ cuối hiện đủ.
 
@@ -76,9 +82,8 @@ Vì mọi khung hình chỉ phụ thuộc vào giây, video xuất ra không nh�
 
 `index.html`, `lib/data.js` và phần lớn `assets/` là file sinh ra. Sửa `canh.json`, không sửa trực tiếp.
 
-## Lưu ý khi đăng
+## Bản quyền
 
-- Tranh núi có sẵn do AI vẽ, nên bật nhãn nội dung AI.
-- Núi trong kho mang dáng tranh Trung Hoa. Bài gắn với địa danh Việt Nam cụ thể nên dùng tranh núi riêng.
+- Tranh núi `s1p0`–`s2p7` do AI vẽ, nên bật nhãn nội dung AI khi đăng. Núi `dv` vẽ hoàn toàn bằng code.
 - Tranh núi, giọt mực, vết toé: [OpenShanshui](https://github.com/flowith-ai/OpenShanshui), MIT, © 2026 Flowith. `moi.sh` tải đúng một phiên bản đã ghim. Không dùng nhạc và logo của repo đó vì chúng không theo MIT.
 - Phông Cormorant Garamond và Be Vietnam Pro: OFL. three.js: MIT. GSAP: giấy phép riêng của GSAP.

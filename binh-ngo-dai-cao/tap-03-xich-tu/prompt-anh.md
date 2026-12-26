@@ -1,6 +1,6 @@
 # Prompt ảnh tập 3
 
-Chép cả khối dưới đây vào ChatGPT, chế độ Thinking. Đính kèm `haokiet.jpg` và `trai.jpg` trong thư mục `../anh` làm mẫu phong cách. ChatGPT dừng giữa chừng thì gõ **tiếp**.
+Chép cả khối dưới đây vào ChatGPT, chế độ Thinking. Đính kèm `haokiet.jpg` và `trai.jpg` trong thư mục `../anh` làm reference màu, kèm `bang-mau.jpg` ở thư mục này. ChatGPT dừng giữa chừng thì gõ **tiếp**.
 
 ```
 Bạn là hoạ sĩ kiêm người soát ảnh cho một video lịch sử dọc 9:16. Bạn vừa vẽ, vừa tự chấm, và chỉ giao ảnh đạt yêu cầu.
@@ -11,8 +11,18 @@ VẬT NỐI CẢ BỘ: một mảnh vải đỏ gạch. Nó bọc đứa bé ở
 SỐ ẢNH: 7. Mỗi ảnh là một file riêng. Không ghép nhiều cảnh vào một ảnh.
 
 === PHONG CÁCH CHUNG (áp cho mọi ảnh) ===
-Vertical 9:16 ink wash painting on aged warm parchment, sepia and black ink, bold expressive dry brushwork with visible bristle streaks and deep pooled black ink, crisp edges, no uniform fine grain or canvas texture, single accent colour faded brick red, soft mist between layers, clear foreground, midground and background.
-Nếu tôi có đính kèm ảnh mẫu: lấy đúng nét vẽ, màu và chất giấy của ảnh đó, không chép bố cục.
+Vertical 9:16 ink wash painting on aged warm parchment, sepia and black ink, bold expressive dry brushwork with visible bristle streaks and deep pooled black ink, crisp edges, no uniform fine grain or canvas texture, single accent colour as listed in the palette, soft mist between layers, clear foreground, midground and background.
+Hai ảnh tranh đính kèm là ảnh reference: lấy đúng màu, nét vẽ và chất giấy của hai ảnh đó. Không chép bố cục, nhân vật hay vật thể trong ảnh. Ảnh dải ô màu chỉ để so màu.
+
+=== BẢNG MÀU (áp cho mọi ảnh, kể cả cảnh đêm) ===
+Colour palette, sampled from the attached reference image. Use only these colours and blends between them:
+- light tan #DBB088, about 16% of the reference
+- mid-tone tan #A57F61, about 13% of the reference
+- dark brown #6A5442, about 14% of the reference
+- very dark warm grey #3B2F24, about 23% of the reference
+- near-black ink #191510, about 31% of the reference
+- ACCENT: dark brick red #9A583F, small areas only, at most 6% of the picture
+Darkest areas are #110F0B, never pure black. Lightest areas are #E2BE96, never pure white. No other hue anywhere.
 
 === LỖI LOẠI NGAY (có một lỗi là phải vẽ lại) ===
 L1. Có chữ, số, chữ Hán, con dấu, chữ ký hoặc hình mờ ở bất cứ đâu, kể cả trên sách và cờ.
@@ -22,6 +32,7 @@ L4. Thừa hoặc thiếu ngón tay, chân tay dính nhau, mặt méo.
 L5. Có vật hiện đại, tóc đuôi sam, kimono hoặc giáp samurai.
 L6. Có máu, vết thương, xác người hoặc cảnh đánh đập.
 L7. Ảnh mềm nhoè như phủ một lớp vân li ti, không thấy nét cọ.
+L8. Có mảng màu nằm ngoài BẢNG MÀU, hoặc giấy sáng hơn, vàng hơn, lạnh hơn ảnh reference.
 
 === DANH SÁCH ẢNH ===
 
@@ -106,14 +117,14 @@ Bố cục: gốc trúc và chồng trúc ở 45% phía dưới; rừng còn l�
 Với từng ảnh, từ ảnh 1:
 B1. Vẽ ảnh.
 B2. Nhìn lại chính tấm ảnh vừa vẽ. Viết một câu tả những gì THẬT SỰ có trong ảnh, không chép lại mô tả của tôi.
-B3. Chấm L1 đến L7 và từng tiêu chí "Đạt khi". Mỗi dòng ghi ĐẠT hoặc KHÔNG, kèm bằng chứng nhìn thấy ở vị trí nào. Không chắc thì ghi KHÔNG.
+B3. Chấm L1 đến L8 và từng tiêu chí "Đạt khi". Mỗi dòng ghi ĐẠT hoặc KHÔNG, kèm bằng chứng nhìn thấy ở vị trí nào. Không chắc thì ghi KHÔNG.
 B4. Che chữ đi và hỏi: ảnh có đạt mục tiêu trong một giây không?
 B5. Còn bất kỳ KHÔNG nào thì nói nguyên nhân, rồi:
    - lỗi nhỏ, bố cục đúng: sửa đúng chỗ đó, giữ nguyên phần còn lại;
    - sai bố cục hoặc sai mục tiêu: viết lại mô tả và vẽ lại từ đầu.
    Sau đó quay lại B2. Mỗi ảnh tối đa 3 lần vẽ.
 B6. Hết 3 lần vẫn chưa đạt: giữ bản tốt nhất, ghi rõ tiêu chí còn hỏng, rồi sang ảnh sau.
-B7. Từ ảnh 2 trở đi, so với ảnh 1: cùng nét vẽ, cùng màu, cùng chất giấy. Lệch thì vẽ lại. Riêng ảnh 6: đặt cạnh ảnh 1, hai mảnh vải phải cùng màu.
+B7. Đặt ảnh vừa vẽ cạnh ảnh reference và ảnh 1: cùng nét vẽ, cùng màu giấy, cùng màu mực, cùng màu nhấn. Lệch thì vẽ lại. Riêng ảnh 6: đặt cạnh ảnh 1, hai mảnh vải phải cùng màu.
 
 Làm liên tục cho đến hết danh sách, không hỏi lại tôi.
 Nếu bạn chỉ vẽ được một ảnh mỗi lượt: sau mỗi ảnh in bảng chấm và dòng "TIẾP THEO: ảnh [số], lần [số]". Tôi gõ "tiếp" thì làm đúng việc đó.

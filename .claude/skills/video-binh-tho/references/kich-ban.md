@@ -1,9 +1,4 @@
----
-name: "binh-tho-tiktok"
-description: "Viết kịch bản TikTok bình thơ, hịch, cáo Việt Nam: hook, xướng thơ, bình, chốt. Dùng khi cần chọn đoạn thơ hay, viết hook, viết lời bình hoặc sửa kịch bản cho kênh Thi Sử Hùng Ca."
----
-
-# Bình thơ TikTok
+# Viết kịch bản bình thơ
 
 Mỗi video làm hai việc, ở hai chỗ khác nhau:
 
@@ -111,4 +106,6 @@ Viết **lời giải trước, hook sau cùng**. Hook chỉ được hứa đi�
 
 ## Sau khi chốt lời
 
-Ghi vào `kich-ban.md` của tập, theo mẫu `binh-ngo-dai-cao/tap-03-xich-tu/kich-ban.md`. Viết prompt ảnh bằng skill `viet-prompt-anh`, dựng bằng skill `dung-binh-tho`. Đổi lời sau khi đã thu giọng là phải khớp lại gần hết, nên chờ người dùng duyệt lời trước.
+Ghi vào `kich-ban.md` của tập, theo mẫu `binh-ngo-dai-cao/tap-03-xich-tu/kich-ban.md`. Chờ người dùng duyệt lời rồi mới thu giọng.
+
+Đoạn hay nhưng không có gì để giải thì làm video chỉ đọc thơ: `video-doc-tho-thuy-mac` (tĩnh, phong cảnh) hoặc `video-doc-tho-do-hoa` (người, trận đánh, sử thi).

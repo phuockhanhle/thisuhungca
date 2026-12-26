@@ -1,0 +1,18 @@
+{
+ "thoi_luong": 16,
+ "fps": 24,
+ "kho_anh": "binh-ngo-dai-cao/anh",
+ "canh": [
+  {"kieu": "lop", "den": 5, "anh": "bach-dang", "lop": 4, "suong": 0.45, "toi": 0.45, "may": [[0, 0.1, 0.0, 0.3], [5, -0.1, 0.03, 0.9]]},
+  {"kieu": "lop", "den": 16, "anh": "trai", "lop": 4, "suong": 0.12, "toi": 0.35, "vao": {"kieu": "muc", "dai": 1.0}, "den_sang": [[0.87, 0.66, 0.13, 0.5]],
+   "may": [[0, 0.1, 0.0, 0.3], [11, -0.08, 0.02, 0.85]]}
+ ],
+ "hat": [
+  {"tu": 5.8, "den": 15.5, "hinh": [{"chu": "武", "co": 520, "y": 900}, {"anh": "kiem", "co": 760, "y": 930}, {"anh": "but", "co": 760, "y": 930}], "moc": [7.4, 10.4], "doi": 1.6, "vo": 13.6}
+ ],
+ "vfx": {"bui": 0.4, "mua": [[0, 0.9], [4, 0.9], [5.2, 0]], "loe": [[13.6, 0.3]], "rung": [[13.6, 1]], "tat_ve_den": true},
+ "chu": [
+  {"dong": ["Xếp võ,"], "tu": 8.0, "den": 8.6, "ra": 10.2, "y": 310},
+  {"dong": ["chấn hưng nghiệp", "thái bình"], "tu": 10.8, "den": 13.4, "ra": 15.4, "y": 310, "nen": true}
+ ]
+}

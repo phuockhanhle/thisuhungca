@@ -52,8 +52,8 @@ def rut(fs, ra):
         k = 2 if nh.mean() > .05 else 1; _, lb, ct = cum(X[nh], k); m = np.bincount(lb.ravel(), minlength=k) / len(lb) * nh.mean()
         nhan = [dict(hex=hexa(c), ten=ten(c), phan=max(1, round(float(q) * 100))) for c, q in sorted(zip(ct, m), key=lambda z: -z[1])]
     pt = np.percentile(X[:, 0], [2, 50, 98]).round().astype(int).tolist()
-    d = dict(tu=[Path(f).name for f in fs], mau=mau, nhan=nhan, sang=pt, diem=X[r.permutation(len(X))[:12000]].round(1).tolist())
-    Path(ra).write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    d = dict(tu=[Path(f).name for f in fs], mau=mau, nhan=nhan, sang=pt, diem=X[r.permutation(len(X))[:6000]].round(0).astype(int).tolist())
+    Path(ra).write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # tấm màu để nhìn và để đính kèm vào ChatGPT
     t = np.full((300, 1200, 3), 255, np.uint8); x = 0; ds = mau + nhan
     for q in ds:
@@ -63,7 +63,7 @@ def rut(fs, ra):
     print("Chép đoạn này vào mục BẢNG MÀU của prompt:\n")
     print("Colour palette, sampled from the attached reference image. Use only these colours and blends between them:")
     for q in mau: print(f"- {q['ten']} {q['hex']}, about {q['phan']}% of the reference")
-    for q in nhan: print(f"- ACCENT: {q['ten']} {q['hex']}, small areas only, at most {max(3, round(q['phan'] * 1.3))}% of the picture")
+    for q in nhan: print(f"- ACCENT: {q['ten']} {q['hex']}, small areas only, at most {max(6, round(q['phan'] * 1.5))}% of the picture")
     if not nhan: print("- no accent colour")
     print(f"Darkest areas are {hexa(np.percentile(X[X[:, 0] <= pt[0] + 3], 50, axis=0))}, never pure black. Lightest areas are {hexa(np.percentile(X[X[:, 0] >= pt[2] - 3], 50, axis=0))}, never pure white. No other hue anywhere.")
     print("\nĐã ghi", ra, "và", Path(ra).with_suffix(".jpg"))
