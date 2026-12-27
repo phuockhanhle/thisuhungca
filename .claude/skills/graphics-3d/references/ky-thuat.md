@@ -1,6 +1,6 @@
 # Kỹ thuật bên trong
 
-Bộ máy: `template/lib/may3d.js`. Tách lớp: `scripts/tach_lop.py`.
+Bộ máy: `template/lib/may3d.js` (cảnh ảnh, bay, khắc, hạt, chuyển cảnh, hậu kỳ), `dia-hinh.js` (thế giới dựng bằng code), `hieu-ung.js` (lửa, khói, thứ rơi, sét). Tách lớp: `scripts/tach_lop.py`. Vật dựng: `scripts/ve_vat.py`.
 
 ## Luật không được phá
 
@@ -23,6 +23,14 @@ Bộ máy: `template/lib/may3d.js`. Tách lớp: `scripts/tach_lop.py`.
 - Mỗi tấm xoay theo góc ngang của máy, tan vào màu sương theo khoảng cách, chân tấm có sương thấp.
 - Đường bay nối bằng Hermite đơn điệu (`track`) để không vọt quá mốc.
 
+## Thế giới `dia-hinh`
+
+- Mặt đất là lưới độ cao 384×384 trên 2 km. Núi dùng nhiễu sống núi bẻ cong, rồi thả 90.000 giọt nước cho xói thành khe. Tính một lần lúc tải, khoảng nửa giây.
+- Ruộng bậc thang: lưới giữ độ cao trơn, bờ ruộng vẽ trong shader nên sắc nét ở mọi khoảng cách.
+- Cỏ quấn vòng quanh máy quay: lá nào lọt ra sau lưng thì hiện lại ở xa phía trước. Vị trí vẫn cố định theo thế giới nên tua tới đâu cũng đúng.
+- Số ngẫu nhiên dùng `gieo()` riêng, **không gọi `rnd()`**: gọi `rnd()` là làm lệch cách rải của phim cũ.
+- Thêm một dạng đất: thêm nhánh trong `matDat()`, thêm màu mặc định, thêm tên vào phần kiểm ở `dung.py`. Thử trên cả bốn `gio`.
+
 ## Thêm một kiểu cảnh
 
 Viết hàm `canhMoi(c)` trả về `{async tai(), ve(t, rt)}`, thêm vào `KIEU`, rồi thêm phần kiểm và chép ảnh trong `xay()` của `dung.py`. `ve` phải vẽ vào `rt` và không giữ trạng thái giữa hai lần gọi.
@@ -32,6 +40,8 @@ Viết hàm `canhMoi(c)` trả về `{async tai(), ve(t, rt)}`, thêm vào `KIEU
 | Hiện tượng | Nguyên nhân và cách sửa |
 | --- | --- |
 | Khung đen, chữ vẫn hiện | Lỗi JavaScript hoặc shader. Mở `index.html` qua một máy chủ web cục bộ và xem bảng lỗi của trình duyệt |
+| Mây thành tinh thể nhọn | Dời đỉnh lưới bằng nhiễu gấp khúc. Chỉ dời bằng nhiễu mượt, chi tiết để cho phần tô sáng |
+| Cỏ mất ở gần máy | Đất thấp hơn mức nước nên bị bỏ cỏ. Chỉ đặt `nuoc` khi cảnh có nước |
 | Nền giấy cháy trắng | `quang`, `tia` hoặc `suong` quá cao trên nền sáng |
 | Vật thể có viền ma | Ảnh có quầng sáng quanh vật. Vẽ lại ảnh với vật tách bạch khỏi nền |
 | Đất quanh cọc, giáo bị kéo thành vệt | Vật gần và đất nằm chung một lớp. Tăng `lop` lên 4 |

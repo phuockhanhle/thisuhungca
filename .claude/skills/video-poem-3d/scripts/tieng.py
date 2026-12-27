@@ -43,10 +43,19 @@ for b, e, c in C:
     if c["kieu"] == "bay" and c.get("mat", "nuoc") == "nuoc":
         s = song_bien(int((e - b) * SR)); s *= np.interp(np.arange(len(s)) / SR, [0, .8, e - b - .6, e - b], [0, 1, 1, 0]); dat(nen, s, b, 5 * T.get("song", .5))
     v = c.get("vao") or {}
-    if v.get("kieu") in ("muc", "vang"): dat(nen, whoosh(v.get("dai", .8) * 1.3, 300, 2600), b - v.get("dai", .8) * .7, .16)
+    if v.get("kieu", "cat") not in ("mo", "cat"): dat(nen, whoosh(v.get("dai", .8) * 1.3, 300, 2600), b - v.get("dai", .8) * .7, .16)
 for h in K.get("hat", []):
     for x in h.get("moc", []): dat(nen, whoosh(h.get("doi", 1.8), 500, 4500), x, .14); dat(nen, lap_lanh(h.get("doi", 1.8) + .8, 3), x + .2, .5)
     if h.get("vo"): dat(nen, lap_lanh(4, 4), h["vo"], .7)
+# cảnh dia-hinh: gió trên cỏ, lửa nổ lách tách; sét thì có sấm tới sau nửa giây
+for b, e, c in C:
+    m = int((e - b) * SR); w = np.interp(np.arange(m) / SR, [0, .5, e - b - .5, e - b], [0, 1, 1, 0])
+    if c.get("co") or c["kieu"] == "dia-hinh": dat(nen, sosfilt(butter(2, [180, 1500 if c.get("co") else 700], "band", fs=SR, output="sos"), rng.standard_normal(m)) * w * (.55 + .45 * np.sin(np.arange(m) / SR * 1.1)), b, .045 if c.get("co") else .022)
+    if c.get("lua"):
+        s = sosfilt(butter(2, 260, fs=SR, output="sos"), rng.standard_normal(m)) * .35
+        for i in rng.integers(0, max(1, m - 2400), int((e - b) * 14)): s[i:i + 2400] += rng.standard_normal(2400) * np.exp(-np.arange(2400) / rng.uniform(60, 420)) * rng.uniform(.1, .7)
+        dat(nen, s * w, b, .07)
+for q in X.get("set", []): m = int(3.2 * SR); z = np.arange(m) / SR; dat(nen, sosfilt(butter(2, 190, fs=SR, output="sos"), rng.standard_normal(m)) * (1 - np.exp(-z * 14)) * np.exp(-z * 1.5) * (.7 + .3 * np.sin(z * 9)), q[0] + .5, 1.1 * (q[1:] or [1])[0])
 mua = X.get("mua", 0)
 if mua: nen += (sosfilt(butter(2, [900, 9000], "band", fs=SR, output="sos"), rng.standard_normal(n)) * .035 * (np.interp(t, *zip(*mua)) if isinstance(mua, list) else mua))[:, None]
 nen = vang(nen, 2.2, .5, 150, 6000, .22) * np.interp(t, [0, .02, DAI - 1.2, DAI], [0, 1, 1, 0])[:, None]

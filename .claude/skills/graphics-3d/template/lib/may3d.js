@@ -2,6 +2,8 @@
 // Luật: khung hình chỉ phụ thuộc vào t. Không đồng hồ thật, không Math.random(), không mô phỏng tuần tự.
 import * as THREE from "./three.module.js";
 import K from "./data.js";
+import {canhDiaHinh} from "./dia-hinh.js";
+import {luaKhoi,thuRoi,tiaSet} from "./hieu-ung.js";
 const W=1080,H=1920,V2=THREE.Vector2,V3=THREE.Vector3,C3=THREE.Color,RAD=Math.PI/180;
 const R=new THREE.WebGLRenderer({canvas:document.getElementById("c"),preserveDrawingBuffer:true,antialias:false});
 R.setSize(W,H,false);R.outputColorSpace=THREE.LinearSRGBColorSpace;R.autoClear=false;R.setClearColor(0,1);
@@ -34,22 +36,26 @@ const anh=u=>new Promise((o,k)=>{const i=new Image;i.onload=()=>o(i);i.onerror=k
 const RUNG=(K.vfx.rung||[]);const rung=(t,n=7,w=55)=>{let s=0;for(const[d,g=1]of RUNG)if(t>=d&&t<d+1.2)s+=g*Math.exp(-(t-d)*n)*Math.sin((t-d)*w);return s};
 const den3=ds=>{const o=(ds||[]).slice(0,4).map(q=>new THREE.Vector4(q[0],q[1],q[2],q[3]));while(o.length<4)o.push(new THREE.Vector4(0,0,1,0));return o};
 
+const B3={THREE,R,G,U,SN,M,mau,track,cl,ss,mix,tai:(...a)=>tai(...a),rung,W,H,RAD};      // đồ nghề đưa cho dia-hinh.js và hieu-ung.js
+
 // ================= CẢNH "lop": một ảnh phẳng tách lớp, máy quay đi thật giữa các lớp
 function canhLop(c){
  const zg=c.gan||3,zx=c.xa||13,tan=Math.tan((c.goc||52)*RAD/2),cam=new THREE.PerspectiveCamera(c.goc||52,W/H,.05,300),S=new THREE.Scene();cam.rotation.order="YXZ";const lop=[];
- const u0={...G,...U({cS:mau(c.mau_suong||M.suong),suong:c.suong??.35,vai:c.vai??1,den:den3(c.den_sang),cD:mau(M.sang),toi:c.toi||0})};
+ const u0={...G,...U({cS:mau(c.mau_suong||M.suong),suong:c.suong??.35,vai:c.vai??1,den:den3(c.den_sang),cD:mau(M.sang),toi:c.toi||0,net:.5,mo:0})},them=[];
  return{cam,async tai(){const n=c.so_lop,sau=await tai(c.anh+"_sau.png",0);const g=new THREE.PlaneGeometry(1,1,96,170);
    for(let i=0;i<n;i++){const map=await tai(`${c.anh}_${i}.${i?"png":"jpg"}`,1,1);const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{...u0,map:{value:map},sau:{value:sau}},transparent:i>0,depthTest:false,depthWrite:false,
 vertexShader:`varying vec2 q;varying float d;uniform sampler2D sau;void main(){q=(uv-.5)*1.5+.5;vec2 s=abs(mod(q+1.,2.)-1.);s=vec2(s.x,s.y);s=mix(vec2(.012),vec2(.988),s);
  d=texture2D(sau,vec2((s.x+${i}.)/${n}.,s.y)).r;float Z=1./mix(1./${zx.toFixed(3)},1./${zg.toFixed(3)},d);vec2 p=(q-.5)*2.*vec2(${(tan*9/16).toFixed(6)},${tan.toFixed(6)})*Z;gl_Position=projectionMatrix*viewMatrix*vec4(p,-Z,1.);}`,
-fragmentShader:`varying vec2 q;varying float d;uniform sampler2D map;uniform vec3 cS,cD;uniform float suong,vai,toi;uniform vec4 den[4];${SN}
+fragmentShader:`varying vec2 q;varying float d;uniform sampler2D map;uniform vec3 cS,cD;uniform float suong,vai,toi,net,mo;uniform vec4 den[4];${SN}
+vec4 moNet(vec2 p,float r){vec4 s=texture2D(map,p,r*1.2)*.0001;float w=.0001;for(int i=0;i<16;i++){float a=float(i)*2.39996,k=sqrt((float(i)+.5)/16.)*r*.0075;vec4 c=texture2D(map,p+vec2(cos(a),sin(a)*.5625)*k,r*1.1);s+=c;w+=1.;}return s/w;}
 void main(){vec2 p=q;vec3 b=texture2D(map,p,3.2).rgb;float m=smoothstep(.13,.26,b.r-max(b.g,b.b))*smoothstep(.62,.45,b.g)*vai; // vải đỏ: gợn
  float ph=p.x*24.+p.y*14.-t*4.6;p+=vec2(sin(ph)*.0030+sin(ph*1.7+1.)*.0014,sin(ph*.9+.6)*.0036)*m;
- vec4 a=texture2D(map,p);vec3 c=a.rgb*(1.-toi*.6);
+ vec4 a=mo>.01?moNet(p,mo*max(abs(d-net)-.12,0.)*2.2):texture2D(map,p);vec3 c=a.rgb*(1.-toi*.6);
  for(int i=0;i<4;i++){vec2 v=(vec2(q.x,1.-q.y)-den[i].xy)*vec2(.5625,1.);float n=.86+.14*sin(t*9.+float(i)*2.)*sin(t*13.7+float(i));c+=(c*1.6+.05)*cD*exp(-dot(v,v)/(den[i].z*den[i].z))*den[i].w*n;}
  float f=n4(vec2(q.x*.42-t*.010*(1.+d),q.y*.60+d*.7)).r*.65+n4(vec2(q.x*1.1+t*.014,q.y*1.7-d)).g*.35;f=smoothstep(.36,.74,f)*suong*(1.15-d)*smoothstep(1.05,.55,q.y);
- c=mix(c,cS*(1.-toi*.55),clamp(f,0.,.92));gl_FragColor=vec4(c,a.a);}`}));m.frustumCulled=false;m.renderOrder=i;S.add(m);lop.push(m)}},
- ve(t,rt){const u=t-c.tu,[x,y,z,ng=0,le=0]=track(c.may,u),zc=1/mix(1/zx,1/zg,c.tieu??.6),s=rung(t);
+ c=mix(c,cS*(1.-toi*.55),clamp(f,0.,.92));gl_FragColor=vec4(c,a.a);}`}));m.frustumCulled=false;m.renderOrder=i;S.add(m);lop.push(m)}
+   for(const loai of["khoi","lua"])for(const q of c[loai]||[]){const d=q.sau??.7,Z=1/mix(1/zx,1/zg,d),m=luaKhoi(loai,{...(loai==="lua"?{mau:"#D9691F",mau_sang:"#F6CF86",dam:.95}:{}),...q},B3,q.x*9+q.y*5),h=q.co*2*tan*Z;m.position.set((q.x-.5)*2*tan*9/16*Z,(.5-q.y)*2*tan*Z,-Z);m.scale.set(h*(q.rong||.8),h,1);m.material.depthTest=false;m.renderOrder=q.sau_lop!==undefined?q.sau_lop+.5:n+d;S.add(m)}},
+ ve(t,rt){u0.mo.value=c.mo||0;u0.net.value=Array.isArray(c.net)?track(c.net,t-c.tu)[0]:c.net??c.tieu??.6;const u=t-c.tu,[x,y,z,ng=0,le=0]=track(c.may,u),zc=1/mix(1/zx,1/zg,c.tieu??.6),s=rung(t);
   cam.position.set(x+Math.sin(t*.7)*.012,y+Math.sin(t*.9+1)*.009,-z);cam.rotation.set(le*RAD-Math.atan2(y,zc-z)*(c.bam??1)+s*.006,-ng*RAD+Math.atan2(x,zc-z)*(c.bam??1),Math.sin(t*.4)*.004+s*.004);cam.updateMatrixWorld();
   R.setRenderTarget(rt);R.clear();R.render(S,cam)}}}
 
@@ -157,7 +163,12 @@ const muc_=(k,t)=>{const v=X[k];return v===undefined?0:Array.isArray(v)?track(v,
 const muaS=fsq({...G,...U({mu:0,cS:mau(M.suong)})},`varying vec2 vu;uniform float mu;uniform vec3 cS;${SN}float h(float x){return fract(sin(x*127.1)*43758.5);}
 void main(){float a=0.;for(int i=0;i<3;i++){float f=float(i),s=60.+f*45.;vec2 p=vu;p.x+=p.y*.10;float c=floor(p.x*s),r=h(c+f*71.),y=fract(p.y*(1.1+f*.5)+t*(2.6+r*1.4-f*.3)+r*9.);a+=smoothstep(.5,.0,abs(fract(p.x*s)-.5)*(5.+f*2.))*smoothstep(.0,.04,y)*smoothstep(.16,.04,y)*step(.45,r)*(.5-f*.12);}gl_FragColor=vec4(cS,a*mu);}`,{transparent:true});
 
+const ROI=(X.roi||[]).map(q=>{const p=thuRoi(q,B3),S=new THREE.Scene();S.add(p);return{q,p,S}}),SET=X.set?.length?tiaSet(X.set,B3):null;
+
 // ================= CHUYỂN CẢNH VÀ HẬU KỲ
+// chuyển cảnh lấy từ gl-transitions: dung.py đọc template/transitions/<Tên>.glsl và gửi mã sang đây
+const GLT={};for(const[k,q]of Object.entries(K.chuyen||{})){const u={...U({ta:null,tb:null,progress:0,ratio:W/H}),...Object.fromEntries(Object.entries(q.so).map(([a,v])=>[a,{value:Array.isArray(v)?new({2:THREE.Vector2,3:THREE.Vector3,4:THREE.Vector4})[v.length](...v):v}]))};
+ GLT[k]={u,S:fsq(u,`varying vec2 vu;uniform sampler2D ta,tb;uniform float progress,ratio;vec4 getFromColor(vec2 p){return vec4(texture2D(ta,p).rgb,1.);}vec4 getToColor(vec2 p){return vec4(texture2D(tb,p).rgb,1.);}\n${q.ma}\nvoid main(){gl_FragColor=vec4(transition(vu).rgb,1.);}`)}}
 const trU={...G,...U({a:rA.texture,b:rB.texture,k:0,kieu:0,cM:mau(M.muc),cD:mau(M.sang)})};
 const tron=fsq(trU,`varying vec2 vu;uniform sampler2D a,b;uniform float k,kieu;uniform vec3 cM,cD;${SN}void main(){vec3 A=texture2D(a,vu).rgb,B=texture2D(b,vu).rgb,c;
  if(kieu<.5)c=mix(A,B,smoothstep(0.,1.,k));
@@ -168,29 +179,32 @@ const tron=fsq(trU,`varying vec2 vu;uniform sampler2D a,b;uniform float k,kieu;u
 const lamMo=(dx,dy,ng)=>`varying vec2 vu;uniform sampler2D s;uniform float ngu;void main(){vec3 a=vec3(0.);float w=0.;for(int i=-4;i<=4;i++){float g=exp(-float(i*i)*.12);vec3 c=texture2D(s,vu+vec2(${dx},${dy})*float(i)).rgb;${ng?"c*=smoothstep(ngu,ngu+.30,max(c.r,max(c.g,c.b)));":""}a+=c*g;w+=g;}gl_FragColor=vec4(a/w,1.);}`;
 const gu=()=>U({s:null,ngu:X.nguong_sang??.88}),gA=gu(),gB=gu(),gC=gu(),gD=gu();
 const q1=fsq(gA,lamMo("1./270.","0.",1)),q2=fsq(gB,lamMo("0.","1./480.",0)),q3=fsq(gC,lamMo("1.6/135.","0.",0)),q4=fsq(gD,lamMo("0.","1.6/240.",0));
-const huU={...G,...U({a:null,g1:rg2.texture,g2:rg4.texture,loe:0,toi:1,vig:X.toi_goc??.45,quang:X.quang??.28,tia:0,mt:new V2(.5,.7),chu:0,cC:new V3(),cD:mau(M.sang),giay:X.van_giay??.04})};
-const hau=fsq(huU,`varying vec2 vu;uniform sampler2D a,g1,g2;uniform float loe,toi,vig,quang,tia,chu,giay;uniform vec2 mt;uniform vec3 cD,cC;${SN}
+const huU={...G,...U({a:null,g1:rg2.texture,g2:rg4.texture,loe:0,toi:1,vig:X.toi_goc??.45,quang:X.quang??.28,tia:0,mt:new V2(.5,.7),chu:0,cC:new V3(),cD:mau(M.sang),giay:X.van_giay??.04,tong:X.tong?1:0,tg:new V3(X.tong?.tuong_phan??1,X.tong?.bao_hoa??1,X.tong?.sang??1),cT:mau(X.tong?.mau_toi||"#808080"),cS:mau(X.tong?.mau_sang||"#808080")})};
+const hau=fsq(huU,`varying vec2 vu;uniform sampler2D a,g1,g2;uniform float loe,toi,vig,quang,tia,chu,giay,tong;uniform vec2 mt;uniform vec3 cD,cC,tg,cT,cS;${SN}
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec3 c=texture2D(a,vu).rgb;c+=(texture2D(g1,vu).rgb*.42+texture2D(g2,vu).rgb*.50)*quang;
  if(tia>.001){vec3 s=vec3(0.);vec2 d=(mt-vu)/22.,p=vu;float w=1.;for(int i=0;i<22;i++){p+=d;s+=texture2D(g1,p).rgb*w;w*=.94;}c+=s/9.*cD*tia*(.75+.5*n4(vec2(atan(vu.y-mt.y,vu.x-mt.x)*1.6,t*.02)).r);}      // tia nắng
+ if(tong>.5){float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,tg.y);c=(c-.42)*tg.x+.42;c*=tg.z;c+=(cT-.5)*(1.-smoothstep(.0,.55,l))*.5+(cS-.5)*smoothstep(.40,.95,l)*.5;c=max(c,0.);}
  c=mix(c,cC,chu*smoothstep(.60,.72,vu.y)*smoothstep(.93,.83,vu.y)*.55);                                                                        // dải nền sau chữ
  vec2 q=vu-.5;c*=1.-vig*smoothstep(.30,.80,length(q*vec2(.92,1.)));c+=cD*loe*(.25+.75*exp(-dot(q,q)*5.));
  float L=max(c.r,max(c.g,c.b));c*=(L<.80?1.:(.80+.20*(1.-exp(-(L-.80)/.25)))/L);
  c*=1.-giay+2.*giay*(n4(vu*vec2(1.7,3.1)).b*.5+n4(vu*vec2(7.3,12.7)+.3).g*.5);c+=(h(vu*vec2(1080.,1920.)+floor(t*24.)*7.13)-.5)*.030;gl_FragColor=vec4(c*toi,1.);}`);
 
-const KIEU={lop:canhLop,bay:canhBay,khac:canhKhac},CHUYEN={mo:0,muc:1,vang:2};
+const KIEU={lop:canhLop,bay:canhBay,khac:canhKhac,"dia-hinh":c=>canhDiaHinh(c,B3)},CHUYEN={mo:0,muc:1,vang:2};
 const DS=K.canh.map(c=>({c,may:KIEU[c.kieu](c)})),HAT=(K.hat||[]).map(lopHat);
 let cuoi=0,xong=false;
 function ve(t){cuoi=t;if(!xong)return;t=cl(t,0,K.thoi_luong-1e-3);G.t.value=t;
  let i=0;while(i<DS.length-1&&t>=DS[i+1].c.tu)i++;let A=DS[i],B=null,k=0,kieu=0;
  // chuyển cảnh nằm vắt qua mốc: nửa trước, nửa sau
  const nx=DS[i+1],vn=nx&&nx.c.vao,vi=A.c.vao;
- if(vn&&vn.dai&&t>nx.c.tu-vn.dai/2){B=nx;k=(t-nx.c.tu)/vn.dai+.5;kieu=CHUYEN[vn.kieu]}
- else if(i&&vi&&vi.dai&&t<A.c.tu+vi.dai/2){B=A;A=DS[i-1];k=(t-B.c.tu)/vi.dai+.5;kieu=CHUYEN[vi.kieu]}
- A.may.ve(t,rA);let nguon=rA;if(B){B.may.ve(t,rB);trU.k.value=k;trU.kieu.value=kieu;R.setRenderTarget(rT);R.render(tron,fsCam);nguon=rT}
+ if(vn&&vn.dai&&t>nx.c.tu-vn.dai/2){B=nx;k=(t-nx.c.tu)/vn.dai+.5;kieu=CHUYEN[vn.kieu]??nx.c.ma_chuyen}
+ else if(i&&vi&&vi.dai&&t<A.c.tu+vi.dai/2){B=A;A=DS[i-1];k=(t-B.c.tu)/vi.dai+.5;kieu=CHUYEN[vi.kieu]??B.c.ma_chuyen}
+ A.may.ve(t,rA);let nguon=rA;if(B){B.may.ve(t,rB);R.setRenderTarget(rT);if(GLT[kieu]){const q=GLT[kieu];q.u.ta.value=rA.texture;q.u.tb.value=rB.texture;q.u.progress.value=cl(k);R.render(q.S,fsCam)}else{trU.k.value=k;trU.kieu.value=kieu;R.render(tron,fsCam)}nguon=rT}
  for(const h of HAT)h.ve(t,nguon);
  uB.mu.value=.75*(X.bui===undefined?.6:muc_("bui",t));uL.mu.value=muc_("tan_lua",t)*1.3;R.setRenderTarget(nguon);R.render(buiS,fsCam);
  const mu=muc_("mua",t);if(mu>.001){muaS.children[0].material.uniforms.mu.value=mu*.55;R.render(muaS,fsCam)}
+ for(const{q,p,S}of ROI){const v=q.muc===undefined?1:Array.isArray(q.muc)?track(q.muc,t)[0]:q.muc;p.userData.mu.value=v;if(v>.004){R.setRenderTarget(nguon);R.render(S,fsCam)}}
+ if(SET&&SET.dat(t)){R.setRenderTarget(nguon);R.render(SET.S,fsCam)}
  for(const[u,s,sc,o]of[[gA,nguon,q1,rg1],[gB,rg1,q2,rg2],[gC,rg2,q3,rg3],[gD,rg3,q4,rg4]]){u.s.value=s.texture;R.setRenderTarget(o);R.render(sc,fsCam)}
  let l=0;for(const[d,g=.4]of X.loe||[])if(t>=d)l+=g*Math.exp(-(t-d)*4.2);
  huU.a.value=nguon.texture;huU.loe.value=l;huU.tia.value=muc_("tia",t);if(X.nguon_tia)huU.mt.value.set(X.nguon_tia[0],1-X.nguon_tia[1]);

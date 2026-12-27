@@ -1,6 +1,6 @@
 ---
 name: video-poem-3d
-description: Dựng video dọc chỉ đọc thơ, trên nền đồ hoạ 3D và VFX (ảnh tách lớp, bay xuyên cảnh, khắc bia, hạt vàng, mưa lửa), cho kênh Thi Sử Hùng Ca. Dùng khi người dùng muốn video đọc thơ sử thi, thơ chiến trận, hịch, cáo, thơ có nhân vật, hoặc video thơ hoành tráng, không có lời bình. Không dùng khi cần lời bình (video-poem-commentary) hoặc tranh mực tĩnh lặng (video-poem-ink-wash).
+description: Dựng video dọc chỉ đọc thơ, trên nền đồ hoạ 3D và VFX (ảnh tách lớp, địa hình dựng bằng code, khắc bia, hạt vàng, lửa khói, sét), cho kênh Thi Sử Hùng Ca. Dùng khi người dùng muốn video đọc thơ sử thi, thơ chiến trận, hịch, cáo, thơ có nhân vật, hoặc video thơ hoành tráng, không có lời bình. Không dùng khi cần lời bình (video-poem-commentary) hoặc tranh mực tĩnh lặng (video-poem-ink-wash).
 ---
 
 # Video đọc thơ, đồ hoạ 3D
@@ -13,7 +13,8 @@ Hình do skill `graphics-3d` dựng, ảnh do `graphics-image` xin từ ChatGPT:
 
 1. **Một bài, một ẩn dụ.** Tìm chỗ bài thơ *đổi trạng thái* rồi cho hình đổi theo. *Truyền Đăng*: "yển vũ, tu văn" thì kiếm hoá thành bút. Không có ẩn dụ thì chưa dựng.
 2. **Màu theo ý thơ,** không mặc định lửa đỏ chiến trường. Thơ thái bình đi từ đêm sang bình minh.
-3. **Duyệt rẻ trước, xuất đắt sau.** Bốn cổng dưới đây.
+3. **Bối cảnh lấy từ bài thơ,** không lấy từ mẫu hay từ phim trước. Bảng "Từ bài thơ ra cảnh" trong `graphics-3d`.
+4. **Duyệt rẻ trước, xuất đắt sau.** Bốn cổng dưới đây.
 
 ## Bốn cổng duyệt
 
@@ -33,7 +34,7 @@ Hình do skill `graphics-3d` dựng, ảnh do `graphics-image` xin từ ChatGPT:
 3. **Tra trang phục, vũ khí, kiến trúc đúng thời,** lưu nguồn. Rồi mới xin ảnh.
 4. **Ảnh** theo `graphics-image`. Rút bảng màu trước, dùng chung cho mọi ảnh và cho `canh.json`.
 5. **Dựng cảnh** theo `graphics-3d`. Mốc `vao` của chữ là mốc giọng cộng giây đặt giọng. Đầu cảnh đặt sớm hơn chữ đầu của câu khoảng 0,3 giây.
-6. **Tiếng:** `python3 $V/tieng.py <dự-án> --giong tho.mp3 --luc 1.2`, rồi `$D xay <dự-án>` một lần để trang nhận file tiếng. Trống, chiêng, đục đá, gió tự đặt theo `rung`, `loe`, `khac`, `vao`. Chỉnh tay bằng khoá `tieng` trong `canh.json` (xem đầu file `tieng.py`).
+6. **Tiếng:** `python3 $V/tieng.py <dự-án> --giong tho.mp3 --luc 1.2`, rồi `$D xay <dự-án>` một lần để trang nhận file tiếng. Trống, chiêng, đục đá, gió, lửa, sấm tự đặt theo `rung`, `loe`, `khac`, `vao`, `co`, `lua`, `set`. Chỉnh tay bằng khoá `tieng` trong `canh.json` (xem đầu file `tieng.py`).
 7. **Xuất, gắn logo:**
 
    ```

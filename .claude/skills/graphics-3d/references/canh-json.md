@@ -1,6 +1,6 @@
 # canh.json của cảnh 3D
 
-Hai mẫu chạy được ngay với ảnh trong repo: `examples/bay-va-lop.json` (bay, tách lớp, khắc bia) và `examples/kiem-hoa-but.json` (mưa, đèn, hạt).
+Ba mẫu chạy được ngay với ảnh trong repo: `examples/sau-boi-canh.json` (đồng lau, ruộng bậc thang, biển mây, trại đêm, lửa trong ảnh, kéo nét), `examples/bay-va-lop.json` (bay, tách lớp, khắc bia) và `examples/kiem-hoa-but.json` (mưa, đèn, hạt).
 
 ## Khoá chung
 
@@ -12,9 +12,37 @@ Hai mẫu chạy được ngay với ảnh trong repo: `examples/bay-va-lop.json
 | `mau` | Sửa từng màu: `giay`, `suong`, `troi`, `nuoc`, `muc`, `sang` (mã hex) |
 | `hat_giong` | Đổi số để có cách rải núi, bụi khác |
 | `canh` | Danh sách cảnh. Mỗi cảnh có `kieu`, `den` (giây kết thúc), `vao` |
-| `vao` | Cách chuyển vào cảnh: `{"kieu": "mo" hoặc "muc" hoặc "vang" hoặc "cat", "dai": 0.8}`. Nằm vắt qua mốc, nửa trước nửa sau |
+| `vao` | Cách chuyển vào cảnh: `{"kieu": ..., "dai": 0.8}`. Nằm vắt qua mốc, nửa trước nửa sau. `kieu` là `mo`, `muc`, `vang`, `cat`, hoặc tên một file trong `template/transitions/` |
 
 **Giờ trong `may` tính từ đầu cảnh. Mọi giờ khác tính theo phim.**
+
+## Chuyển cảnh từ gl-transitions
+
+Có sẵn: `BrushWipe` cọ quét, `InkBleed` mực nở, `WatercolorDissolve` màu nước, `PaperTear` xé giấy, `PaperFold` gấp giấy, `BookFlip` lật trang, `BurnThrough` cháy thủng, `FilmBurn` phim cháy sáng, `FlameWipe` tường lửa, `SmokeDissolve` khói, `SandDrift` cát, `PetalGust` cánh hoa, `CloudDive` lao qua mây, `SkyLanterns` đèn trời, `SplatterWipe` mực bắn, `Woodcut` khắc gỗ.
+
+Tham số ghi ngay trong `vao`, tên lấy ở đầu file `.glsl`: `{"kieu": "BrushWipe", "dai": 1.2, "strokes": 5, "angle": 12}`. Màu viết mã hex. Muốn kiểu khác: chép file từ [gl-transitions](https://github.com/gl-transitions/gl-transitions) vào `DU_AN/transitions/`. Loại này cần `dai` từ 1,0 trở lên mới kịp nhìn.
+
+## `dia-hinh`: thế giới dựng bằng code
+
+| Khoá | Ý nghĩa |
+| --- | --- |
+| `dat` | `dang`: `nui`, `doi`, `ruong` (bậc thang), `cat`, `dong-bang`, `thung-lung`. Tuỳ chọn: `hat` (đổi địa hình), `cao`, `co` (cỡ của một ngọn), `loi_di` (lối trống giữa cho máy quay), `bac` (cao mỗi bậc ruộng), `tuyet` 0–1, `xoi` (số giọt nước xói mòn), `mau: [thấp, sườn, đỉnh]`, `anh` (ảnh độ cao đen trắng) |
+| `gio` | `binh-minh`, `trua`, `hoang-hon`, `dem`. Đặt sẵn màu trời, nắng, sương, độ sáng |
+| `troi` | `mau: [chân trời, đỉnh]`, `mat_troi: [góc ngang, góc cao, cỡ]`, `trang: [ngang, cao, cỡ]` (0 để tắt), `sao` 0–1, `may` 0–1, `mau_nang`, `mau_may` |
+| `may` | `[[giây, x, cao, z, xoay ngang, ngẩng], ...]`. `cao` **tính từ mặt đất**. Đi tới là z giảm. `nhin: [x, cao, z]` để máy luôn hướng về một chỗ |
+| `co` | `kieu`: `co`, `lau`, `lua`. Tuỳ chọn `cao`, `so`, `gio` (mức gió), `mau: [gốc, ngọn]`, `xa`, `trong` (chừa lối) |
+| `nuoc` | Độ cao mặt nước, hoặc `true`. `mau_nuoc` |
+| `bien_may` | Độ cao mặt mây; `day_may` độ cuộn (mặc định 70) |
+| `vat` | Từng vật: `tranh`, `x`, `z`, `cao`, tuỳ chọn `lat`, `sang`, `y`, `gio` (đung đưa, 0,02–0,08), `di: [x, z mỗi giây]`. Tự đứng trên mặt đất |
+| `rai` | Rải: `tranh`, `so`, `z: [từ, tới]`, `trong`, `rong`, `cao: [thấp, cao]`, `gio`, `doc` (chỉ rải nơi dốc dưới mức này) |
+| `lua`, `khoi` | `[{x, z, cao, rong, tu, het, mau, gio, dam}]`. Tối đa 6 đống lửa đầu hắt sáng ra đất, cỏ, vật |
+| `suong`, `suong_thap` | Sương theo khoảng cách (0,0007–0,003); sương đọng thấp 0–1 |
+| `net` | Mức nét mực trên sườn núi, 0–1 (mặc định 0,6) |
+| `sang`, `mau_suong`, `goc` | Độ sáng chung, màu sương, góc máy |
+
+Vật vẽ sẵn: `vat-thong`, `vat-tre`, `vat-cau`, `vat-cay`, `vat-cay-kho`, `vat-giao`, `vat-co`, `vat-leu`, `vat-nha`. Xem hết: `python3 scripts/ve_vat.py THU_MUC`.
+
+Độ cao máy nên dùng: đồng cỏ 3–5, trại 8–12, ruộng bậc thang 40–50, núi 120–250. Biển mây: đặt máy cao hơn mặt mây ít nhất 100.
 
 ## `lop`: tách lớp một ảnh
 
@@ -27,6 +55,9 @@ Hai mẫu chạy được ngay với ảnh trong repo: `examples/bay-va-lop.json
 | `suong`, `toi` | Sương giữa các lớp (0,1–0,5); làm tối cả cảnh (0–1) |
 | `vai` | Mức gợn của vải đỏ (mặc định 1, tắt bằng 0) |
 | `den_sang` | Đèn lập loè, tối đa 4: `[[x, y, bán kính, mức], ...]`, x y từ 0 tới 1 tính từ góc trên trái của **ảnh** |
+
+| `net`, `mo` | Kéo nét: `net` là độ sâu đang rõ, 0 xa tới 1 gần, một số hoặc `[[giây, độ sâu], ...]`; `mo` là mức nhoè phần còn lại (2–4) |
+| `lua`, `khoi` | Đặt vào ảnh: `[{x, y, co, sau, rong, tu, het}]`. x y là **chân** lửa, 0–1 từ góc trên trái; `co` là cao so với khung; `sau` độ sâu |
 
 ## `bay`: bay xuyên cảnh
 
@@ -58,6 +89,9 @@ Mỗi mức là một số, hoặc các mốc `[[giây, mức], ...]`.
 | Khoá | Ý nghĩa |
 | --- | --- |
 | `bui`, `tan_lua`, `mua` | Bụi vàng, tàn lửa bay lên, mưa |
+| `roi` | Thứ rơi và bay: `[{"kieu": "tuyet" hoặc "la" hoặc "hoa" hoặc "tro" hoặc "dom_dom", "muc": ..., "mau", "co", "day", "nhanh", "gio"}]` |
+| `set` | `[[giây, mức, x, dài], ...]`, x và dài 0–1. Mỗi cú chớp ba nhịp. Không quá 3 cú trong một giây |
+| `tong` | Chỉnh màu cả phim: `{"tuong_phan": 1.1, "bao_hoa": .9, "sang": 1, "mau_toi": "#707A88", "mau_sang": "#8A8070"}`. `#808080` là không đổi |
 | `tia`, `nguon_tia` | Tia nắng, `[x, y]` từ góc trên trái. Chỉ hợp cảnh tối có một nguồn sáng |
 | `loe`, `rung` | `[[giây, mức], ...]` cú loé sáng, cú rung máy |
 | `quang`, `nguong_sang` | Quầng quanh chỗ sáng và ngưỡng bắt đầu có quầng |

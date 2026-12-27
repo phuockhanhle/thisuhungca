@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dựng cảnh 3D (three.js) từ một file canh.json và ảnh phẳng.
 
-  dung.py tao  DU_AN [MAU.json]      tạo dự án mới (mặc định lấy examples/bay-va-lop.json)
+  dung.py tao  DU_AN [MAU.json]      tạo dự án mới (mặc định lấy examples/sau-boi-canh.json)
   dung.py xay  DU_AN                 đọc canh.json, tách lớp ảnh, sinh index.html. Chạy lại mỗi khi sửa canh.json
   dung.py xem  DU_AN 0.5,2,4         chụp thử các giây này -> DU_AN/xem.jpg
   dung.py xuat DU_AN [RA.mp4]        xuất và nén phim, rồi tự kiểm
@@ -15,7 +15,7 @@ import cv2, numpy as np
 
 DAY = Path(__file__).resolve().parent; SK = DAY.parent; CHUNG = SK.parent / "shared"; REPO = SK.parents[2]; sys.path += [str(DAY), str(CHUNG / "scripts")]
 import cong_cu, tach_lop
-KHO = cong_cu.KHO; DV = Path(os.environ.get("THUY_MAC_KHO", Path.home() / ".cache" / "thuy-mac")) / "da-voi"; HF = "hyperframes@0.10.71"
+KHO = cong_cu.KHO; DV = Path(os.environ.get("THUY_MAC_KHO", Path.home() / ".cache" / "thuy-mac")) / "da-voi"; VAT = KHO / "vat-dung-2"; HF = "hyperframes@0.10.71"
 AT = (300, 1240)
 MAU = dict(giay="#EBDDC2", suong="#E3D0AE", troi="#CDB48E", nuoc="#A58C6B", muc="#1B1510", sang="#FFC777")
 
@@ -25,22 +25,23 @@ def loi(s): sys.exit("canh.json: " + s)
 
 def tao(da, mau=None):
     da = Path(da); assert not (da / "canh.json").exists(), f"{da} đã có canh.json, không ghi đè"; [(da / x).mkdir(parents=True, exist_ok=True) for x in ("images", "assets", "lib")]
-    shutil.copy(mau or SK / "examples" / "bay-va-lop.json", da / "canh.json"); print(f"Đã tạo {da}. Để ảnh vào {da}/images, sửa canh.json, rồi: dung.py xay {da}")
+    shutil.copy(mau or SK / "examples" / "sau-boi-canh.json", da / "canh.json"); print(f"Đã tạo {da}. Để ảnh vào {da}/images, sửa canh.json, rồi: dung.py xay {da}")
 
 
 def thu_vien(da):
     N = KHO / "js" / "node_modules"
     if not (N / "three/build/three.core.js").exists(): (KHO / "js").mkdir(parents=True, exist_ok=True); subprocess.run(["npm", "install", "--silent", "--no-audit", "--no-fund", "--prefix", KHO / "js", "three@0.188.0", "gsap@3.15.1"], check=True)
-    for f in (N / "three/build/three.module.js", N / "three/build/three.core.js", N / "gsap/dist/gsap.min.js", SK / "template/lib/may3d.js"): shutil.copy(f, da / "lib")
+    for f in (N / "three/build/three.module.js", N / "three/build/three.core.js", N / "gsap/dist/gsap.min.js", SK / "template/lib/may3d.js", SK / "template/lib/dia-hinh.js", SK / "template/lib/hieu-ung.js"): shutil.copy(f, da / "lib")
     (da / "assets/fonts").mkdir(parents=True, exist_ok=True); [shutil.copy(CHUNG / "assets/fonts" / f"{x}.ttf", da / "assets/fonts") for x in ("BonaNovaSC-Bold", "BeVietnamPro-SemiBold", "MaShanZheng-Regular")]
 
 
 def tim(da, K, ten, duoi):
-    ds = [da / "images"] + [REPO / x for x in ([K["kho_anh"]] if isinstance(K.get("kho_anh"), str) else K.get("kho_anh", []))] + [CHUNG / "assets/images", SK / "examples/shapes", DV]
+    ds = [da / "images"] + [REPO / x for x in ([K["kho_anh"]] if isinstance(K.get("kho_anh"), str) else K.get("kho_anh", []))] + [CHUNG / "assets/images", SK / "examples/shapes", DV, VAT]
     for d in ds:
         for e in duoi:
             if (d / (ten + e)).exists(): return d / (ten + e)
     if re.fullmatch(r"dv\d", ten): print("Vẽ kho núi đá vôi (chỉ lần đầu)"); subprocess.run([sys.executable, SK.parent / "graphics-ink-wash/scripts/nui_da_voi.py", DV], check=True, stdout=subprocess.DEVNULL); return DV / (ten + ".png")
+    if ten.startswith("vat-"): print("Vẽ kho vật dựng (chỉ lần đầu)"); subprocess.run([sys.executable, DAY / "ve_vat.py", VAT], check=True, stdout=subprocess.DEVNULL); return VAT / (ten + ".png") if (VAT / (ten + ".png")).exists() else loi(f"không có vật '{ten}', xem references/canh-json.md")
     loi(f"không thấy ảnh '{ten}' ({' hoặc '.join(duoi)}) trong {', '.join(map(str, ds))}")
 
 
@@ -58,17 +59,32 @@ def kiem_may(i, c):
 cu = lambda ra, vao: not ra.exists() or ra.stat().st_mtime < vao.stat().st_mtime
 
 
+def doc_chuyen(v, da, i):
+    """chuyển cảnh lấy từ gl-transitions: đọc mã, lấy giá trị mặc định ghi trong chú thích `// = ...`, thay bằng số trong canh.json"""
+    ten = v["kieu"]; f = next((d / f"{ten}.glsl" for d in (da / "transitions", SK / "template/transitions") if (d / f"{ten}.glsl").exists()), None)
+    if f is None: loi(f"cảnh {i + 1}: không có kiểu chuyển '{ten}'. Có sẵn: mo, muc, vang, cat, {', '.join(sorted(x.stem for x in (SK / 'template/transitions').glob('*.glsl')))}. Kiểu khác thì chép file .glsl từ gl-transitions vào {da.name}/transitions/")
+    ma = f.read_text(encoding="utf-8"); so = {}
+    for kieu, k, x in re.findall(r"^uniform\s+(\w+)\s+(\w+)\s*;\s*//\s*=\s*(.+)$", ma, re.M):
+        n = [float(z) if z not in ("true", "false") else float(z == "true") for z in re.findall(r"-?\d*\.?\d+(?:e-?\d+)?|true|false", re.sub(r"^\s*[ib]?vec\d", "", x.split("//")[0]))]; d = int(kieu[-1]) if "vec" in kieu else 1; so[k] = (n * d)[:d] if d > 1 else n[0]
+    for k, x in v.items():
+        if k in ("kieu", "dai"): continue
+        if k not in so: loi(f"cảnh {i + 1}: '{ten}' không có tham số '{k}'. Có: {', '.join(so)}")
+        if isinstance(x, str): x = [int(x[a:a + 2], 16) / 255 for a in (1, 3, 5)] + ([1.] if isinstance(so[k], list) and len(so[k]) == 4 else [])
+        so[k] = x
+    return dict(ma=ma, so=so)
+
+
 def xay(da):
     da = Path(da).resolve(); K = json.loads((da / "canh.json").read_text(encoding="utf-8")); A = da / "assets"; A.mkdir(exist_ok=True); (da / "lib").mkdir(exist_ok=True); thu_vien(da); DAI = float(K["thoi_luong"])
     m = dict(MAU)
     if K.get("bang_mau"):                                                  # lấy màu từ bảng màu của ảnh reference (skill graphics-image)
         b = json.loads((da / K["bang_mau"]).read_text(encoding="utf-8")); q = [x["hex"] for x in b["mau"]]; m.update(giay=q[0], suong=q[0], troi=q[1], nuoc=q[2], muc=q[-1])
-    m.update(K.get("mau", {})); vfx = K.get("vfx", {}); t0 = 0.; canh = []
+    m.update(K.get("mau", {})); vfx = K.get("vfx", {}); t0 = 0.; canh = []; chuyen = {}
     for i, c in enumerate(K["canh"]):
         c = dict(c, tu=t0, den=float(c.get("den", DAI))); ten = c.get("anh")
         if c["den"] <= c["tu"]: loi(f"cảnh {i + 1}: 'den' phải lớn hơn {c['tu']}")
         t0 = c["den"]; v = c.get("vao") or {}; c["vao"] = dict(kieu=v.get("kieu", "mo"), dai=float(v.get("dai", .8))) if i and v and v.get("kieu") != "cat" else None
-        if c["vao"] and c["vao"]["kieu"] not in ("mo", "muc", "vang"): loi(f"cảnh {i + 1}: vao.kieu là mo, muc, vang hoặc cat")
+        if c["vao"] and c["vao"]["kieu"] not in ("mo", "muc", "vang"): c["ma_chuyen"] = f"{c['vao']['kieu']}#{i}"; chuyen[c["ma_chuyen"]] = doc_chuyen(v, da, i)
         if c["kieu"] == "lop":
             f = tim(da, K, ten, (".jpg", ".png")); n = int(c.get("lop", 3)); ds = lambda: sorted(A.glob(f"{ten}_[0-9].*"))
             if cu(A / f"{ten}_0.jpg", f) or len(ds()) > n: [x.unlink() for x in ds()]; tach_lop.tach(f, A / ten, n)
@@ -83,6 +99,14 @@ def xay(da):
             for q in c["chu"]:
                 if not c["tu"] <= q["luc"] <= c["den"]: loi(f"chữ khắc '{q['c']}': giây {q['luc']} nằm ngoài cảnh ({c['tu']}-{c['den']})")
                 q.setdefault("co", 150)
+        elif c["kieu"] == "dia-hinh":
+            if c.get("dat", {}).get("dang", "doi") not in ("nui", "doi", "ruong", "cat", "dong-bang", "thung-lung"): loi(f"cảnh {i + 1}: dat.dang là nui, doi, ruong, cat, dong-bang hoặc thung-lung")
+            for ten in {q["tranh"] for q in c.get("vat", [])} | {x for r in c.get("rai", []) for x in r["tranh"]}:
+                f = tim(da, K, ten, (".png",)); im = cv2.imread(str(f), -1)
+                if im.ndim != 3 or im.shape[2] != 4: loi(f"{f} phải là PNG nền trong suốt (tách bằng tach_anh.py)")
+                shutil.copy(f, A / f"{ten}.png")
+            if c.get("dat", {}).get("anh"): f = tim(da, K, c["dat"]["anh"], (".png", ".jpg")); shutil.copy(f, A / f.name); c["dat"]["anh"] = f.name
+            c.setdefault("may", [[0, 0, 14, 0, 0, -2], [c["den"] - c["tu"], 0, 16, -40, 0, -1]])
         elif c["kieu"] == "bay":
             for ten in {q["tranh"] for q in c.get("tam", [])} | {x for r in c.get("rai", []) for x in r["tranh"]}:
                 f = tim(da, K, ten, (".png",)); im = cv2.imread(str(f), -1)
@@ -90,7 +114,7 @@ def xay(da):
                 shutil.copy(f, A / f"{ten}.png")
             if c.get("troi"): f = tim(da, K, c["troi"], (".jpg", ".png")); shutil.copy(f, A / f.name); c["troi"] = f.name
             if "may" not in c: loi("cảnh bay cần 'may': [[giây trong cảnh, x, cao, z, xoay ngang, ngẩng], ...]")
-        else: loi(f"cảnh {i + 1}: kieu là lop, bay hoặc khac")
+        else: loi(f"cảnh {i + 1}: kieu là lop, dia-hinh, bay hoặc khac")
         canh.append(c)
     if abs(t0 - DAI) > .01: loi(f"cảnh cuối kết thúc ở {t0} giây nhưng thoi_luong là {DAI}")
     for h in K.get("hat", []):
@@ -111,7 +135,7 @@ def xay(da):
         dong = "".join('<span class="d">' + " ".join(f'<span class="w">{html.escape(z)}</span>' for z in d.split()) + "</span>" for d in q["dong"]); phu = f'<span class="pa">{html.escape(q["phu"])}</span>' if q.get("phu") else ""
         khoi.append(f'  <div class="chu {sang} clip" id="l{i}" style="top:{y}px;font-size:{co}px" data-start="{a:.2f}" data-duration="{ra - a:.2f}" data-track-index="{1 + lp}" data-w="{",".join(map(str, vao))}" data-ra="{ra if ra < DAI else 0}"><div>{dong}{phu}</div></div>')
     if (A / "tieng.wav").exists(): khoi.append(f'  <audio id="a" src="assets/tieng.wav" data-start="0" data-duration="{DAI:g}" data-track-index="9" data-volume="1"></audio>')
-    D = dict(thoi_luong=DAI, hat_giong=K.get("hat_giong", 7), mau=m, canh=canh, hat=K.get("hat", []), vfx=vfx, nen_chu=nen); (da / "lib/data.js").write_text("export default " + json.dumps(D, ensure_ascii=False), encoding="utf-8")
+    D = dict(thoi_luong=DAI, hat_giong=K.get("hat_giong", 7), mau=m, canh=canh, hat=K.get("hat", []), vfx=vfx, nen_chu=nen, chuyen=chuyen); (da / "lib/data.js").write_text("export default " + json.dumps(D, ensure_ascii=False), encoding="utf-8")
     s = (SK / "template/index.html").read_text(encoding="utf-8")
     for a, b in (("{{DAI}}", f"{DAI:g}"), ("{{FPS}}", str(K.get("fps", 24))), ("{{KHOI}}", "\n".join(khoi))): s = s.replace(a, b)
     (da / "index.html").write_text(s, encoding="utf-8"); print(f"Đã dựng {da}/index.html: {len(canh)} cảnh, {DAI:g} giây")

@@ -18,7 +18,7 @@ Mở repo bằng Claude Code rồi nói điều mình muốn; Claude tự chọn
 | Skill | Làm gì | Nói thử |
 | --- | --- | --- |
 | [graphics-image](.claude/skills/graphics-image/SKILL.md) | Prompt ChatGPT bám màu một ảnh reference, soát và cân màu ảnh trả về | "Viết prompt ảnh cho tập 3, lấy màu từ haokiet.jpg" |
-| [graphics-3d](.claude/skills/graphics-3d/SKILL.md) | three.js + VFX: ảnh phẳng thành 3D, bay xuyên cảnh, khắc bia, hạt | "Biến ảnh bach-dang thành cảnh 3D 5 giây, có mưa" |
+| [graphics-3d](.claude/skills/graphics-3d/SKILL.md) | three.js + VFX: ảnh phẳng thành 3D; thế giới dựng bằng code (núi, đồi, ruộng, cát, sông, biển mây, trại đêm); lửa, khói, sét, tuyết; 16 kiểu chuyển cảnh | "Biến ảnh bach-dang thành cảnh 3D 5 giây, có mưa" |
 | [graphics-ink-wash](.claude/skills/graphics-ink-wash/SKILL.md) | Tranh thuỷ mặc, mực loang, núi đá vôi Việt Nam | "Cho tranh làng quê này loang ra từ nét mực" |
 
 **Video: lo lời, giọng, nhịp, xuất phim**
