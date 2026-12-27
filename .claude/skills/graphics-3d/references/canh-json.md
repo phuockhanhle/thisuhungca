@@ -8,7 +8,7 @@ Ba mẫu chạy được ngay với ảnh trong repo: `examples/sau-boi-canh.jso
 | --- | --- |
 | `thoi_luong`, `fps` | Độ dài (giây), khung mỗi giây (mặc định 24) |
 | `kho_anh` | Thư mục ảnh khác, tính từ gốc repo. Máy tìm ở `DU_AN/images` trước, rồi kho này, rồi kho chung |
-| `bang_mau` | File `bang-mau.json` của skill `graphics-image`, tính từ thư mục dự án. **Luôn đặt khi phim có tranh.** Có nó thì cảnh `dia-hinh` cũng theo màu của kênh, và `so` đo theo nó |
+| `bang_mau` | File `bang-mau.json` của skill `graphics-image`, tính từ thư mục dự án. **Luôn đặt khi phim có tranh.** Có nó thì cảnh `dia-hinh`, tia sét, lửa và khói cũng theo màu của kênh, và `so` đo theo nó |
 | `mau` | Sửa từng màu: `giay`, `suong`, `troi`, `nuoc`, `muc`, `sang` (mã hex) |
 | `hat_giong` | Đổi số để có cách rải núi, bụi khác |
 | `canh` | Danh sách cảnh. Mỗi cảnh có `kieu`, `den` (giây kết thúc), `vao`. `"chap_nhan": true`: người dùng đã xem và chịu cảnh lệch này, `so` không chặn nữa |

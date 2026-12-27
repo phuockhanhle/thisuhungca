@@ -36,7 +36,7 @@ const anh=u=>new Promise((o,k)=>{const i=new Image;i.onload=()=>o(i);i.onerror=k
 const RUNG=(K.vfx.rung||[]);const rung=(t,n=7,w=55)=>{let s=0;for(const[d,g=1]of RUNG)if(t>=d&&t<d+1.2)s+=g*Math.exp(-(t-d)*n)*Math.sin((t-d)*w);return s};
 const den3=ds=>{const o=(ds||[]).slice(0,4).map(q=>new THREE.Vector4(q[0],q[1],q[2],q[3]));while(o.length<4)o.push(new THREE.Vector4(0,0,1,0));return o};
 
-const B3={THREE,R,G,U,SN,M,mau,track,cl,ss,mix,tai:(...a)=>tai(...a),rung,W,H,RAD};      // đồ nghề đưa cho dia-hinh.js và hieu-ung.js
+const B3={THREE,V3,R,G,U,SN,M,mau,track,cl,ss,mix,tai:(...a)=>tai(...a),rung,W,H,RAD};      // đồ nghề đưa cho dia-hinh.js và hieu-ung.js
 
 // ================= CẢNH "lop": một ảnh phẳng tách lớp, máy quay đi thật giữa các lớp
 function canhLop(c){
