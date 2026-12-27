@@ -5,4 +5,6 @@ binh-ngo-dai-cao/*/audio/*.wav
 binh-ngo-dai-cao/*/audio/*.f32
 __pycache__/
 .DS_Store
-.claude/skills/dung-binh-tho/mau/out/
+.claude/skills/video-poem-commentary/template/out/
+node_modules/
+.hyperframes/
