@@ -1,6 +1,6 @@
 # Tập 3: Con đỏ (20 năm nhà Minh)
 
-Mã BN06 trong [backlog](../BACKLOG.md). **Bản nháp, chờ duyệt lời.** Chưa thu tiếng, chưa vẽ ảnh.
+Mã BN06 trong [backlog](../BACKLOG.md). **Bản nháp, chờ duyệt lời.** Chưa thu tiếng. Đủ 7 ảnh mới trong [../anh](../anh).
 
 **Ý chính:** Nguyễn Trãi gọi dân mình là "con đỏ", tức đứa bé mới sinh. Hai mươi năm nhà Minh chiếm nước vừa đủ để một đứa bé đỏ hỏn lớn lên thành người lính.
 

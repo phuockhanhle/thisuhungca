@@ -14,7 +14,8 @@ Vertical 9:16 ink wash painting on aged warm parchment, sepia and black ink, bol
 Ảnh đính kèm là ảnh reference: lấy đúng màu, nét vẽ và chất giấy của ảnh đó. Không chép bố cục, nhân vật hay vật thể trong ảnh.
 
 === BẢNG MÀU (áp cho mọi ảnh, kể cả cảnh đêm) ===
-<đoạn "Colour palette..." do lệnh bang_mau.py rut in ra>
+<đoạn bảng màu do lệnh bang_mau.py rut in ra>
+Màu nhấn chỉ dành cho vật nối của tập. Nhân vật và đồ vật khác (nhất là quân địch) không mang màu nhấn: thắt lưng, dải mũ, tua giáo của họ màu nâu xám.
 
 === LỖI LOẠI NGAY (có một lỗi là phải vẽ lại) ===
 L1. Có chữ, số, chữ Hán, con dấu, chữ ký hoặc hình mờ ở bất cứ đâu, kể cả trên cờ và biển.

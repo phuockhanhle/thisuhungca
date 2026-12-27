@@ -10,9 +10,10 @@ Bộ máy: `mau/lib/may3d.js`. Tách lớp: `scripts/tach_lop.py`.
 
 1. Model độ sâu cho biết điểm nào gần, điểm nào xa.
 2. **Gọt mép:** độ sâu bị nhoè quanh vật. Mỗi điểm trong dải nhoè được trả về phía gần hoặc phía xa tuỳ màu nó giống bên nào.
-3. **Chọn chỗ cắt** ở mức độ sâu cắt đứt được nhiều mép vật nhất, để không vật nào bị kéo giãn dính vào nền.
-4. **Vẽ tiếp phần bị che** bằng cách chép mảng có thật trong ảnh (sóng, đất, mây). Cần `opencv-contrib-python-headless`; thiếu thì chỗ đó bệt hơn. Bước này lâu nhất, khoảng 10–60 giây một ảnh, và chỉ chạy lại khi ảnh đổi.
-5. Mỗi lớp là một lưới điểm đặt đúng độ sâu, nên trong một lớp vẫn có khối chứ không phẳng như bìa.
+3. **Chọn chỗ cắt** ở mức độ sâu đi theo mép vật nhiều nhất và cắt ngang thân vật ít nhất.
+4. **Mỗi điểm ảnh thuộc đúng một lớp, giữ màu gốc.** Nhờ vậy máy quay đứng yên thì ghép lại ra đúng ảnh gốc; chỉ khi máy quay đi mới lộ phần vẽ thêm. Sửa `tach_lop.py` thì giữ luật này: bản trước bỏ bớt điểm ở mép, làm đứt cán giáo và nhoè mái nhà.
+5. **Vẽ tiếp phần bị che** bằng cách chép mảng có thật trong ảnh (sóng, đất, mây), trong một dải sát mép. Cần `opencv-contrib-python-headless`; thiếu thì chỗ đó bệt hơn. Mất khoảng 15 giây một ảnh, chỉ chạy lại khi ảnh đổi.
+6. Mỗi lớp là một lưới điểm đặt đúng độ sâu, nên trong một lớp vẫn có khối chứ không phẳng như bìa.
 
 Đổi số lớp của ảnh đã tách: xoá `assets/<ảnh>_*` rồi `xay` lại.
 

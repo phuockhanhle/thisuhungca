@@ -1,5 +1,7 @@
 # Prompt ảnh tập 3
 
+**Bộ ảnh đã xong** (27/12/2026), nằm trong `../anh`. ChatGPT vẽ theo bản đầu của prompt này, nội dung đạt cả 7 ảnh. Giấy ra cam và tối hơn `haokiet` vì bảng màu bản đầu sai; đã cân lại bằng `bang_mau.py can`, và hạ màu dải lưng của lính trong `dot-sach`. Prompt dưới đây đã sửa hai chỗ đó, dùng khi cần vẽ lại.
+
 Chép cả khối dưới đây vào ChatGPT, chế độ Thinking. Đính kèm `haokiet.jpg` và `trai.jpg` trong thư mục `../anh` làm reference màu, kèm `bang-mau.jpg` ở thư mục này. ChatGPT dừng giữa chừng thì gõ **tiếp**.
 
 ```
@@ -15,14 +17,25 @@ Vertical 9:16 ink wash painting on aged warm parchment, sepia and black ink, bol
 Hai ảnh tranh đính kèm là ảnh reference: lấy đúng màu, nét vẽ và chất giấy của hai ảnh đó. Không chép bố cục, nhân vật hay vật thể trong ảnh. Ảnh dải ô màu chỉ để so màu.
 
 === BẢNG MÀU (áp cho mọi ảnh, kể cả cảnh đêm) ===
-Colour palette, sampled from the attached reference image. Use only these colours and blends between them:
-- light tan #DBB088, about 16% of the reference
-- mid-tone tan #A57F61, about 13% of the reference
-- dark brown #6A5442, about 14% of the reference
-- very dark warm grey #3B2F24, about 23% of the reference
-- near-black ink #191510, about 31% of the reference
-- ACCENT: dark brick red #9A583F, small areas only, at most 6% of the picture
-Darkest areas are #110F0B, never pure black. Lightest areas are #E2BE96, never pure white. No other hue anywhere.
+Palette for DAYLIGHT and pale scenes, sampled from haokiet.jpg:
+- BARE PAPER, the lightest areas: light tan #E3C098
+- light tan #CC9A76, about 20%
+- mid-tone tan #93775E, about 20%
+- dark brown #5D4A3B, about 19%
+- near-black warm grey #2F261D, about 20%
+- ACCENT: mid-tone brick red #9F5B41, small areas only
+- darkest ink #1D1913, never pure black
+
+Palette for NIGHT and dark scenes, sampled from trai.jpg:
+- LIGHTEST areas, only near the light source: mid-tone tan #9E7450
+- dark brown #6E523D, about 8%
+- very dark warm grey #433529, about 18%
+- near-black warm grey #292018, about 25%
+- near-black ink #15110D, about 43%
+- darkest ink #110E0B, never pure black
+
+Use only these colours and blends between them. In daylight scenes the bare paper must stay as pale as #E3C098: do not let it drift darker, more orange or more yellow. Mist and mid-tones are greyer than the paper, not browner.
+Màu nhấn chỉ dành cho vật nối của tập. Nhân vật và đồ vật khác (nhất là quân địch) không mang màu nhấn: thắt lưng, dải mũ, tua giáo của họ màu nâu xám.
 
 === LỖI LOẠI NGAY (có một lỗi là phải vẽ lại) ===
 L1. Có chữ, số, chữ Hán, con dấu, chữ ký hoặc hình mờ ở bất cứ đâu, kể cả trên sách và cờ.
@@ -60,7 +73,7 @@ Bố cục: mặt nước nằm ngang ở khoảng 38% chiều cao tính từ tr
 
 ẢNH 3: dai-vang.png
 Mục tiêu: nhìn một giây thấy người dân bị ép làm việc nặng trong rừng sâu.
-Mô tả: A narrow stream in a dense, dark tropical mountain forest of northern Vietnam. A line of a dozen thin labourers in ragged dark clothes and conical palm-leaf hats stand knee-deep in cold water, bent low, washing gravel in wide shallow wooden pans. On the bank, two soldiers in padded coats and wide-brimmed iron helmets stand watching, spears upright. Giant ferns, hanging roots and thick mist close in. A faint brick-red tassel on one spear.
+Mô tả: A narrow stream in a dense, dark tropical mountain forest of northern Vietnam. A line of a dozen thin labourers in ragged dark clothes and conical palm-leaf hats stand knee-deep in cold water, bent low, washing gravel in wide shallow wooden pans. On the bank, two soldiers in padded coats and wide-brimmed iron helmets stand watching, spears upright. Giant ferns, hanging roots and thick mist close in. A faint grey-brown tassel on one spear.
 Bố cục: dòng suối chạy chéo từ dưới trái lên giữa; người ở nửa dưới. Từ mép trên xuống 35% là tán rừng tối mờ trong sương, ít chi tiết.
 Đạt khi:
 3a. Có ít nhất tám người đứng trong nước và cúi lưng.

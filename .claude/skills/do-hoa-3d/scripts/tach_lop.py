@@ -31,30 +31,33 @@ def va(im, co):
     return o
 
 
-def ve_tiep(im, v, cua, biet, che):
-    """vẽ tiếp phần bị che bằng cách chép mảng có thật trong ảnh (sóng nước, đất, mây), không bệt như làm mờ.
+def ve_tiep(im, v, cua, truoc, che):
+    """vẽ tiếp phần bị che bằng cách chép mảng có thật trong ảnh (sóng nước, đất, mây), không bệt như làm mờ. Chỉ làm dải sát mép, là phần máy quay có thể để lộ.
     Cần opencv-contrib-python-headless; không có thì kéo dài nét vẽ ở sát mép."""
-    s = (W // 3, H // 3); thieu = ((che > .02) & ~biet).astype(np.uint8)
+    DAI_ = 150; s = (W // 3, H // 3); xa = cv2.distanceTransform(1 - cua, cv2.DIST_L2, 5); thieu = truoc & (che > .02) & (xa < DAI_)
     if not thieu.any(): return v
-    nho = cv2.resize(np.where(cua[..., None] > 0, im, np.where(biet[..., None], im, v)).clip(0, 255).astype(np.uint8), s, interpolation=cv2.INTER_AREA); m = (cv2.resize(thieu * 255, s, interpolation=cv2.INTER_AREA) > 8).astype(np.uint8)
+    nho = cv2.resize(np.where((~truoc)[..., None], im, v).clip(0, 255).astype(np.uint8), s, interpolation=cv2.INTER_AREA); m = (cv2.resize(thieu.astype(np.uint8) * 255, s, interpolation=cv2.INTER_AREA) > 8).astype(np.uint8); o = None
     if hasattr(cv2, "xphoto"):
-        lab = cv2.cvtColor(nho, cv2.COLOR_BGR2LAB); o = np.zeros_like(lab); cv2.xphoto.inpaint(lab, (1 - m) * 255, o, cv2.xphoto.INPAINT_SHIFTMAP); hong = (o.max(2) == 0) & (m > 0); o = cv2.cvtColor(o, cv2.COLOR_LAB2BGR)
-        if hong.mean() > .25 * m.mean(): o = cv2.inpaint(nho, m, 4, cv2.INPAINT_TELEA)
-        elif hong.any(): o[hong] = cv2.resize(v, s, interpolation=cv2.INTER_AREA)[hong].clip(0, 255)
-    else: o = cv2.inpaint(nho, m, 4, cv2.INPAINT_TELEA)
-    o = cv2.resize(o, (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32); xa = cv2.distanceTransform(1 - cua, cv2.DIST_L2, 5); k = np.clip(2.6 - xa / 130, 0, 1)[..., None] * (thieu[..., None] > 0); return v * (1 - k) + o * k
+        # phần sâu hơn dải này cũng chưa biết: che luôn bằng gương của chính lớp, để không chép nhầm mảng mờ
+        lab = cv2.cvtColor(nho, cv2.COLOR_BGR2LAB); biet = (1 - m) * 255; o = np.zeros_like(lab); cv2.xphoto.inpaint(lab, biet, o, cv2.xphoto.INPAINT_SHIFTMAP); hong = ((o.max(2) == 0) & (m > 0)).astype(np.uint8); o = cv2.cvtColor(o, cv2.COLOR_LAB2BGR)
+        if hong.any(): o = cv2.inpaint(o, cv2.dilate(hong, np.ones((3, 3), np.uint8)), 4, cv2.INPAINT_TELEA) if hong.mean() < .5 * m.mean() else None
+    if o is None: o = cv2.inpaint(nho, m, 4, cv2.INPAINT_TELEA)
+    o = cv2.resize(o, (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32); k = np.clip(2 * (1 - xa / DAI_), 0, 1)[..., None] * thieu[..., None]; v = v * (1 - k) + o * k
+    # vài điểm sát mép: giữ đúng màu của điểm thật gần nhất, để đường nối giữa hai lớp không hiện thành sợi chỉ sáng
+    _, lb = cv2.distanceTransformWithLabels(1 - cua, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); m = cv2.blur(im, (3, 3)); c = np.zeros((lb.max() + 1, 3), np.float32); c[lb[cua > 0]] = m[cua > 0]
+    k = (np.clip((26 - xa) / 14, 0, 1) * truoc)[..., None]; return v * (1 - k) + cv2.GaussianBlur(c[lb], (0, 0), 1.5) * k
 
 
 def nguong(d, n):
-    """chọn chỗ cắt: mức độ sâu cắt đứt được nhiều mép vật nhất, để không vật nào bị kéo giãn dính vào nền sau nó"""
-    q = cv2.resize(d, (288, 512), interpolation=cv2.INTER_AREA); k = np.ones((9, 9), np.uint8); thap, cao = cv2.erode(q, k), cv2.dilate(q, k); mep = cao - thap > .09
-    a, b = thap[mep], cao[mep]; T = np.arange(.05, .96, .01); o = []
+    """chọn chỗ cắt: mức độ sâu đi theo mép vật nhiều nhất và cắt ngang thân vật ít nhất"""
+    q = cv2.resize(d, (288, 512), interpolation=cv2.INTER_AREA); k9, k3 = np.ones((9, 9), np.uint8), np.ones((3, 3), np.uint8); thap, cao = cv2.erode(q, k9), cv2.dilate(q, k9); e3, d3 = cv2.erode(q, k3), cv2.dilate(q, k3); mep = cao - thap > .09
+    T = np.arange(.05, .93, .01); con = mep.copy(); o = []
+    vien = [(e3 < t) & (d3 >= t) for t in T]; sach = np.array([(v & mep & (thap + .02 < t) & (cao - .02 > t)).sum() / max(v.sum(), 1) for v, t in zip(vien, T)])   # phần đường cắt nằm đúng trên mép vật
     for _ in range(n - 1):
-        if not len(a): break
-        diem = np.array([((a + .02 < t) & (b - .02 > t)).sum() for t in T], float); diem[[any(abs(t - x) < .06 for x in o) for t in T]] = 0
-        if diem.max() < mep.size * .0012: break
-        ok = np.where(diem > .93 * diem.max())[0]; t = float(T[ok[len(ok) // 2]]); o.append(t); giu = ~((a + .02 < t) & (b - .02 > t)); a, b = a[giu], b[giu]
-    return sorted(round(x, 2) for x in o)
+        diem = np.array([(v & con & (thap + .02 < t) & (cao - .02 > t)).sum() for v, t in zip(vien, T)], float) * np.clip((sach - .30) / .5, 0, 1); diem[[any(abs(t - x) < .06 for x in o) for t in T]] = 0
+        if diem.max() < 60: break
+        ok = np.where(diem > .93 * diem.max())[0]; t = float(T[ok[len(ok) // 2]]); o.append(t); con &= ~((thap + .02 < t) & (cao - .02 > t))
+    return sorted(round(x, 2) for x in o) or [round(float(np.median(q)), 2)]
 
 
 def got_mep(im, d):
@@ -81,20 +84,18 @@ def tach(vao, ra, n=3):
     d = np.clip(loc(g, d, 10, 1e-3), 0, 1); lo, hi = np.percentile(d, [.5, 99.5]); d = got_mep(im, np.clip((d - lo) / (hi - lo), 0, 1).astype(np.float32))
     ng = [0.] + nguong(d, n); n = len(ng); Path(ra).parent.mkdir(parents=True, exist_ok=True); sau, xem = [], []; r = np.random.default_rng(1)
     hat = im.astype(np.float32) - cv2.GaussianBlur(im, (0, 0), 3); hat = hat[r.permutation(H)]            # vân giấy mượn từ chính ảnh, để chỗ vá không bệt
+    lop = cv2.medianBlur(np.digitize(d, ng[1:]).astype(np.uint8), 7)
+    for i in range(1, n):                                                                                    # mảnh vụn: trả về lớp sau; lớp trước ôm thêm vài điểm viền, để viền màu của vật không dính lại nền
+        m = (lop >= i).astype(np.uint8); k, lb, st, _ = cv2.connectedComponentsWithStats(m); nho = np.isin(lb, [c for c in range(1, k) if st[c, 4] < 900]); lop[nho] = i - 1
+        lop = np.maximum(lop, i * cv2.dilate((lop >= i).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))))
     for i, t in enumerate(ng):
-        tr = ng[i + 1] if i + 1 < n else 2.; ria = 3 if i + 1 < n else 0
-        thuoc = (d >= t) & (d < tr); bo = np.zeros((H, W), bool)
-        if i and i + 1 < n:                                                                                  # viền chuyển tiếp mỏng bám quanh lớp trước không phải vật thật: bỏ
-            m_ = thuoc.astype(np.uint8); e_ = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)); mong = m_ & (1 - cv2.morphologyEx(m_, cv2.MORPH_OPEN, e_)); bo = (mong > 0) & (cv2.dilate((d >= tr).astype(np.uint8), e_) > 0); thuoc &= ~bo
-        cua = (thuoc | ((d >= t - .012) & (d < t))).astype(np.uint8)                                         # phần thật của lớp
-        if ria:                                                                                              # bỏ viền dính màu của lớp đứng trước
-            gan = cv2.dilate((d >= tr - .03).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * ria + 3,) * 2)); c2 = cua * (1 - gan); cua = c2 if c2.mean() > .01 else cua
+        tr = ng[i + 1] if i + 1 < n else 2.; cua = (lop == i).astype(np.uint8); truoc = lop > i
         if i == 0: che = np.ones((H, W), np.float32)
-        else:                                                                                                # sau lưng lớp trước: chỉ kéo dài lớp này nếu chỗ lộ ra gần nhất đúng là nó
-            an = (d >= tr) | bo; _, lb = cv2.distanceTransformWithLabels(an.astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); g_ = np.zeros(lb.max() + 1, np.float32); g_[lb[~an]] = thuoc[~an]
-            nen_ = cv2.GaussianBlur(g_[lb], (0, 0), 9) > .5; che = cv2.GaussianBlur((thuoc | (an & nen_)).astype(np.float32), (0, 0), 1.4)
-        mau = np.where(cua[..., None] > 0, im, 0); v = va(mau, cua); v = ve_tiep(im, v, cua, (cua > 0) | (d < t), che)
-        v += (1 - cua[..., None]) * hat * .55; o = np.where(cua[..., None] > 0, im, np.clip(v, 0, 255))
+        else:                                                                                                # sau lưng lớp trước: kéo dài lớp này ở chỗ mà nền lộ ra gần nhất đúng là nó
+            nen_ = np.zeros((H, W), bool)
+            if truoc.any(): _, lb = cv2.distanceTransformWithLabels(truoc.astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); g_ = np.zeros(lb.max() + 1, np.float32); g_[lb[~truoc]] = cua[~truoc]; nen_ = cv2.GaussianBlur(g_[lb], (0, 0), 9) > .5
+            che = cv2.GaussianBlur(((cua > 0) | (truoc & nen_)).astype(np.float32), (0, 0), 1.2)
+        v = va(np.where(cua[..., None] > 0, im, 0), cua); v = ve_tiep(im, v, cua, truoc, che); v += (1 - cua[..., None]) * hat * .55; o = np.where(cua[..., None] > 0, im, np.clip(v, 0, 255))
         ds = va(np.dstack([np.clip(d, t, min(tr, 1.))] * 3), cua)[..., 0]; sau.append(cv2.GaussianBlur(cv2.resize(ds, (288, 512), interpolation=cv2.INTER_AREA), (0, 0), 1.2))
         if i == 0: cv2.imwrite(f"{ra}_0.jpg", o.astype(np.uint8), [1, 93])
         else: cv2.imwrite(f"{ra}_{i}.png", np.dstack([o, che * 255]).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 3])

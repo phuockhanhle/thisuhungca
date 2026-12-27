@@ -70,8 +70,8 @@ def main():
         ghi = []
         if abs(w / h - 9 / 16) > 0.02:
             ghi.append(f"khổ {w}x{h}, không phải 9:16")
-        if w < 1080:
-            ghi.append(f"rộng {w}, cần phóng nét")
+        if w < 900:
+            ghi.append(f"rộng {w}, quá nhỏ, phóng lên sẽ mờ")   # ChatGPT thường trả 936-1024, lệnh nhan tự phóng nét
         if co_vien(g):
             ghi.append("có thể có viền")
         roi = {k: do_roi(g, *v) for k, v in VUNG.items()}

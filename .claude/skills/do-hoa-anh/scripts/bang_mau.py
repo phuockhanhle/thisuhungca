@@ -5,7 +5,8 @@
   bang_mau.py do  THU_MUC_ANH --theo bang-mau.json          đo từng ảnh lệch bảng màu bao nhiêu, lệch về phía nào
   bang_mau.py can THU_MUC_ANH --theo bang-mau.json --ra DIR [--muc 0.8]   kéo màu ảnh về bảng màu bằng code
 
-`do` so MÀU, không so sáng tối: cảnh đêm và cảnh ngày cùng một bảng màu vẫn đạt.
+`do` so sắc màu ở cùng mức sáng, nên cảnh đêm không bị chê vì tối. Cảnh ngày thì so thêm độ sáng của giấy.
+Đưa hai reference (một sáng, một tối) thì mỗi ảnh được so với reference có độ sáng gần nó hơn.
 Cần: numpy, opencv-python-headless, scipy
 """
 import argparse, json, sys
@@ -14,6 +15,7 @@ import cv2, numpy as np
 from scipy.spatial import cKDTree
 
 DAT, LECH = 12, 25      # % điểm ảnh lạc bảng màu: tới 12 là đạt, trên 25 là vẽ lại (chỉnh theo bộ ảnh tập 1 và tập phụ)
+SAC = (3.5, 9.)         # sắc lệch trung bình: tới 3,5 là đạt, trên 9 là lệch
 XA = 7.                 # cách điểm gần nhất của reference bao nhiêu (đơn vị Lab) thì coi là lạc màu
 DUOI = (".png", ".jpg", ".jpeg", ".webp")
 
@@ -39,62 +41,81 @@ def ten(c):
     return f"{sang} {mau}"
 
 
-def rut(fs, ra):
-    X = np.vstack([lab(f) for f in fs]).astype(np.float32); r = np.random.default_rng(1)
-    C = np.hypot(X[:, 1], X[:, 2]); goc = np.arctan2(np.average(X[:, 2], weights=C), np.average(X[:, 1], weights=C))
+def rut_mot(f):
+    """bảng màu của một ảnh: màu giấy lấy riêng từ phần sáng nhất, không để màu tối kéo trung bình xuống"""
+    X = lab(f).astype(np.float32); r = np.random.default_rng(1); C = np.hypot(X[:, 1], X[:, 2]); goc = np.arctan2(np.average(X[:, 2], weights=C), np.average(X[:, 1], weights=C))
     lech = np.abs(np.angle(np.exp(1j * (np.arctan2(X[:, 2], X[:, 1]) - goc))))
     nh = (C > max(18, np.percentile(C, 50))) & (lech > np.radians(15)) & (X[:, 0] > 12)          # màu nhấn: đậm và khác hẳn sắc chung
+    pt = np.percentile(X[:, 0], [2, 50, 98]); san = (X[:, 0] >= np.percentile(X[~nh, 0], 90)) & ~nh; giay = np.median(X[san], axis=0); la = (X[:, 0] > giay[0] - 5) & ~nh
     cum = lambda P, k: cv2.kmeans(P, k, None, (3, 40, .2), 4, cv2.KMEANS_PP_CENTERS)
-    cv2.setRNGSeed(3); P = X[~nh]; _, lb, ct = cum(P[r.permutation(len(P))[:20000]], 5); n = np.bincount(lb.ravel(), minlength=5) / len(lb) * (1 - nh.mean())
-    mau = [dict(hex=hexa(c), ten=ten(c), phan=round(float(q) * 100)) for c, q in sorted(zip(ct, n), key=lambda z: -z[0][0])]
+    cv2.setRNGSeed(3); P = X[~nh & ~la]; _, lb, ct = cum(P[r.permutation(len(P))[:20000]], 4); n = np.bincount(lb.ravel(), minlength=4) / len(lb) * (1 - nh.mean() - la.mean())
+    mau = [dict(hex=hexa(giay), ten=ten(giay), phan=max(1, round(100 * float(la.mean()))))] + [dict(hex=hexa(c), ten=ten(c), phan=round(float(q) * 100)) for c, q in sorted(zip(ct, n), key=lambda z: -z[0][0])]
     nhan = []
     if nh.mean() > .004:
         k = 2 if nh.mean() > .05 else 1; _, lb, ct = cum(X[nh], k); m = np.bincount(lb.ravel(), minlength=k) / len(lb) * nh.mean()
         nhan = [dict(hex=hexa(c), ten=ten(c), phan=max(1, round(float(q) * 100))) for c, q in sorted(zip(ct, m), key=lambda z: -z[1])]
-    pt = np.percentile(X[:, 0], [2, 50, 98]).round().astype(int).tolist()
-    d = dict(tu=[Path(f).name for f in fs], mau=mau, nhan=nhan, sang=pt, diem=X[r.permutation(len(X))[:6000]].round(0).astype(int).tolist())
-    Path(ra).write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    # tấm màu để nhìn và để đính kèm vào ChatGPT
-    t = np.full((300, 1200, 3), 255, np.uint8); x = 0; ds = mau + nhan
-    for q in ds:
-        w = 1200 // len(ds); c = q["hex"]; t[:220, x:x + w] = [int(c[i:i + 2], 16) for i in (5, 3, 1)]
-        cv2.putText(t, c, (x + 10, 250), 0, .62, (20, 20, 20), 1, cv2.LINE_AA); cv2.putText(t, f"{q['phan']}%" + (" accent" if q in nhan else ""), (x + 10, 280), 0, .55, (90, 90, 90), 1, cv2.LINE_AA); x += w
+    return dict(anh=Path(f).name, mau=mau, nhan=nhan, sang=pt.round().astype(int).tolist(), den=hexa(np.median(X[X[:, 0] <= pt[0] + 3], axis=0)), diem=X[r.permutation(len(X))[:5000]].round(0).astype(int).tolist())
+
+
+def rut(fs, ra):
+    ds = sorted((rut_mot(f) for f in fs), key=lambda q: -q["sang"][1])                             # sáng trước, tối sau
+    Path(ra).write_text(json.dumps(dict(mau=ds[0]["mau"], nhan=ds[0]["nhan"], ref=ds), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    t = np.full((300 * len(ds), 1200, 3), 255, np.uint8)                                            # tấm màu để nhìn và để đính kèm vào ChatGPT
+    for i, d in enumerate(ds):
+        o = d["mau"] + d["nhan"]; w = 1200 // len(o); y = 300 * i
+        for k, q in enumerate(o):
+            c = q["hex"]; x = k * w; t[y:y + 220, x:x + w] = [int(c[a:a + 2], 16) for a in (5, 3, 1)]
+            cv2.putText(t, c, (x + 10, y + 250), 0, .62, (20, 20, 20), 1, cv2.LINE_AA); cv2.putText(t, "paper" if k == 0 else "accent" if q in d["nhan"] else f"{q['phan']}%", (x + 10, y + 280), 0, .55, (90, 90, 90), 1, cv2.LINE_AA)
     cv2.imwrite(str(Path(ra).with_suffix(".jpg")), t)
     print("Chép đoạn này vào mục BẢNG MÀU của prompt:\n")
-    print("Colour palette, sampled from the attached reference image. Use only these colours and blends between them:")
-    for q in mau: print(f"- {q['ten']} {q['hex']}, about {q['phan']}% of the reference")
-    for q in nhan: print(f"- ACCENT: {q['ten']} {q['hex']}, small areas only, at most {max(6, round(q['phan'] * 1.5))}% of the picture")
-    if not nhan: print("- no accent colour")
-    print(f"Darkest areas are {hexa(np.percentile(X[X[:, 0] <= pt[0] + 3], 50, axis=0))}, never pure black. Lightest areas are {hexa(np.percentile(X[X[:, 0] >= pt[2] - 3], 50, axis=0))}, never pure white. No other hue anywhere.")
+    for i, d in enumerate(ds):
+        if len(ds) > 1: print(("" if i == 0 else "\n") + (f"Palette for DAYLIGHT and pale scenes, sampled from {d['anh']}:" if i == 0 else f"Palette for NIGHT and dark scenes, sampled from {d['anh']}:"))
+        else: print(f"Colour palette, sampled from the attached {d['anh']}:")
+        g = d["mau"][0]; print(f"- {'BARE PAPER, the lightest areas' if d['sang'][1] > 25 else 'LIGHTEST areas, only near the light source'}: {g['ten']} {g['hex']}")
+        for q in d["mau"][1:]: print(f"- {q['ten']} {q['hex']}, about {q['phan']}%")
+        for q in d["nhan"]: print(f"- ACCENT: {q['ten']} {q['hex']}, small areas only")
+        print(f"- darkest ink {d['den']}, never pure black")
+    g = ds[0]["mau"][0]["hex"]
+    print(f"\nUse only these colours and blends between them. In daylight scenes the bare paper must stay as pale as {g}: do not let it drift darker, more orange or more yellow. Mist and mid-tones are greyer than the paper, not browner.")
     print("\nĐã ghi", ra, "và", Path(ra).with_suffix(".jpg"))
 
 
-def so(X, cay, R):
-    d, i = cay.query(X, k=6); gan = d[:, -1]; lac = gan > XA; v = (X - R[i[:, 0]])[lac]
-    return 100 * lac.mean(), v.mean(0) if lac.any() else np.zeros(3), lac
+def nap(f): return [dict(q, X=np.float32(q["diem"])) for q in json.loads(Path(f).read_text(encoding="utf-8"))["ref"]]
 
 
-def huong(v, X, lac):
+def gan_nhat(X, ref): return min(ref, key=lambda q: abs(np.median(X[:, 0]) - q["sang"][1]))      # cảnh sáng so với reference sáng, cảnh tối so với reference tối
+
+
+def so(X, ref):
+    """ba số: % điểm ảnh lạc hẳn bảng màu; sắc lệch trung bình ở cùng mức sáng (Lab); giấy tối hơn reference bao nhiêu"""
+    R = np.vstack([q["X"] for q in ref]); d, i = cKDTree(R).query(X, k=6); lac = d[:, -1] > XA
+    q = gan_nhat(X, ref); moc, m1, _, n1 = duong(X); _, m0, _, n0 = duong(q["X"]); w = (n1 / n1.sum()) * (n0 / n0.sum() > .004) * (moc > 12); v = ((m1 - m0) * w).sum(1) / w.sum()
+    return 100 * lac.mean(), float((np.hypot(*(m1 - m0)) * w).sum() / w.sum()), v, float(q["sang"][2] - np.percentile(X[:, 0], 98)), q
+
+
+def huong(v, toi):
     """đổi hướng lệch thành lời, dùng thẳng trong prompt sửa"""
-    o = []; C = np.hypot(X[lac][:, 1], X[lac][:, 2]).mean() if lac.any() else 0; C0 = np.hypot(*(X[lac][:, 1:] - v[1:]).mean(0)) if lac.any() else 0
-    if v[2] < -2: o.append("ngả xanh lạnh")
-    if v[2] > 2: o.append("ngả vàng")
-    if v[1] > 2: o.append("ngả đỏ hồng")
-    if v[1] < -2: o.append("ngả xanh lá")
-    if C - C0 > 3: o.append("màu rực quá")
-    if C0 - C > 3: o.append("màu xám nhạt quá")
-    return ", ".join(o) or "lệch lẫn lộn nhiều phía"
+    a, b = v; o = []
+    if a > 1.5 and b > 1.5: o.append("ngả cam")
+    elif b > 2: o.append("ngả vàng")
+    elif a > 2: o.append("ngả đỏ hồng")
+    if a < -1.5 and b < -1.5: o.append("xám nhạt hơn")
+    elif b < -2: o.append("ngả xanh lạnh")
+    elif a < -2: o.append("ngả xanh lá")
+    if toi > 4: o.append(f"giấy tối hơn {toi:.0f} bậc sáng")
+    return ", ".join(o)
 
 
 def anh(tm): return [tm] if tm.is_file() else [p for p in sorted(tm.iterdir()) if p.suffix.lower() in DUOI and not p.name.endswith(".sau.png") and p.stem not in ("soat-anh", "bang-mau")]
 
 
 def do(tm, theo):
-    R = np.float32(json.loads(Path(theo).read_text(encoding="utf-8"))["diem"]); cay = cKDTree(R); hong = 0
+    ref = nap(theo); hong = 0
     for p in anh(Path(tm)):
-        X = lab(p, 240); pc, v, lac = so(X, cay, R); kq = "ĐẠT" if pc <= DAT else "CÂN" if pc <= LECH else "LỆCH"; hong += kq == "LỆCH"
-        print(f"{kq:5} {p.name}: {pc:.0f}% điểm ảnh lạc bảng màu" + ("" if kq == "ĐẠT" else f" ({huong(v, X, lac)})"))
-    print("ĐẠT: dùng luôn. CÂN: chạy `can` để kéo màu về. LỆCH: gửi prompt sửa màu cho ChatGPT, hoặc `can` rồi nhìn lại.")
+        X = lab(p, 240); pc, sac, v, toi, q = so(X, ref); ngay = q["sang"][1] > 25; toi = toi if ngay else 0
+        kq = "LỆCH" if pc > LECH or sac > SAC[1] else "CÂN" if pc > DAT or sac > SAC[0] or toi > 4 else "ĐẠT"; hong += kq == "LỆCH"
+        print(f"{kq:5} {p.name} (so với {q['anh']}): sắc lệch {sac:.1f}, lạc bảng màu {pc:.0f}%" + (f" - {huong(v, toi)}" if kq != "ĐẠT" and huong(v, toi) else ""))
+    print("ĐẠT: dùng luôn. CÂN: chạy `can` để kéo màu về. LỆCH: thử `can` rồi nhìn lại, không được thì gửi prompt sửa màu cho ChatGPT.")
     return hong
 
 
@@ -105,15 +126,17 @@ def duong(X, moc=np.linspace(0, 100, 21), rong=9.):
 
 
 def can(tm, theo, ra, muc):
-    R = np.float32(json.loads(Path(theo).read_text(encoding="utf-8"))["diem"]); cay = cKDTree(R); Path(ra).mkdir(parents=True, exist_ok=True); moc, mr, sr, nr = duong(R)
+    ref = nap(theo); Path(ra).mkdir(parents=True, exist_ok=True)
     for p in anh(Path(tm)):
-        im = cv2.imread(str(p)); Z = cv2.cvtColor(im.astype(np.float32) / 255, cv2.COLOR_BGR2LAB); X = lab(p, 240); _, mi, si, ni = duong(X); L = Z[..., 0]
-        for c in (0, 1):
-            f = lambda v: np.interp(L, moc, v).astype(np.float32); k = np.clip(sr[c] / np.maximum(si[c], .5), .6, 1.25)
-            Z[..., c + 1] = Z[..., c + 1] * (1 - muc) + ((Z[..., c + 1] - f(mi[c])) * f(k) + f(mr[c])) * muc
-        o = np.clip(cv2.cvtColor(Z, cv2.COLOR_LAB2BGR) * 255 + .5, 0, 255).astype(np.uint8); g = Path(ra) / (p.stem + (".png" if p.suffix.lower() == ".png" else ".jpg")); cv2.imwrite(str(g), o, [1, 94])
-        a, b = so(X, cay, R)[0], so(lab(g, 240), cay, R)[0]; print(f"{p.name}: {a:.0f}% -> {b:.0f}% lạc màu")
-    print("Đã ghi vào", ra, "- mở từng ảnh ra nhìn: màu nhấn (cờ, vải đỏ) có còn đúng không.")
+        im = cv2.imread(str(p)); Z = cv2.cvtColor(im.astype(np.float32) / 255, cv2.COLOR_BGR2LAB); X = lab(p, 240); _, s0, _, toi, q = so(X, ref); L = Z[..., 0].copy(); moc, mi, _, _ = duong(X); _, mr, _, nr = duong(q["X"])
+        co = nr / nr.sum() > .004; mr = np.stack([np.interp(moc, moc[co], m[co]) for m in mr])                   # mức sáng reference không có thì mượn mức gần nhất
+        dl = np.clip(toi, 0, 10) * muc if q["sang"][1] > 25 else 0; hi = np.percentile(X[:, 0], 98); L2 = L + dl * np.clip((L - 25) / max(hi - 25, 1), 0, 1.1) ** 1.6      # kéo giấy sáng lên, giữ nguyên mực
+        C = np.hypot(Z[..., 1], Z[..., 2]); goc = np.degrees(np.arctan2(Z[..., 2], Z[..., 1])); nhan = np.clip((56 - goc) / 9, 0, 1) * np.clip((C - 19) / 8, 0, 1)          # vải đỏ, lửa: gần như không đụng tới
+        nhan = cv2.GaussianBlur(nhan, (0, 0), 1.5)
+        for c in (0, 1): Z[..., c + 1] += (np.interp(L2, moc, mr[c]) - np.interp(L, moc, mi[c])).astype(np.float32) * muc * (1 - .85 * nhan)
+        Z[..., 0] = np.clip(L2, 0, 97); o = np.clip(cv2.cvtColor(Z, cv2.COLOR_LAB2BGR) * 255 + .5, 0, 255).astype(np.uint8); g = Path(ra) / (p.stem + (".png" if p.suffix.lower() == ".png" else ".jpg")); cv2.imwrite(str(g), o, [1, 94] if g.suffix == ".jpg" else [])
+        print(f"{p.name} (theo {q['anh']}): sắc lệch {s0:.1f} -> {so(lab(g, 240), ref)[1]:.1f}" + (f", giấy sáng thêm {dl:.0f}" if dl > 1 else ""))
+    print("Đã ghi vào", ra, "- mở từng ảnh ra nhìn, đặt cạnh ảnh reference.")
 
 
 if __name__ == "__main__":

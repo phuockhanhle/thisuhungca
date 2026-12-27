@@ -29,7 +29,8 @@ python3 $S/bang_mau.py rut REF.jpg [REF2.jpg] --ra <tập>/bang-mau.json
 Lệnh in một đoạn tiếng Anh có tên màu, mã hex, tỉ lệ và màu nhấn. Chép nguyên đoạn vào mục BẢNG MÀU của prompt. Lệnh cũng vẽ `bang-mau.jpg`, một dải ô màu.
 
 - **Nhìn `bang-mau.jpg` trước khi dùng.** Màu nhấn phải đúng thứ người dùng thích ở ảnh đó. Sai thì sửa thẳng trong đoạn chép.
-- Bộ ảnh có cả cảnh ngày và cảnh đêm thì đưa **hai** reference, một sáng một tối. Một ảnh ban ngày không dạy được màu của bóng tối.
+- Bộ ảnh có cả cảnh ngày và cảnh đêm thì đưa **hai** reference, một sáng một tối. Lệnh in **hai bảng riêng**. Đừng tự trộn: từng trộn hai ảnh lấy trung bình ở tập 3, màu giấy ra cam và tối, ChatGPT vẽ đúng theo màu sai đó.
+- **Đặt ô "paper" cạnh ảnh reference.** Màu giấy chiếm nhiều diện tích nhất, sai một chút là cả bộ lệch.
 - Reference chỉ để lấy màu và chất liệu. Prompt đã có câu cấm chép bố cục, giữ nguyên.
 - Ảnh reference của người khác: chỉ lấy màu, không nhắc tên hoạ sĩ còn sống hay tên tác phẩm trong prompt.
 
@@ -95,13 +96,17 @@ Script không biết ảnh vẽ đúng nội dung hay không. **Tự nhìn từn
 
 | Kết quả đo màu | Làm gì |
 | --- | --- |
-| ĐẠT (tới 12% điểm ảnh lạc màu) | Dùng luôn |
-| CÂN (12–25%) | `bang_mau.py can THU_MUC_ANH --theo bang-mau.json --ra da-can`, rồi mở ảnh ra nhìn |
-| LỆCH (trên 25%) | Thử `can` trước. Màu nhấn bị mất hoặc ảnh bệt đi thì gửi prompt sửa màu |
+| ĐẠT (sắc lệch tới 3,5) | Dùng luôn |
+| CÂN (3,5–9, hoặc giấy tối hơn 4 bậc) | `bang_mau.py can THU_MUC_ANH --theo bang-mau.json --ra da-can`, rồi mở ảnh ra nhìn |
+| LỆCH (trên 9) | Thử `can` trước. Màu nhấn bị mất hoặc ảnh bệt đi thì gửi prompt sửa màu |
 
-`can` giữ nguyên sáng tối, chỉ kéo sắc màu về reference, nên lệch màu đều cả ảnh thì không cần vẽ lại. Nó không cứu được ảnh thiếu hẳn màu nhấn.
+`can` kéo sắc giấy và mực về reference, làm sáng giấy ở cảnh ngày, và gần như không đụng tới vải đỏ, lửa. Lệch màu đều cả ảnh thì dùng nó, không cần vẽ lại. Nó không cứu được ảnh thiếu hẳn màu nhấn.
 
-Phép đo chỉ so màu, không so độ sáng: cảnh đêm cùng bảng màu vẫn đạt. Ngưỡng chỉnh theo 13 ảnh của Bình Ngô đại cáo (12 ảnh đạt, `nuisong` xám hơn nên ra CÂN) và các bản cố ý làm lệch màu; chưa thử với ảnh ChatGPT vẽ theo prompt có bảng màu. Kênh đổi hẳn phong cách thì đo lại.
+**Con số không thay được mắt.** Luôn ghép ảnh mới cạnh ảnh reference thành một hàng rồi nhìn. Bản đo đầu tiên từng báo 0% lệch cho một bộ ảnh mà nhìn cạnh nhau là thấy cam hơn hẳn.
+
+Đã thử với 7 ảnh ChatGPT của tập 3: 2 ảnh đạt ngay, 5 ảnh phải cân, sau khi cân sắc lệch còn 0,8–1,1. Kênh đổi hẳn phong cách thì chỉnh lại ngưỡng ở đầu file.
+
+Soát thêm hai điều ChatGPT hay tự chấm ĐẠT mà vẫn sai: **màu nhấn rò sang nhân vật khác** (lính địch đeo thắt lưng đỏ), và mây trời đỏ tranh chỗ với vật nối.
 
 Ảnh chưa đạt thì viết prompt sửa ngắn, chỉ cho ảnh đó:
 

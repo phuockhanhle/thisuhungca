@@ -318,10 +318,17 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 
 ## Kho ảnh dùng chung
 
-[anh/](anh/) có 14 ảnh 1152×2048 kèm độ sâu, dùng ngay khi dựng.
+[anh/](anh/) có 20 ảnh 1152×2048 kèm độ sâu, dùng ngay khi dựng.
 
 | Ảnh | Cảnh |
 | --- | --- |
+| me-boc-do | Mẹ bọc con mới sinh trong vải đỏ, chạy trên bờ ruộng, nhà rạ trong khói |
+| mo-ngoc | Người lặn mò ngọc buộc dây dưới thuyền lính Minh |
+| dai-vang | Dân phu đãi vàng dưới suối trong rừng, hai lính canh |
+| dot-sach | Lính Minh đốt sách ở sân đình, cuốn vở trống ở tiền cảnh |
+| dua-be-tro | Đứa trẻ cầm mảnh giấy cháy cạnh đống tro |
+| nguoi-linh | Nghĩa quân Lam Sơn trẻ, mảnh vải đỏ buộc cán giáo |
+| rung-truc | Rừng trúc bị chặt, rìu cắm trên gốc |
 | bia | Bia đá trống bên sông, để khắc chữ. Nằm ở kho chung `.claude/skills/chung/tai-san/anh`, vẫn gọi bằng tên `bia` |
 | trai | Nguyễn Trãi viết bên đèn |
 | vanhien, phongtuc | Văn hiến, phong tục |
