@@ -25,9 +25,9 @@ Thứ tự này chốt lại ngày 26/12/2026. Ba tập đầu là một mạch 
 
 | Tập | Mã | Chữ | Điều bất ngờ | Trạng thái |
 | --- | --- | --- | --- | --- |
-| 1 | BN04 | 帝 đế | Không nói "hùng cứ", nói "xưng đế" | **Đã dựng xong** · [thư mục](tap-01-chu-de/kich-ban.md) |
-| 2 | BN15 | 故 cho nên | Dựa vào đâu mà dám xưng đế: bốn cái tên là bằng chứng | **Đã dựng xong** · [thư mục](tap-02-bang-chung/kich-ban.md) |
-| 3 | BN06 | 赤子 xích tử | "Con đỏ" là đứa bé mới sinh; 20 năm vừa đủ để nó thành người lính | **Làm tiếp tập này** · [kịch bản](tap-03-xich-tu/kich-ban.md) và [prompt ảnh](tap-03-xich-tu/prompt-anh.md) đã viết, chờ duyệt lời |
+| 1 | BN04 | 帝 đế | Không nói "hùng cứ", nói "xưng đế" | **Đã dựng xong** · [thư mục](ep-01-emperor/kich-ban.md) |
+| 2 | BN15 | 故 cho nên | Dựa vào đâu mà dám xưng đế: bốn cái tên là bằng chứng | **Đã dựng xong** · [thư mục](ep-02-evidence/kich-ban.md) |
+| 3 | BN06 | 赤子 xích tử | "Con đỏ" là đứa bé mới sinh; 20 năm vừa đủ để nó thành người lính | **Làm tiếp tập này** · [kịch bản](ep-03-newborn/kich-ban.md) và [prompt ảnh](ep-03-newborn/prompt-anh.md) đã viết, chờ duyệt lời |
 | 4 | BN09 | 竹 trúc | Câu chửi giặc Minh vốn dùng để chửi một hoàng đế Trung Hoa | Đủ nguồn chính, chưa viết kịch bản |
 | 5 | BN11 | 左 bên trái | Chỗ trống trên cỗ xe là để chờ ai | Đủ nguồn chính |
 | 6 | BN13 | 氓隸 manh lệ | Bản dịch quen thuộc làm rơi mất người cày và kẻ ở | Cần tra điển |
@@ -36,7 +36,7 @@ Thứ tự này chốt lại ngày 26/12/2026. Ba tập đầu là một mạch 
 | 9 | BN21 | 飲象 voi uống | Tập xướng: hình lớn nhất của cả bài | Chỉ cần nguyên văn |
 | 10 | BN23 | 不殺 bất sát | Vì sao giặc được cấp 500 thuyền mà vẫn run | Đủ nguồn chính |
 | 11 | BN24 | 息 nghỉ | Bài cáo thắng trận kết bằng chữ "nghỉ" | Đủ nguồn chính |
-| Phụ | BN05 | 擒 / 殪 bắt / giết | Hai câu thơ chép ngược với sử | **Đã dựng xong**, để dành · [thư mục](phu-toa-do-o-ma/kich-ban.md) |
+| Phụ | BN05 | 擒 / 殪 bắt / giết | Hai câu thơ chép ngược với sử | **Đã dựng xong**, để dành · [thư mục](extra-toa-do-o-ma/kich-ban.md) |
 
 Vì sao thứ tự này: tập 1 hỏi "dựa vào đâu", tập 2 trả lời, rồi hứa kể 20 năm nhà Minh. Tập 3 kết bằng "chặt hết trúc Nam Sơn", tập 4 mở bằng chính câu đó. Tập phụ kết bằng chiếc thuyền bị đục, nên đăng ngay trước tập 10.
 
@@ -106,7 +106,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Hook:** Có hai câu trong Bình Ngô đại cáo, sử chép ngược lại.
 - **Lời giải:** ✅ Theo Toàn thư, Toa Đô bị chém ở Tây Kết năm 1285, còn Ô Mã Nhi mới là người bị bắt sống, ở Bạch Đằng năm 1288. ✅ Bản dịch Trần Trọng Kim đã đổi lại hai động từ cho khớp sử.
 - **Chốt:** Chữ có thể ngược. Kết cục thì không.
-- **Đầy đủ:** [kịch bản](phu-toa-do-o-ma/kich-ban.md) · [prompt ảnh](phu-toa-do-o-ma/prompt-anh.md)
+- **Đầy đủ:** [kịch bản](extra-toa-do-o-ma/kich-ban.md) · [prompt ảnh](extra-toa-do-o-ma/prompt-anh.md)
 
 ### BN06 · 赤子 · xích tử — tập 3
 
@@ -115,7 +115,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Lời giải:** ✅ *Xích tử* là đứa bé mới sinh, da còn đỏ. ✅ Kinh Thư, thiên Khang cáo, dặn người cầm quyền giữ dân như giữ con đỏ.
 - **Chốt:** Ông không đếm số người chết. Ông chỉ cho ta thấy họ nhỏ thế nào.
 - **Hình:** người mẹ ôm bọc vải đỏ chạy trong khói. Không vẽ cảnh giết chóc.
-- **Đầy đủ:** [kịch bản](tap-03-xich-tu/kich-ban.md) · [prompt ảnh](tap-03-xich-tu/prompt-anh.md)
+- **Đầy đủ:** [kịch bản](ep-03-newborn/kich-ban.md) · [prompt ảnh](ep-03-newborn/prompt-anh.md)
 
 ### BN07 · 昆蟲 · côn trùng
 
@@ -272,7 +272,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Hook:** Quân thua được cấp 500 chiếc thuyền để về nước. Ra tới biển, họ vẫn run. Vì sao?
 - **Lời giải:** ✅ Năm 1289, Ô Mã Nhi được nhà Trần cho thuyền đưa về, nửa đêm thuyền bị đục. ✅ Năm 1426, Vương Thông đã xin hoà, nhưng Trần Phong và Lương Nhữ Hốt đem đúng chuyện ấy ra can, nên ông không dám rút, và đánh thêm một năm nữa. ✅ Cuối năm 1427, nhiều người xin giết hết quân hàng. Lê Lợi từ chối: trả thù là thường tình, nhưng người nhân không muốn giết người.
 - **Chốt:** Lần này, không ai đục thuyền.
-- **Hình:** đoàn thuyền ra khơi lúc rạng sáng; lính Minh bám mạn thuyền nhìn xuống nước. Dùng lại *thuyen-dem* và *khong-dam-len* trong `anh/`.
+- **Hình:** đoàn thuyền ra khơi lúc rạng sáng; lính Minh bám mạn thuyền nhìn xuống nước. Dùng lại *thuyen-dem* và *khong-dam-len* trong `images/`.
 - **Nguồn:** Đại Việt thông sử (truyện Trần Phong, Lương Nhữ Hốt); Việt Nam sử lược, quyển I, chương XIV. Còn đối chiếu lời Lê Lợi với Toàn thư.
 - **Đây là tập mạnh nhất về cảm xúc.** Làm kỹ.
 
@@ -318,7 +318,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 
 ## Kho ảnh dùng chung
 
-[anh/](anh/) có 20 ảnh 1152×2048 kèm độ sâu, dùng ngay khi dựng.
+[images/](images/) có 20 ảnh 1152×2048 kèm độ sâu, dùng ngay khi dựng.
 
 | Ảnh | Cảnh |
 | --- | --- |
@@ -329,7 +329,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 | dua-be-tro | Đứa trẻ cầm mảnh giấy cháy cạnh đống tro |
 | nguoi-linh | Nghĩa quân Lam Sơn trẻ, mảnh vải đỏ buộc cán giáo |
 | rung-truc | Rừng trúc bị chặt, rìu cắm trên gốc |
-| bia | Bia đá trống bên sông, để khắc chữ. Nằm ở kho chung `.claude/skills/chung/tai-san/anh`, vẫn gọi bằng tên `bia` |
+| bia | Bia đá trống bên sông, để khắc chữ. Nằm ở kho chung `.claude/skills/shared/assets/images`, vẫn gọi bằng tên `bia` |
 | trai | Nguyễn Trãi viết bên đèn |
 | vanhien, phongtuc | Văn hiến, phong tục |
 | nuisong | Núi sông từ trên cao, sông đỏ |
@@ -344,8 +344,8 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 
 - [ ] Mọi mục 🔎 của tập đã đổi thành ✅, có tên sách và chỗ tra.
 - [ ] Mục 💭 được nói bằng giọng phỏng đoán.
-- [ ] Prompt ảnh viết theo skill [do-hoa-anh](../.claude/skills/do-hoa-anh/SKILL.md), ảnh đã soát bằng mắt.
-- [ ] Dựng theo skill [video-binh-tho](../.claude/skills/video-binh-tho/SKILL.md), móc cuối phim đúng với tập kế tiếp trong bảng trên.
+- [ ] Prompt ảnh viết theo skill [graphics-image](../.claude/skills/graphics-image/SKILL.md), ảnh đã soát bằng mắt.
+- [ ] Dựng theo skill [video-poem-commentary](../.claude/skills/video-poem-commentary/SKILL.md), móc cuối phim đúng với tập kế tiếp trong bảng trên.
 - [ ] Bật nhãn nội dung AI khi đăng.
 - [ ] Cập nhật cột trạng thái ở bảng trên.
 

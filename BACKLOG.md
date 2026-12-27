@@ -7,7 +7,7 @@ Gộp từ kho ý tưởng lịch sử, văn học, văn hóa và [22 kịch b�
 ## Cách đọc
 
 - **P1:** làm từ nay đến đầu tháng 4/2027. **P2:** làm tiếp theo. **P3:** kho dự trữ, chưa cần đụng tới.
-- **Cách dựng:** A ảnh nổi 2.5D, B tách lớp và cử động, C bay xuyên cảnh 3D, D hạt tạo hình. A rẻ nhất, C tốn nhất. Trong skill `do-hoa-3d`: A và B là kiểu `lop`, C là `bay`, D là `hat`. Đây là đề xuất, chưa dựng thử.
+- **Cách dựng:** A ảnh nổi 2.5D, B tách lớp và cử động, C bay xuyên cảnh 3D, D hạt tạo hình. A rẻ nhất, C tốn nhất. Trong skill `graphics-3d`: A và B là kiểu `lop`, C là `bay`, D là `hat`. Đây là đề xuất, chưa dựng thử.
 - **Câu mở** là lời viết mới để làm hook, không phải trích nguyên văn, và chưa kiểm chứng.
 - **Xong một video** nghĩa là: đã đối chiếu nguyên văn và nguồn, đã xem quyền dùng bản dịch, đã ghi rõ dị bản hoặc giai thoại, đã bật nhãn nội dung AI.
 

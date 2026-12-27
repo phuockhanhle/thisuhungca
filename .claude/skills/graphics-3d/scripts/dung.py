@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Dựng cảnh 3D (three.js) từ một file canh.json và ảnh phẳng.
+
+  dung.py tao  DU_AN [MAU.json]      tạo dự án mới (mặc định lấy examples/bay-va-lop.json)
+  dung.py xay  DU_AN                 đọc canh.json, tách lớp ảnh, sinh index.html. Chạy lại mỗi khi sửa canh.json
+  dung.py xem  DU_AN 0.5,2,4         chụp thử các giây này -> DU_AN/xem.jpg
+  dung.py xuat DU_AN [RA.mp4]        xuất và nén phim, rồi tự kiểm
+
+Dự án: canh.json, images/ (ảnh nguồn 9:16; ảnh .png nền trong suốt cho cảnh bay), assets/ và lib/ là file sinh ra.
+Cần: Node.js 22.19+, ffmpeg, numpy, opencv-python-headless, onnxruntime (khi ảnh chưa có độ sâu)
+"""
+import glob, html, json, os, re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+import cv2, numpy as np
+
+DAY = Path(__file__).resolve().parent; SK = DAY.parent; CHUNG = SK.parent / "shared"; REPO = SK.parents[2]; sys.path += [str(DAY), str(CHUNG / "scripts")]
+import cong_cu, tach_lop
+KHO = cong_cu.KHO; DV = Path(os.environ.get("THUY_MAC_KHO", Path.home() / ".cache" / "thuy-mac")) / "da-voi"; HF = "hyperframes@0.10.71"
+AT = (300, 1240)
+MAU = dict(giay="#EBDDC2", suong="#E3D0AE", troi="#CDB48E", nuoc="#A58C6B", muc="#1B1510", sang="#FFC777")
+
+
+def loi(s): sys.exit("canh.json: " + s)
+
+
+def tao(da, mau=None):
+    da = Path(da); assert not (da / "canh.json").exists(), f"{da} đã có canh.json, không ghi đè"; [(da / x).mkdir(parents=True, exist_ok=True) for x in ("images", "assets", "lib")]
+    shutil.copy(mau or SK / "examples" / "bay-va-lop.json", da / "canh.json"); print(f"Đã tạo {da}. Để ảnh vào {da}/images, sửa canh.json, rồi: dung.py xay {da}")
+
+
+def thu_vien(da):
+    N = KHO / "js" / "node_modules"
+    if not (N / "three/build/three.core.js").exists(): (KHO / "js").mkdir(parents=True, exist_ok=True); subprocess.run(["npm", "install", "--silent", "--no-audit", "--no-fund", "--prefix", KHO / "js", "three@0.188.0", "gsap@3.15.1"], check=True)
+    for f in (N / "three/build/three.module.js", N / "three/build/three.core.js", N / "gsap/dist/gsap.min.js", SK / "template/lib/may3d.js"): shutil.copy(f, da / "lib")
+    (da / "assets/fonts").mkdir(parents=True, exist_ok=True); [shutil.copy(CHUNG / "assets/fonts" / f"{x}.ttf", da / "assets/fonts") for x in ("BonaNovaSC-Bold", "BeVietnamPro-SemiBold", "MaShanZheng-Regular")]
+
+
+def tim(da, K, ten, duoi):
+    ds = [da / "images"] + [REPO / x for x in ([K["kho_anh"]] if isinstance(K.get("kho_anh"), str) else K.get("kho_anh", []))] + [CHUNG / "assets/images", SK / "examples/shapes", DV]
+    for d in ds:
+        for e in duoi:
+            if (d / (ten + e)).exists(): return d / (ten + e)
+    if re.fullmatch(r"dv\d", ten): print("Vẽ kho núi đá vôi (chỉ lần đầu)"); subprocess.run([sys.executable, SK.parent / "graphics-ink-wash/scripts/nui_da_voi.py", DV], check=True, stdout=subprocess.DEVNULL); return DV / (ten + ".png")
+    loi(f"không thấy ảnh '{ten}' ({' hoặc '.join(duoi)}) trong {', '.join(map(str, ds))}")
+
+
+def kiem_may(i, c):
+    """cảnh lop: máy quay lệch quá thì lộ mép ảnh (phần ngoài mép là ảnh soi gương)"""
+    g, x_, T = c.get("gan", 3), c.get("xa", 13), np.tan(np.radians(c.get("goc", 52)) / 2); zc = 1 / (1 / x_ * (1 - c.get("tieu", .6)) + 1 / g * c.get("tieu", .6)); mp = np.array([list(q) + [0] * (6 - len(q)) for q in c["may"]], float); te = []
+    for u in np.linspace(mp[0, 0], mp[-1, 0], 25):
+        x, y, z, ng, le = (np.interp(u, mp[:, 0], mp[:, k]) for k in range(1, 6))
+        for w, a, f in ((x, -np.arctan2(x, zc - z) * c.get("bam", 1) + np.radians(ng), T * 9 / 16), (y, -np.arctan2(y, zc - z) * c.get("bam", 1) + np.radians(le), T)):
+            for Z in (g, x_): te += [(abs((w + (Z - z) * np.tan(a + h * np.arctan(f))) / (2 * f * Z)) - .5, u) for h in (-1, 1)]
+    m, u = max(te)
+    if m > .025: print(f"CHÚ Ý: cảnh {i + 1} lộ mép ảnh {100 * m:.0f}% ở giây {c['tu'] + u:.1f}; tăng độ tiến (số thứ tư của 'may') hoặc giảm x, y")
+
+
+cu = lambda ra, vao: not ra.exists() or ra.stat().st_mtime < vao.stat().st_mtime
+
+
+def xay(da):
+    da = Path(da).resolve(); K = json.loads((da / "canh.json").read_text(encoding="utf-8")); A = da / "assets"; A.mkdir(exist_ok=True); (da / "lib").mkdir(exist_ok=True); thu_vien(da); DAI = float(K["thoi_luong"])
+    m = dict(MAU)
+    if K.get("bang_mau"):                                                  # lấy màu từ bảng màu của ảnh reference (skill graphics-image)
+        b = json.loads((da / K["bang_mau"]).read_text(encoding="utf-8")); q = [x["hex"] for x in b["mau"]]; m.update(giay=q[0], suong=q[0], troi=q[1], nuoc=q[2], muc=q[-1])
+    m.update(K.get("mau", {})); vfx = K.get("vfx", {}); t0 = 0.; canh = []
+    for i, c in enumerate(K["canh"]):
+        c = dict(c, tu=t0, den=float(c.get("den", DAI))); ten = c.get("anh")
+        if c["den"] <= c["tu"]: loi(f"cảnh {i + 1}: 'den' phải lớn hơn {c['tu']}")
+        t0 = c["den"]; v = c.get("vao") or {}; c["vao"] = dict(kieu=v.get("kieu", "mo"), dai=float(v.get("dai", .8))) if i and v and v.get("kieu") != "cat" else None
+        if c["vao"] and c["vao"]["kieu"] not in ("mo", "muc", "vang"): loi(f"cảnh {i + 1}: vao.kieu là mo, muc, vang hoặc cat")
+        if c["kieu"] == "lop":
+            f = tim(da, K, ten, (".jpg", ".png")); n = int(c.get("lop", 3)); ds = lambda: sorted(A.glob(f"{ten}_[0-9].*"))
+            if cu(A / f"{ten}_0.jpg", f) or len(ds()) > n: [x.unlink() for x in ds()]; tach_lop.tach(f, A / ten, n)
+            c["so_lop"] = len(ds()); c.setdefault("may", [[0, 0, 0, 0], [c["den"] - c["tu"], .12, .03, .5]]); kiem_may(i, c)
+        elif c["kieu"] == "khac":
+            f = tim(da, K, ten, (".jpg", ".png"))
+            if cu(A / f"{ten}.jpg", f):
+                im = cv2.imread(str(f)); cv2.imwrite(str(A / f"{ten}.jpg"), cv2.resize(im, (1152, 2048), interpolation=cv2.INTER_AREA if im.shape[1] > 1152 else cv2.INTER_CUBIC), [1, 94]); s = f.with_suffix(".sau.png")
+                d = cv2.imread(str(s), cv2.IMREAD_UNCHANGED).astype(np.float32) / 65535 if s.exists() else cong_cu.do_sau(im[:, :, ::-1]); cv2.imwrite(str(A / f"{ten}_phang.png"), (cv2.resize(d, (288, 512)) * 255).clip(0, 255).astype(np.uint8))
+            c.setdefault("may", [[0, 1.0, .5, .5], [c["den"] - c["tu"], 1.12, .5, .47]])
+            if len(c["chu"]) > 48: loi("cảnh khac: tối đa 48 chữ")
+            for q in c["chu"]:
+                if not c["tu"] <= q["luc"] <= c["den"]: loi(f"chữ khắc '{q['c']}': giây {q['luc']} nằm ngoài cảnh ({c['tu']}-{c['den']})")
+                q.setdefault("co", 150)
+        elif c["kieu"] == "bay":
+            for ten in {q["tranh"] for q in c.get("tam", [])} | {x for r in c.get("rai", []) for x in r["tranh"]}:
+                f = tim(da, K, ten, (".png",)); im = cv2.imread(str(f), -1)
+                if im.ndim != 3 or im.shape[2] != 4: loi(f"{f} phải là PNG nền trong suốt (tách bằng tach_anh.py)")
+                shutil.copy(f, A / f"{ten}.png")
+            if c.get("troi"): f = tim(da, K, c["troi"], (".jpg", ".png")); shutil.copy(f, A / f.name); c["troi"] = f.name
+            if "may" not in c: loi("cảnh bay cần 'may': [[giây trong cảnh, x, cao, z, xoay ngang, ngẩng], ...]")
+        else: loi(f"cảnh {i + 1}: kieu là lop, bay hoặc khac")
+        canh.append(c)
+    if abs(t0 - DAI) > .01: loi(f"cảnh cuối kết thúc ở {t0} giây nhưng thoi_luong là {DAI}")
+    for h in K.get("hat", []):
+        if len(h.get("moc", [])) < len(h["hinh"]) - 1: loi("hat: cần một mốc giây cho mỗi lần đổi hình ('moc')")
+        for q in h["hinh"]:
+            if q.get("anh"): shutil.copy(tim(da, K, q["anh"], (".png",)), A / f"{q['anh']}.png")
+    # chữ
+    khoi, nen = [], []; track = [0., 0.]
+    for i, q in enumerate(K.get("chu", []), 1):
+        tu = [z for d in q["dong"] for z in d.split()]; vao = q.get("vao") or [round(float(z), 2) for z in np.linspace(q["tu"], q["den"], len(tu))]; ra = float(q.get("ra", DAI)); y, co = q.get("y", AT[0] + 20), q.get("co", 92)
+        if len(vao) != len(tu): loi(f"đoạn chữ {i} có {len(tu)} chữ nhưng {len(vao)} mốc 'vao'")
+        cao = 1.2 * co * len(q["dong"]) + (62 if q.get("phu") else 0)
+        if y < AT[0] or y + cao > AT[1]: print(f"CHÚ Ý: đoạn chữ {i} (y {y}-{y + cao:.0f}) ra ngoài vùng an toàn {AT[0]}-{AT[1]}")
+        if ra < vao[-1] + .9: print(f"CHÚ Ý: đoạn chữ {i} tắt chỉ {ra - vao[-1]:.1f} giây sau chữ cuối, người xem chưa kịp đọc")
+        sang = q.get("mau", "sang"); k = 0
+        if q.get("nen"): nen.append([vao[0], ra, m["muc"] if sang == "sang" else m["giay"]])
+        a = max(0., vao[0] - .32); lp = 0 if a >= track[0] else 1; track[lp] = max(track[lp], ra)
+        dong = "".join('<span class="d">' + " ".join(f'<span class="w">{html.escape(z)}</span>' for z in d.split()) + "</span>" for d in q["dong"]); phu = f'<span class="pa">{html.escape(q["phu"])}</span>' if q.get("phu") else ""
+        khoi.append(f'  <div class="chu {sang} clip" id="l{i}" style="top:{y}px;font-size:{co}px" data-start="{a:.2f}" data-duration="{ra - a:.2f}" data-track-index="{1 + lp}" data-w="{",".join(map(str, vao))}" data-ra="{ra if ra < DAI else 0}"><div>{dong}{phu}</div></div>')
+    if (A / "tieng.wav").exists(): khoi.append(f'  <audio id="a" src="assets/tieng.wav" data-start="0" data-duration="{DAI:g}" data-track-index="9" data-volume="1"></audio>')
+    D = dict(thoi_luong=DAI, hat_giong=K.get("hat_giong", 7), mau=m, canh=canh, hat=K.get("hat", []), vfx=vfx, nen_chu=nen); (da / "lib/data.js").write_text("export default " + json.dumps(D, ensure_ascii=False), encoding="utf-8")
+    s = (SK / "template/index.html").read_text(encoding="utf-8")
+    for a, b in (("{{DAI}}", f"{DAI:g}"), ("{{FPS}}", str(K.get("fps", 24))), ("{{KHOI}}", "\n".join(khoi))): s = s.replace(a, b)
+    (da / "index.html").write_text(s, encoding="utf-8"); print(f"Đã dựng {da}/index.html: {len(canh)} cảnh, {DAI:g} giây")
+
+
+def xem(da, giay):
+    da = Path(da).resolve(); t = Path(tempfile.mkdtemp())
+    r = subprocess.run(["npx", "--yes", HF, "snapshot", str(da), "--at", giay, "--no-end", "--no-browser-gpu", "-o", str(t)], capture_output=True, text=True, cwd=da)
+    fs = sorted(glob.glob(str(t / "frame*.png")))
+    if not fs: sys.exit((r.stdout + r.stderr)[-2500:])
+    a = []
+    for f in fs:
+        im = cv2.resize(cv2.imread(f), (360, 640), interpolation=cv2.INTER_AREA); s = re.search(r"at-(.+?)s\.png", f)[1] + "s"; cv2.putText(im, s, (8, 630), 0, .6, (0, 0, 0), 4, cv2.LINE_AA); cv2.putText(im, s, (8, 630), 0, .6, (0, 230, 255), 2, cv2.LINE_AA); a.append(im)
+    n = min(5, len(a))
+    while len(a) % n: a.append(np.zeros_like(a[0]))
+    cv2.imwrite(str(da / "xem.jpg"), np.vstack([np.hstack(a[i:i + n]) for i in range(0, len(a), n)]), [1, 90]); shutil.rmtree(t); print("Nhìn:", da / "xem.jpg")
+
+
+def xuat(da, ra=None):
+    da = Path(da).resolve(); fps = json.loads((da / "canh.json").read_text(encoding="utf-8")).get("fps", 24); gpu = [] if os.environ.get("CO_GPU") else ["--no-browser-gpu"]
+    subprocess.run(["npx", "--yes", HF, "render", ".", "--fps", str(fps), "--crf", "15", "-o", "goc.mp4", *gpu], check=True, cwd=da); cong_cu.nen(str(da / "goc.mp4"), str(ra or da / "phim.mp4"))
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if len(a) < 2 or a[0] not in ("tao", "xay", "xem", "xuat"): sys.exit(__doc__)
+    globals()[a[0]](*a[1:])
