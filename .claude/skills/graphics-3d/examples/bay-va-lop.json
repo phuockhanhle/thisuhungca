@@ -3,7 +3,7 @@
  "fps": 24,
  "kho_anh": "binh-ngo-dai-cao/images",
  "canh": [
-  {"kieu": "bay", "den": 7, "mat_troi": [8, 5, 0.05], "mau_mat_troi": "#B4472D", "suong": 0.0019,
+  {"kieu": "bay", "chap_nhan": true, "den": 7, "mat_troi": [8, 5, 0.05], "mau_mat_troi": "#B4472D", "suong": 0.0019,
    "may": [[0, 0, 30, 0, -4, -3], [3.5, 6, 16, -150, 2, 0], [7, 0, 11, -300, 0, 2]],
    "tam": [
     {"tranh": "dv3", "x": -34, "z": -120, "cao": 62}, {"tranh": "dv7", "x": 44, "z": -190, "cao": 70, "lat": true},

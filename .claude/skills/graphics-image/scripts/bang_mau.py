@@ -5,7 +5,8 @@
   bang_mau.py do  THU_MUC_ANH --theo bang-mau.json          đo từng ảnh lệch bảng màu bao nhiêu, lệch về phía nào
   bang_mau.py can THU_MUC_ANH --theo bang-mau.json --ra DIR [--muc 0.8]   kéo màu ảnh về bảng màu bằng code
 
-`do` so sắc màu ở cùng mức sáng, nên cảnh đêm không bị chê vì tối. Cảnh ngày thì so thêm độ sáng của giấy.
+`do` so sắc màu ở cùng mức sáng, nên cảnh đêm không bị chê vì tối. Cảnh ngày thì so thêm độ sáng của giấy,
+và độ đậm của phần tranh (60% phía dưới, bỏ trời): đúng màu mà thiếu mực đậm thì đặt cạnh ảnh khác vẫn lạc.
 Đưa hai reference (một sáng, một tối) thì mỗi ảnh được so với reference có độ sáng gần nó hơn.
 Cần: numpy, opencv-python-headless, scipy
 """
@@ -17,6 +18,7 @@ from scipy.spatial import cKDTree
 DAT, LECH = 12, 25      # % điểm ảnh lạc bảng màu: tới 12 là đạt, trên 25 là vẽ lại (chỉnh theo bộ ảnh tập 1 và tập phụ)
 SAC = (3.5, 9.)         # sắc lệch trung bình: tới 3,5 là đạt, trên 9 là lệch
 XA = 7.                 # cách điểm gần nhất của reference bao nhiêu (đơn vị Lab) thì coi là lạc màu
+NHAT = 23               # phần tranh sáng hơn reference quá bấy nhiêu bậc là NHẠT. Trong 22 ảnh của kênh, 21 ảnh hơn tối đa 20; ảnh thẻ tre bản đầu của tập 4 hơn 27, lên phim lạc hẳn
 DUOI = (".png", ".jpg", ".jpeg", ".webp")
 
 
@@ -24,6 +26,12 @@ def lab(f, canh=360):
     im = cv2.imread(str(f)); assert im is not None, f"không đọc được {f}"
     k = canh / max(im.shape[:2]); im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
     return cv2.cvtColor(im.astype(np.float32) / 255, cv2.COLOR_BGR2LAB).reshape(-1, 3)
+
+
+def dam(f):
+    """độ đậm của phần tranh: [độ sáng giữa, % mực đậm], tính trên 60% phía dưới để trời và giấy trống không che mất"""
+    im = f if isinstance(f, np.ndarray) else cv2.imread(str(f)); h = im.shape[0]; L = cv2.cvtColor(cv2.resize(im[int(h * .4):], (240, 256), interpolation=cv2.INTER_AREA).astype(np.float32) / 255, cv2.COLOR_BGR2LAB)[..., 0]
+    return [round(float(np.median(L))), round(100 * float((L < 25).mean()))]
 
 
 def hexa(c):
@@ -54,7 +62,7 @@ def rut_mot(f):
     if nh.mean() > .004:
         k = 2 if nh.mean() > .05 else 1; _, lb, ct = cum(X[nh], k); m = np.bincount(lb.ravel(), minlength=k) / len(lb) * nh.mean()
         nhan = [dict(hex=hexa(c), ten=ten(c), phan=max(1, round(float(q) * 100))) for c, q in sorted(zip(ct, m), key=lambda z: -z[1])]
-    return dict(anh=Path(f).name, mau=mau, nhan=nhan, sang=pt.round().astype(int).tolist(), den=hexa(np.median(X[X[:, 0] <= pt[0] + 3], axis=0)), diem=X[r.permutation(len(X))[:5000]].round(0).astype(int).tolist())
+    return dict(anh=Path(f).name, mau=mau, nhan=nhan, sang=pt.round().astype(int).tolist(), dam=dam(f), den=hexa(np.median(X[X[:, 0] <= pt[0] + 3], axis=0)), diem=X[r.permutation(len(X))[:5000]].round(0).astype(int).tolist())
 
 
 def rut(fs, ra):
@@ -75,6 +83,7 @@ def rut(fs, ra):
         for q in d["mau"][1:]: print(f"- {q['ten']} {q['hex']}, about {q['phan']}%")
         for q in d["nhan"]: print(f"- ACCENT: {q['ten']} {q['hex']}, small areas only")
         print(f"- darkest ink {d['den']}, never pure black")
+        print(f"- TONE BALANCE below the sky: about {d['dam'][1]}% of the painted area is near-black pooled ink. Large objects are mid-tone or dark; the lightest colour stays in sky, mist and thin highlights")
     g = ds[0]["mau"][0]["hex"]
     print(f"\nUse only these colours and blends between them. In daylight scenes the bare paper must stay as pale as {g}: do not let it drift darker, more orange or more yellow. Mist and mid-tones are greyer than the paper, not browner.")
     print("\nĐã ghi", ra, "và", Path(ra).with_suffix(".jpg"))
@@ -114,8 +123,9 @@ def do(tm, theo):
     for p in anh(Path(tm)):
         X = lab(p, 240); pc, sac, v, toi, q = so(X, ref); ngay = q["sang"][1] > 25; toi = toi if ngay else 0
         kq = "LỆCH" if pc > LECH or sac > SAC[1] else "CÂN" if pc > DAT or sac > SAC[0] or toi > 4 else "ĐẠT"; hong += kq == "LỆCH"
-        print(f"{kq:5} {p.name} (so với {q['anh']}): sắc lệch {sac:.1f}, lạc bảng màu {pc:.0f}%" + (f" - {huong(v, toi)}" if kq != "ĐẠT" and huong(v, toi) else ""))
-    print("ĐẠT: dùng luôn. CÂN: chạy `can` để kéo màu về. LỆCH: thử `can` rồi nhìn lại, không được thì gửi prompt sửa màu cho ChatGPT.")
+        nhat = dam(p)[0] - q["dam"][0] if ngay and q.get("dam") else 0; hong += nhat > NHAT and kq != "LỆCH"; kq = "NHẠT" if nhat > NHAT and kq != "LỆCH" else kq
+        print(f"{kq:5} {p.name} (so với {q['anh']}): sắc lệch {sac:.1f}, lạc bảng màu {pc:.0f}%" + (f" - {huong(v, toi)}" if kq != "ĐẠT" and huong(v, toi) else "") + (f" - phần tranh sáng hơn reference {nhat} bậc, thiếu mực đậm" if nhat > NHAT else ""))
+    print("ĐẠT: dùng luôn. CÂN: chạy `can` để kéo màu về. LỆCH: thử `can` rồi nhìn lại, không được thì gửi prompt sửa màu cho ChatGPT. NHẠT: `can` không cứu được, gửi prompt sửa độ đậm hoặc vẽ lại.")
     return hong
 
 

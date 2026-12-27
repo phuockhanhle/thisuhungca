@@ -10,7 +10,7 @@ TẬP: <tên tập>
 SỐ ẢNH: <n>. Mỗi ảnh là một file riêng. Không ghép nhiều cảnh vào một ảnh.
 
 === PHONG CÁCH CHUNG (áp cho mọi ảnh) ===
-Vertical 9:16 ink wash painting on aged warm parchment, sepia and black ink, bold expressive dry brushwork with visible bristle streaks and deep pooled black ink, crisp edges, no uniform fine grain or canvas texture, single accent colour as listed in the palette, soft mist between layers, clear foreground, midground and background.
+Vertical 9:16 ink wash painting on aged warm parchment, sepia and black ink, bold expressive dry brushwork with visible bristle streaks and deep pooled black ink, broken edges of varying width, never thin even outlines, never clean line art or engraving-style hatching, no uniform fine grain or canvas texture, single accent colour as listed in the palette, soft mist between layers, clear foreground, midground and background.
 Ảnh đính kèm là ảnh reference: lấy đúng màu, nét vẽ và chất giấy của ảnh đó. Không chép bố cục, nhân vật hay vật thể trong ảnh.
 
 === BẢNG MÀU (áp cho mọi ảnh, kể cả cảnh đêm) ===
@@ -25,7 +25,10 @@ L4. Thừa hoặc thiếu ngón tay, chân tay dính nhau, mặt méo.
 L5. Có vật hiện đại, tóc đuôi sam, kimono hoặc giáp samurai.
 L6. Máu, xác người, cảnh đang giết người.
 L7. Có mảng màu nằm ngoài BẢNG MÀU, hoặc giấy sáng hơn, vàng hơn, lạnh hơn ảnh reference.
-<L8. lỗi riêng của tập, nếu có>
+L8. Tranh nhạt: phần dưới trời ít mực đậm hơn dòng TONE BALANCE rõ rệt, hoặc một vật lớn mang màu giấy.
+L9. Nét viền mảnh đều như hình minh hoạ sách, hoặc gạch bóng kiểu khắc in.
+L10. Có mưa, tia sét, khói lớn hoặc tàn lửa bay (phim sẽ thêm sau).
+<L11. lỗi riêng của tập, nếu có>
 
 === DANH SÁCH ẢNH ===
 
@@ -52,7 +55,7 @@ B5. Còn bất kỳ KHÔNG nào thì nói nguyên nhân, rồi:
    - sai bố cục hoặc sai mục tiêu: viết lại mô tả và vẽ lại từ đầu.
    Sau đó quay lại B2. Mỗi ảnh tối đa 3 lần vẽ.
 B6. Hết 3 lần vẫn chưa đạt: giữ bản tốt nhất, ghi rõ tiêu chí còn hỏng, rồi sang ảnh sau.
-B7. Đặt ảnh vừa vẽ cạnh ảnh reference và ảnh 1: cùng nét vẽ, cùng màu giấy, cùng màu mực, cùng màu nhấn. Lệch thì vẽ lại.
+B7. Đặt ảnh vừa vẽ cạnh ảnh reference và ảnh 1: cùng nét vẽ, cùng màu giấy, cùng màu mực, cùng màu nhấn, đậm ngang nhau. Lệch thì vẽ lại.
 
 Làm liên tục cho đến hết danh sách, không hỏi lại tôi.
 Nếu bạn chỉ vẽ được một ảnh mỗi lượt: sau mỗi ảnh in bảng chấm và dòng "TIẾP THEO: ảnh [số], lần [số]". Tôi gõ "tiếp" thì làm đúng việc đó.

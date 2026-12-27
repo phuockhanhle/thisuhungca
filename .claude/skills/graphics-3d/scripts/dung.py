@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
 """Dựng cảnh 3D (three.js) từ một file canh.json và ảnh phẳng.
 
-  dung.py tao  DU_AN [MAU.json]      tạo dự án mới (mặc định lấy examples/sau-boi-canh.json)
+  dung.py tao  DU_AN [MAU.json]      tạo dự án mới (mặc định lấy examples/kiem-hoa-but.json)
   dung.py xay  DU_AN                 đọc canh.json, tách lớp ảnh, sinh index.html. Chạy lại mỗi khi sửa canh.json
   dung.py xem  DU_AN 0.5,2,4         chụp thử các giây này -> DU_AN/xem.jpg
+  dung.py so   DU_AN                 xếp mọi cảnh thành một hàng cạnh ảnh chuẩn, đo màu và độ đậm -> DU_AN/so.jpg. Có cảnh lệch thì `xuat` không chạy
   dung.py xuat DU_AN [RA.mp4]        xuất và nén phim, rồi tự kiểm
 
 Dự án: canh.json, images/ (ảnh nguồn 9:16; ảnh .png nền trong suốt cho cảnh bay), assets/ và lib/ là file sinh ra.
 Cần: Node.js 22.19+, ffmpeg, numpy, opencv-python-headless, onnxruntime (khi ảnh chưa có độ sâu)
 """
-import glob, html, json, os, re, shutil, subprocess, sys, tempfile
+import glob, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 import cv2, numpy as np
 
-DAY = Path(__file__).resolve().parent; SK = DAY.parent; CHUNG = SK.parent / "shared"; REPO = SK.parents[2]; sys.path += [str(DAY), str(CHUNG / "scripts")]
+DAY = Path(__file__).resolve().parent; SK = DAY.parent; CHUNG = SK.parent / "shared"; REPO = SK.parents[2]; sys.path += [str(DAY), str(CHUNG / "scripts"), str(SK.parent / "graphics-image/scripts")]
 import cong_cu, tach_lop
 KHO = cong_cu.KHO; DV = Path(os.environ.get("THUY_MAC_KHO", Path.home() / ".cache" / "thuy-mac")) / "da-voi"; VAT = KHO / "vat-dung-2"; HF = "hyperframes@0.10.71"
 AT = (300, 1240)
+PHIM = (20, 7.5)          # `so`: % điểm ảnh lạc bảng màu và sắc lệch tối đa của một khung phim
 MAU = dict(giay="#EBDDC2", suong="#E3D0AE", troi="#CDB48E", nuoc="#A58C6B", muc="#1B1510", sang="#FFC777")
 
 
@@ -25,7 +27,7 @@ def loi(s): sys.exit("canh.json: " + s)
 
 def tao(da, mau=None):
     da = Path(da); assert not (da / "canh.json").exists(), f"{da} đã có canh.json, không ghi đè"; [(da / x).mkdir(parents=True, exist_ok=True) for x in ("images", "assets", "lib")]
-    shutil.copy(mau or SK / "examples" / "sau-boi-canh.json", da / "canh.json"); print(f"Đã tạo {da}. Để ảnh vào {da}/images, sửa canh.json, rồi: dung.py xay {da}")
+    shutil.copy(mau or SK / "examples" / "kiem-hoa-but.json", da / "canh.json"); print(f"Đã tạo {da}. Để ảnh vào {da}/images, sửa canh.json, rồi: dung.py xay {da}")
 
 
 def thu_vien(da):
@@ -78,7 +80,7 @@ def xay(da):
     da = Path(da).resolve(); K = json.loads((da / "canh.json").read_text(encoding="utf-8")); A = da / "assets"; A.mkdir(exist_ok=True); (da / "lib").mkdir(exist_ok=True); thu_vien(da); DAI = float(K["thoi_luong"])
     m = dict(MAU)
     if K.get("bang_mau"):                                                  # lấy màu từ bảng màu của ảnh reference (skill graphics-image)
-        b = json.loads((da / K["bang_mau"]).read_text(encoding="utf-8")); q = [x["hex"] for x in b["mau"]]; m.update(giay=q[0], suong=q[0], troi=q[1], nuoc=q[2], muc=q[-1])
+        b = json.loads((da / K["bang_mau"]).read_text(encoding="utf-8")); q = [x["hex"] for x in b["mau"]]; m.update(giay=q[0], suong=q[0], troi=q[1], nuoc=q[2], muc=q[-1], thang=[b["ref"][0]["den"]] + q[::-1], nhan=(b["nhan"] or [dict(hex="#9F5B41")])[0]["hex"])
     m.update(K.get("mau", {})); vfx = K.get("vfx", {}); t0 = 0.; canh = []; chuyen = {}
     for i, c in enumerate(K["canh"]):
         c = dict(c, tu=t0, den=float(c.get("den", DAI))); ten = c.get("anh")
@@ -121,6 +123,8 @@ def xay(da):
         if len(h.get("moc", [])) < len(h["hinh"]) - 1: loi("hat: cần một mốc giây cho mỗi lần đổi hình ('moc')")
         for q in h["hinh"]:
             if q.get("anh"): shutil.copy(tim(da, K, q["anh"], (".png",)), A / f"{q['anh']}.png")
+    lech = [i for i, c in enumerate(canh, 1) if c["kieu"] in ("dia-hinh", "bay") and not c.get("chap_nhan")]
+    if lech and co_tranh(K): print(f"CHÚ Ý: phim có tranh mà cảnh {', '.join(map(str, lech))} dựng bằng code, sẽ lạc chất liệu. Xin ảnh cho cảnh đó rồi dùng 'lop'; mưa, sét, lửa, khói, lá phủ lên được")
     # chữ
     khoi, nen = [], []; track = [0., 0.]
     for i, q in enumerate(K.get("chu", []), 1):
@@ -154,12 +158,52 @@ def xem(da, giay):
     cv2.imwrite(str(da / "xem.jpg"), np.vstack([np.hstack(a[i:i + n]) for i in range(0, len(a), n)]), [1, 90]); shutil.rmtree(t); print("Nhìn:", da / "xem.jpg")
 
 
+def co_tranh(K): return any(c["kieu"] == "lop" for c in K["canh"])
+
+
+def dau_van(da): K = json.loads((da / "canh.json").read_text(encoding="utf-8")); return hashlib.sha1(json.dumps([K.get(k) for k in ("canh", "mau", "bang_mau", "vfx", "hat")], sort_keys=True).encode()).hexdigest()      # sửa chữ, tiếng thì không phải so lại
+
+
+def so(da):
+    """xếp mọi cảnh cạnh nhau rồi đo với bảng màu của kênh (không có bang_mau thì với chính ảnh sáng nhất và tối nhất của phim)"""
+    import bang_mau as bm
+    da = Path(da).resolve(); K = json.loads((da / "canh.json").read_text(encoding="utf-8")); C = K["canh"]; a = [0.] + [float(c.get("den", K["thoi_luong"])) for c in C]; giay = [round(a[i] + .55 * (a[i + 1] - a[i]), 2) for i in range(len(C))]
+    set_ = [float(q[0]) for q in K.get("vfx", {}).get("set", []) + K.get("vfx", {}).get("loe", [])]; giay = [round(t + .9, 2) if any(0 <= t - s < .8 for s in set_) and t + .9 < a[i + 1] else t for i, t in enumerate(giay)]      # tránh lúc chớp
+    nguon = {c["anh"]: tim(da, K, c["anh"], (".jpg", ".png")) for c in C if c["kieu"] == "lop"}
+    if K.get("bang_mau"): ref = bm.nap(da / K["bang_mau"])
+    elif nguon: x = sorted((bm.rut_mot(f) for f in nguon.values()), key=lambda q: -q["sang"][1]); ref = [dict(q, X=np.float32(q["diem"])) for q in (x[:1] + x[-1:] if len(x) > 1 else x)]
+    else: ref = None
+    t = Path(tempfile.mkdtemp()); r = subprocess.run(["npx", "--yes", HF, "snapshot", str(da), "--at", ",".join(map(str, giay)), "--no-end", "--no-browser-gpu", "-o", str(t)], capture_output=True, text=True, cwd=da); fs = sorted(glob.glob(str(t / "frame*.png")))
+    if len(fs) != len(C): sys.exit((r.stdout + r.stderr)[-2500:])
+    o, hong = [], []
+    for i, (c, f) in enumerate(zip(C, fs), 1):
+        im = cv2.imread(f); kq, ly = "ĐẠT", []
+        if ref:
+            X = bm.lab(f, 240); pc, sac, v, toi, q = bm.so(X, ref); L, muc = bm.dam(im); d = L - (q.get("dam") or [L])[0]
+            if pc > PHIM[0] or sac > PHIM[1]: kq = "LỆCH"; ly.append("sai màu: " + (bm.huong(v, 0) or f"{pc:.0f}% điểm ảnh lạc bảng màu"))
+            if q["sang"][1] > 25 and d > bm.NHAT: kq = "LỆCH"; ly.append(f"nhạt hơn {d} bậc, thiếu mực đậm")
+            so_ = f"sắc lệch {sac:4.1f}  lạc màu {pc:3.0f}%  sáng {L:2d}  mực {muc:2d}%"
+        else: so_ = "phim không có tranh, chỉ xếp hàng để nhìn"
+        if c["kieu"] in ("dia-hinh", "bay") and co_tranh(K): kq = "LỆCH"; ly.append("dựng bằng code giữa phim có tranh")
+        if kq == "LỆCH" and c.get("chap_nhan"): kq = "CHẤP NHẬN"
+        if kq == "LỆCH": hong.append(i)
+        print(f"{kq:9} cảnh {i:2d} ({giay[i - 1]:g}s, {c['kieu']}{' ' + c['anh'] if c.get('anh') else ''}): {so_}" + (" - " + "; ".join(ly) if ly else ""))
+        im = cv2.resize(im, (270, 480), interpolation=cv2.INTER_AREA); mau = (40, 40, 220) if kq == "LỆCH" else (90, 150, 70); cv2.rectangle(im, (0, 0), (269, 479), mau, 5); cv2.putText(im, f"{i}  {giay[i - 1]:g}s", (12, 466), 0, .6, (0, 0, 0), 4, cv2.LINE_AA); cv2.putText(im, f"{i}  {giay[i - 1]:g}s", (12, 466), 0, .6, (255, 255, 255), 1, cv2.LINE_AA); o.append(im)
+    while len(o) % 6: o.append(np.full_like(o[0], 255))
+    cv2.imwrite(str(da / "so.jpg"), np.vstack([np.hstack(o[k:k + 6]) for k in range(0, len(o), 6)]), [1, 90]); shutil.rmtree(t); (da / "so.json").write_text(json.dumps(dict(dau_van=dau_van(da), hong=hong)))
+    print("Nhìn:", da / "so.jpg", "- số đo không thay được mắt: cảnh nào kéo mắt mình lại vì khác nét, khác chất giấy thì cũng là lệch.")
+    if hong: print(f"Chưa xuất được: sửa cảnh {', '.join(map(str, hong))}. Người dùng đã xem và chịu cảnh nào thì thêm \"chap_nhan\": true vào cảnh đó.")
+
+
 def xuat(da, ra=None):
-    da = Path(da).resolve(); fps = json.loads((da / "canh.json").read_text(encoding="utf-8")).get("fps", 24); gpu = [] if os.environ.get("CO_GPU") else ["--no-browser-gpu"]
+    da = Path(da).resolve(); q = json.loads((da / "so.json").read_text()) if (da / "so.json").exists() else {}
+    if q.get("dau_van") != dau_van(da): sys.exit(f"Chưa so cả phim, hoặc cảnh đã đổi từ lần so trước. Chạy: dung.py so {da}")
+    if q["hong"]: sys.exit(f"Cảnh {', '.join(map(str, q['hong']))} còn lệch so với cả phim, xem {da}/so.jpg. Sửa rồi chạy lại: dung.py so {da}")
+    fps = json.loads((da / "canh.json").read_text(encoding="utf-8")).get("fps", 24); gpu = [] if os.environ.get("CO_GPU") else ["--no-browser-gpu"]
     subprocess.run(["npx", "--yes", HF, "render", ".", "--fps", str(fps), "--crf", "15", "-o", "goc.mp4", *gpu], check=True, cwd=da); cong_cu.nen(str(da / "goc.mp4"), str(ra or da / "phim.mp4"))
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if len(a) < 2 or a[0] not in ("tao", "xay", "xem", "xuat"): sys.exit(__doc__)
+    if len(a) < 2 or a[0] not in ("tao", "xay", "xem", "so", "xuat"): sys.exit(__doc__)
     globals()[a[0]](*a[1:])

@@ -1,6 +1,6 @@
 # canh.json của cảnh 3D
 
-Ba mẫu chạy được ngay với ảnh trong repo: `examples/sau-boi-canh.json` (đồng lau, ruộng bậc thang, biển mây, trại đêm, lửa trong ảnh, kéo nét), `examples/bay-va-lop.json` (bay, tách lớp, khắc bia) và `examples/kiem-hoa-but.json` (mưa, đèn, hạt).
+Ba mẫu chạy được ngay với ảnh trong repo: `examples/sau-boi-canh.json` (bảng thử tính năng, **không phải mẫu phim**: cố ý trộn cảnh code với tranh; đồng lau, ruộng bậc thang, biển mây, trại đêm, lửa trong ảnh, kéo nét), `examples/bay-va-lop.json` (bay, tách lớp, khắc bia) và `examples/kiem-hoa-but.json` (mưa, đèn, hạt).
 
 ## Khoá chung
 
@@ -8,10 +8,10 @@ Ba mẫu chạy được ngay với ảnh trong repo: `examples/sau-boi-canh.jso
 | --- | --- |
 | `thoi_luong`, `fps` | Độ dài (giây), khung mỗi giây (mặc định 24) |
 | `kho_anh` | Thư mục ảnh khác, tính từ gốc repo. Máy tìm ở `DU_AN/images` trước, rồi kho này, rồi kho chung |
-| `bang_mau` | File `bang-mau.json` của skill `graphics-image`, tính từ thư mục dự án |
+| `bang_mau` | File `bang-mau.json` của skill `graphics-image`, tính từ thư mục dự án. **Luôn đặt khi phim có tranh.** Có nó thì cảnh `dia-hinh` cũng theo màu của kênh, và `so` đo theo nó |
 | `mau` | Sửa từng màu: `giay`, `suong`, `troi`, `nuoc`, `muc`, `sang` (mã hex) |
 | `hat_giong` | Đổi số để có cách rải núi, bụi khác |
-| `canh` | Danh sách cảnh. Mỗi cảnh có `kieu`, `den` (giây kết thúc), `vao` |
+| `canh` | Danh sách cảnh. Mỗi cảnh có `kieu`, `den` (giây kết thúc), `vao`. `"chap_nhan": true`: người dùng đã xem và chịu cảnh lệch này, `so` không chặn nữa |
 | `vao` | Cách chuyển vào cảnh: `{"kieu": ..., "dai": 0.8}`. Nằm vắt qua mốc, nửa trước nửa sau. `kieu` là `mo`, `muc`, `vang`, `cat`, hoặc tên một file trong `template/transitions/` |
 
 **Giờ trong `may` tính từ đầu cảnh. Mọi giờ khác tính theo phim.**
@@ -23,6 +23,8 @@ Có sẵn: `BrushWipe` cọ quét, `InkBleed` mực nở, `WatercolorDissolve` m
 Tham số ghi ngay trong `vao`, tên lấy ở đầu file `.glsl`: `{"kieu": "BrushWipe", "dai": 1.2, "strokes": 5, "angle": 12}`. Màu viết mã hex. Muốn kiểu khác: chép file từ [gl-transitions](https://github.com/gl-transitions/gl-transitions) vào `DU_AN/transitions/`. Loại này cần `dai` từ 1,0 trở lên mới kịp nhìn.
 
 ## `dia-hinh`: thế giới dựng bằng code
+
+Chỉ dùng cho phim không có tranh. Xem luật số một trong SKILL.md.
 
 | Khoá | Ý nghĩa |
 | --- | --- |
@@ -39,6 +41,7 @@ Tham số ghi ngay trong `vao`, tên lấy ở đầu file `.glsl`: `{"kieu": "B
 | `suong`, `suong_thap` | Sương theo khoảng cách (0,0007–0,003); sương đọng thấp 0–1 |
 | `net` | Mức nét mực trên sườn núi, 0–1 (mặc định 0,6) |
 | `sang`, `mau_suong`, `goc` | Độ sáng chung, màu sương, góc máy |
+| `mau_rieng` | `true` để cảnh này giữ màu đặt sẵn của `gio` dù có `bang_mau` |
 
 Vật vẽ sẵn: `vat-thong`, `vat-tre`, `vat-cau`, `vat-cay`, `vat-cay-kho`, `vat-giao`, `vat-co`, `vat-leu`, `vat-nha`. Xem hết: `python3 scripts/ve_vat.py THU_MUC`.
 

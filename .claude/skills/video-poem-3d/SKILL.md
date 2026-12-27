@@ -1,6 +1,6 @@
 ---
 name: video-poem-3d
-description: Dựng video dọc chỉ đọc thơ, trên nền đồ hoạ 3D và VFX (ảnh tách lớp, địa hình dựng bằng code, khắc bia, hạt vàng, lửa khói, sét), cho kênh Thi Sử Hùng Ca. Dùng khi người dùng muốn video đọc thơ sử thi, thơ chiến trận, hịch, cáo, thơ có nhân vật, hoặc video thơ hoành tráng, không có lời bình. Không dùng khi cần lời bình (video-poem-commentary) hoặc tranh mực tĩnh lặng (video-poem-ink-wash).
+description: Dựng video dọc chỉ đọc thơ, trên nền tranh chuyển động 3D và VFX (ảnh tách lớp, khắc bia, hạt vàng, lửa khói, sét), cho kênh Thi Sử Hùng Ca. Dùng khi người dùng muốn video đọc thơ sử thi, thơ chiến trận, hịch, cáo, thơ có nhân vật, hoặc video thơ hoành tráng, không có lời bình. Không dùng khi cần lời bình (video-poem-commentary) hoặc tranh mực tĩnh lặng (video-poem-ink-wash).
 ---
 
 # Video đọc thơ, đồ hoạ 3D
@@ -14,7 +14,8 @@ Hình do skill `graphics-3d` dựng, ảnh do `graphics-image` xin từ ChatGPT:
 1. **Một bài, một ẩn dụ.** Tìm chỗ bài thơ *đổi trạng thái* rồi cho hình đổi theo. *Truyền Đăng*: "yển vũ, tu văn" thì kiếm hoá thành bút. Không có ẩn dụ thì chưa dựng.
 2. **Màu theo ý thơ,** không mặc định lửa đỏ chiến trường. Thơ thái bình đi từ đêm sang bình minh.
 3. **Bối cảnh lấy từ bài thơ,** không lấy từ mẫu hay từ phim trước. Bảng "Từ bài thơ ra cảnh" trong `graphics-3d`.
-4. **Duyệt rẻ trước, xuất đắt sau.** Bốn cổng dưới đây.
+4. **Một phim, một chất liệu.** Có tranh thì mọi cảnh là tranh, code chỉ thêm chuyển động. Bảng cảnh ghi rõ mỗi cảnh dùng ảnh nào; cảnh chưa có ảnh là cảnh chưa xong.
+5. **Duyệt rẻ trước, xuất đắt sau.** Bốn cổng dưới đây.
 
 ## Bốn cổng duyệt
 
@@ -22,7 +23,7 @@ Hình do skill `graphics-3d` dựng, ảnh do `graphics-image` xin từ ChatGPT:
 | --- | --- | --- |
 | 1. Lời và ý tưởng | Lời chốt, dị bản, nguồn, ẩn dụ, bảng cảnh (câu → hình → kiểu cảnh → chuyển động) | Thu giọng |
 | 2. Giọng | Hai bản đọc; người dùng chọn **bằng tai** | Xin ảnh |
-| 3. Khung tĩnh | `xem.jpg`: mỗi cảnh 2–3 khung, có chữ thật | Trộn tiếng, xuất |
+| 3. Khung tĩnh | `so.jpg`: mọi cảnh xếp cạnh nhau, không cảnh nào lệch. Kèm `xem.jpg`: mỗi cảnh 2–3 khung, có chữ thật | Trộn tiếng, xuất |
 | 4. Phim | File đã nén, kèm điều chưa kiểm được | Đăng |
 
 ## Quy trình
@@ -38,6 +39,7 @@ Hình do skill `graphics-3d` dựng, ảnh do `graphics-image` xin từ ChatGPT:
 7. **Xuất, gắn logo:**
 
    ```
+   $D so <dự-án>                              # còn cảnh lệch thì xuat không chạy
    $D xuat <dự-án> phim.mp4
    python3 $C logo phim.mp4 dang.mp4          # phim nền giấy sáng thì thêm --sang
    ```

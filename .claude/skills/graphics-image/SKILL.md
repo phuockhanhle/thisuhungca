@@ -13,7 +13,9 @@ description: Tạo ảnh cho video của kênh Thi Sử Hùng Ca bằng ChatGPT.
 
 Lấy bảng cảnh trong kịch bản của tập. Chưa có bảng cảnh thì dừng và làm bảng đó trước; prompt không cứu được kế hoạch mơ hồ.
 
+- **Mọi cảnh đều phải có ảnh,** kể cả cảnh chỉ có biển, rừng, đêm trại. Đừng để trống cho code dựng: cảnh code đứng cạnh tranh là lạc.
 - Gộp cảnh: một ảnh dùng được cho 2–3 cảnh nếu đổi khung và chuyển động. Mỗi tập 5–8 ảnh.
+- Mưa, tia sét, khói lớn, tàn lửa do code phủ lên, prompt phải dặn **đừng vẽ**. Lửa thì vẽ nhỏ, để code đặt lửa động đúng chỗ đó.
 - Xem ảnh đã có trong kho của series (ví dụ `binh-ngo-dai-cao/images/`) trước khi đặt ảnh mới. Mở ảnh ra nhìn, đừng đoán theo tên. Ghi rõ ảnh nào dùng lại.
 - Chữ, bản đồ có tên, cán cân, mũi tên, chữ Hán: **để code vẽ**, không nhờ ảnh AI.
 
@@ -34,7 +36,15 @@ Lệnh in một đoạn tiếng Anh có tên màu, mã hex, tỉ lệ và màu n
 - Reference chỉ để lấy màu và chất liệu. Prompt đã có câu cấm chép bố cục, giữ nguyên.
 - Ảnh reference của người khác: chỉ lấy màu, không nhắc tên hoạ sĩ còn sống hay tên tác phẩm trong prompt.
 
-### 3. Viết cho mỗi ảnh bốn thứ
+### 3. Khoá cả độ đậm và nét, không chỉ màu
+
+Đúng màu vẫn có thể lạc. Ảnh thẻ tre bản đầu của tập 4 đo màu ĐẠT, nhưng lên phim nhạt và sạch như tranh minh hoạ sách. Ba câu bắt buộc trong prompt:
+
+- Dòng `TONE BALANCE` mà lệnh `rut` in ra: bao nhiêu phần trăm mực đậm.
+- **Vật lớn không được mang màu giấy.** Vật vốn nhạt (thẻ tre, vải trắng, tuyết, cát) thì tả trong bóng, ngược sáng, ẩm, cũ, để nó xuống màu trung bình.
+- Nét cọ khô, mảng mực đọng. Cấm nét viền mảnh đều và gạch bóng kiểu khắc in.
+
+### 4. Viết cho mỗi ảnh bốn thứ
 
 | Mục | Câu hỏi phải trả lời |
 | --- | --- |
@@ -52,7 +62,7 @@ Tiêu chí tốt là thứ đếm được hoặc chỉ tay vào được.
 | Bố cục đẹp | Từ mép trên xuống 1/3 khung chỉ có trời hoặc sương |
 | Nhiều cảm xúc | Mắt nhìn xuống tờ giấy, tay cầm bút, ngòi bút chưa chạm giấy |
 
-### 4. Áp quy tắc bố cục cho phim
+### 5. Áp quy tắc bố cục cho phim
 
 Rút ra từ tập 1; vi phạm là phải cắt lại khung hoặc chữ đè lên mặt người.
 
@@ -63,7 +73,7 @@ Rút ra từ tập 1; vi phạm là phải cắt lại khung hoặc chữ đè l
 - Chủ thể cách mép khung ít nhất 8%, vì máy quay sẽ phóng vào.
 - Vật có thể bay hoặc rung (cờ, áo choàng, lửa) dùng màu đỏ gạch: script tìm vùng đỏ để làm gợn sóng.
 
-### 5. Tra trước khi tả
+### 6. Tra trước khi tả
 
 Trang phục, vũ khí, kiến trúc đúng thời, ghi nguồn vào kế hoạch. Chưa tra được thì tả trung tính và ghi "phỏng dựng".
 
@@ -73,7 +83,7 @@ Model hay lái sang Trung Hoa hoặc Nhật Bản. Tả bằng vật cụ thể 
 
 Không tả máu, xác, người đang bị giết, nhất là trẻ em: vẽ cái còn lại sau đó (nôi trống, mảnh vải, khói, dấu chân). Bộ ảnh phải có ảnh riêng cho **câu chốt**, cho thấy đúng điều câu đó nói. Cả tập một kiểu vẽ: mọi nhân vật đều đi qua ChatGPT cùng một reference, đừng vẽ người bằng code rồi đặt cạnh tranh. Thẻ tre, sách, bia thì yêu cầu để trống, chữ thêm sau bằng code. Không vẽ chân dung người có thật ở thời có ảnh chụp.
 
-### 6. Ghép vào mẫu
+### 7. Ghép vào mẫu
 
 Dùng `template/prompt-chatgpt.md`, thay hết chỗ trong ngoặc nhọn. Dùng Codex thì thêm phần cuối của file mẫu.
 
@@ -85,11 +95,11 @@ Khi đưa, nhắc ba điều:
 - Đính kèm đúng ảnh reference đã rút màu, kèm `bang-mau.jpg`.
 - ChatGPT dừng giữa chừng thì gõ **tiếp**.
 
-### 7. Soát ảnh khi người dùng gửi về
+### 8. Soát ảnh khi người dùng gửi về
 
 ```
 python3 $S/kiem_anh.py THU_MUC_ANH --prompt prompt-anh.md     # tên, khổ, viền, vùng trống cho chữ
-python3 $S/bang_mau.py do THU_MUC_ANH --theo bang-mau.json     # lệch màu bao nhiêu, lệch về phía nào
+python3 $S/bang_mau.py do THU_MUC_ANH --theo bang-mau.json     # lệch màu, thiếu mực đậm
 ```
 
 Script không biết ảnh vẽ đúng nội dung hay không. **Tự nhìn từng ảnh** theo tiêu chí. Đừng tin bảng tự chấm của ChatGPT: model chấm bài của chính nó thường dễ dãi.
@@ -98,6 +108,7 @@ Script không biết ảnh vẽ đúng nội dung hay không. **Tự nhìn từn
 | --- | --- |
 | ĐẠT (sắc lệch tới 3,5) | Dùng luôn |
 | CÂN (3,5–9, hoặc giấy tối hơn 4 bậc) | `bang_mau.py can THU_MUC_ANH --theo bang-mau.json --ra corrected`, rồi mở ảnh ra nhìn |
+| NHẠT (phần tranh sáng hơn reference trên 23 bậc) | `can` không cứu được. Gửi prompt sửa độ đậm, hoặc vẽ lại |
 | LỆCH (trên 9) | Thử `can` trước. Màu nhấn bị mất hoặc ảnh bệt đi thì gửi prompt sửa màu |
 
 `can` kéo sắc giấy và mực về reference, làm sáng giấy ở cảnh ngày, và gần như không đụng tới vải đỏ, lửa. Lệch màu đều cả ảnh thì dùng nó, không cần vẽ lại. Nó không cứu được ảnh thiếu hẳn màu nhấn.
@@ -115,6 +126,14 @@ Sửa ảnh <ten.png>, giữ nguyên mọi thứ khác.
 Đang sai: <thấy gì, ở đâu>.
 Phải thành: <thấy gì, ở đâu>.
 Vẽ xong, nhìn lại và trả lời CÓ hoặc KHÔNG: <tiêu chí>. KHÔNG thì sửa tiếp, tối đa 3 lần.
+```
+
+Prompt sửa độ đậm:
+
+```
+Giữ nguyên bố cục của <ten.png>. Tranh đang nhạt và sạch, trông như hình minh hoạ.
+Phải thành: tranh mực đậm. Dưới phần trời, khoảng <số trong TONE BALANCE>% diện tích là mực gần đen đọng thành mảng; vật lớn ở màu trung bình hoặc tối; màu giấy chỉ còn ở trời, sương và vệt sáng mảnh. Bỏ nét viền mảnh đều, thay bằng nét cọ khô to nhỏ khác nhau.
+Vẽ xong, đặt cạnh ảnh reference và trả lời CÓ hoặc KHÔNG: hai ảnh có đậm ngang nhau không? KHÔNG thì sửa tiếp, tối đa 3 lần.
 ```
 
 Prompt sửa màu:

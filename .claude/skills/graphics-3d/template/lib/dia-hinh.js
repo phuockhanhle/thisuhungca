@@ -55,6 +55,12 @@ export function canhDiaHinh(c,B){
  const S3=new THREE.Scene(),cam=new THREE.PerspectiveCamera(c.goc||56,W/CH,.4,7000);cam.rotation.order="YXZ";let D=null,rand=gieo((d.hat||3)+101);const vat=[],nhom=[];
  const u0={...G,...U({cS:mau(c.mau_suong||P[3]),cN:mau(chan),cD:mau(T.mau_nang||P[2]),nang,sg:c.sang??P[4],dem:c.gio==="dem"?1:0,fogK:c.suong??.0016,thap:c.suong_thap??.5,mucS:0,cLua:mau(c.mau_lua||"#FF8A3A"),lua:Array.from({length:6},()=>new THREE.Vector4(0,-999,0,0))})};
  const lop=(g,u,vs,fs,o={})=>{const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{...u0,...u},vertexShader:SN+vs,fragmentShader:SN+PHU+fs,...o}));m.frustumCulled=false;S3.add(m);return m};
+ // có bang_mau: tô lại cả cảnh theo thang mực -> giấy của kênh, chỉ giữ màu nhấn (cờ, lửa). Không có thì giữ màu đặt sẵn của `gio`
+ const TO=M.thang&&c.mau_rieng!==true?(()=>{const n=M.thang.length,r=new THREE.WebGLRenderTarget(W,CH,{type:THREE.HalfFloatType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter}),S=new THREE.Scene();
+  S.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:{...G,a:{value:r.texture},th:{value:M.thang.map(mau)},nh:{value:mau(M.nhan||"#9F5B41")}},depthTest:false,depthWrite:false,vertexShader:`varying vec2 vu;void main(){vu=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+   fragmentShader:SN+`varying vec2 vu;uniform sampler2D a;uniform vec3 th[${n}],nh;const vec3 Y=vec3(.299,.587,.114);void main(){vec3 c=texture2D(a,vu).rgb;float l=dot(c,Y);l+=(n4(vu*vec2(3.1,5.3)).g-.5)*.05*smoothstep(.03,.2,l);
+ vec3 o=th[0]*l/max(dot(th[0],Y),.001);for(int i=0;i<${n-1};i++){float p=dot(th[i],Y),q=dot(th[i+1],Y);if(l>=p)o=mix(th[i],th[i+1],clamp((l-p)/max(q-p,.001),0.,1.));}
+ float do_=smoothstep(.08,.20,(c.r-c.g)-(c.g-c.b));o=mix(o,mix(nh*l/max(dot(nh,Y),.001),c,.35),do_);gl_FragColor=vec4(o,1.);}`})));S.children[0].frustumCulled=false;return{r,S,cam:new THREE.OrthographicCamera(-1,1,1,-1,0,1)}})():null;
  // trời: chuyển màu, mây vẽ, mặt trời hoặc trăng, sao
  const tr=T.trang||(c.gio==="dem"&&T.trang!==0?[hd[0],hd[1],.05]:null),troi=lop(new THREE.SphereGeometry(5000,48,32),U({cT:mau(dinh),cC:mau(chan),may:T.may??.5,sao:T.sao??(c.gio==="dem"?1:0),co:tr?tr[2]||.05:(T.mat_troi?.[2]??.032),trang:tr?1:0,hien:T.mat_troi||tr||c.gio!=="trua"?1:0,cM:mau(T.mau_may||(c.gio==="dem"?"#3A4654":"#F4E6CC"))}),
   `varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -140,4 +146,4 @@ void main(){y=position.y;s=position.x;v=b.x;float z=cp.z+4.-mod(cp.z+4.-a.y*dai-
    if(c.nhin){cam.lookAt(c.nhin[0],D.lay(c.nhin[0],c.nhin[2])+c.nhin[1],c.nhin[2]);cam.rotation.x+=le*RAD+s;cam.rotation.y-=ng*RAD}else cam.rotation.set(le*RAD+s,-ng*RAD,Math.sin(t*.45)*.005);cam.updateMatrixWorld();
    troi.position.copy(cam.position);for(const q of nhom){if(q.co)q.co.value.copy(cam.position);else{q.rotation.y=Math.atan2(cam.position.x-q.position.x,cam.position.z-q.position.z);q.renderOrder=1000-Math.hypot(cam.position.x-q.position.x,cam.position.z-q.position.z)*.4}}
    for(const m of vat){const q=m.userData,i=m.material.uniforms.map.value.image,X=q.x+(q.di?q.di[0]*u:0),Z=q.z+(q.di?(q.di[1]||0)*u:0);m.position.set(X,q.di?D.lay(X,Z):q.y,Z);m.scale.set(q.cao*i.width/i.height*q.lat,q.cao,1);m.rotation.y=Math.atan2(cam.position.x-X,cam.position.z-Z);m.renderOrder=1000-Math.hypot(cam.position.x-X,cam.position.z-Z)*.4;m.visible=Z<cam.position.z+3}
-   R.setRenderTarget(rt);R.clear();R.render(S3,cam)}}}
+   if(!TO){R.setRenderTarget(rt);R.clear();R.render(S3,cam)}else{R.setRenderTarget(TO.r);R.clear();R.render(S3,cam);R.setRenderTarget(rt);R.render(TO.S,TO.cam)}}}}
