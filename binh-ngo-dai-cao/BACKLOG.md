@@ -19,9 +19,9 @@ Mỗi tập chỉ một chữ. Hai chữ hay thì làm hai tập.
 - 🔎 viết theo trí nhớ, **phải tra trước khi viết kịch bản**.
 - 💭 cách hiểu của mình. Lên phim phải nói "có thể", "nhiều người cho rằng", không nói như sự thật.
 
-## Mùa 1: 11 tập, xếp theo thứ tự đăng
+## Mùa 1: 10 tập, xếp theo thứ tự đăng
 
-Thứ tự này chốt lại ngày 26/12/2026. Ba tập đầu là một mạch hỏi và đáp, các tập sau đi theo bài cáo.
+Thứ tự này chốt lại ngày 26/12/2026, sửa ngày 28/12/2026: tập 6 đổi từ "manh lệ" sang "nếm mật nằm gai", vì điển cũ ít người biết và cần phần xướng dài hơn. Ba tập đầu là một mạch hỏi và đáp, các tập sau đi theo bài cáo.
 
 | Tập | Mã | Chữ | Điều bất ngờ | Trạng thái |
 | --- | --- | --- | --- | --- |
@@ -29,16 +29,15 @@ Thứ tự này chốt lại ngày 26/12/2026. Ba tập đầu là một mạch 
 | 2 | BN15 | 故 cho nên | Dựa vào đâu mà dám xưng đế: bốn cái tên là bằng chứng | **Đã dựng xong** · [thư mục](ep-02-evidence/kich-ban.md) |
 | 3 | BN06 | 赤子 xích tử | "Con đỏ" là đứa bé mới sinh; 20 năm vừa đủ để nó thành người lính | **Làm tiếp tập này** · [kịch bản](ep-03-newborn/kich-ban.md) và [prompt ảnh](ep-03-newborn/prompt-anh.md) đã viết, chờ duyệt lời |
 | 4 | BN09 | 竹 trúc | Câu chửi giặc Minh vốn dùng để chửi một hoàng đế Trung Hoa | Đủ nguồn chính, chưa viết kịch bản |
-| 5 | BN11 | 左 bên trái | Chỗ trống trên cỗ xe là để chờ ai | Đủ nguồn chính |
-| 6 | BN13 | 氓隸 manh lệ | Bản dịch quen thuộc làm rơi mất người cày và kẻ ở | Cần tra điển |
-| 7 | BN10 | 膽 mật | Người nếm mật năm xưa là vua Việt, và ông diệt nước Ngô | Đủ nguồn, có phần suy luận |
-| 8 | BN18 | 狡童 giảo đồng | Gọi hoàng đế nhà Minh là thằng nhãi | Cần tra thêm |
-| 9 | BN21 | 飲象 voi uống | Tập xướng: hình lớn nhất của cả bài | Chỉ cần nguyên văn |
-| 10 | BN23 | 不殺 bất sát | Vì sao giặc được cấp 500 thuyền mà vẫn run | Đủ nguồn chính |
-| 11 | BN24 | 息 nghỉ | Bài cáo thắng trận kết bằng chữ "nghỉ" | Đủ nguồn chính |
+| 5 | BN11 | 左 bên trái | Chỗ trống trên cỗ xe là để chờ ai | [Kịch bản](ep-05-left-seat/kich-ban.md) và [prompt ảnh](ep-05-left-seat/prompt-anh.md) đã viết, chờ duyệt lời |
+| 6 | BN10 | 膽 mật | Người nếm mật năm xưa là vua Việt, và ông diệt nước Ngô. Xướng dài 10 câu | Đủ nguồn, dàn ý ở dưới, chưa viết kịch bản |
+| 7 | BN18 | 狡童 giảo đồng | Gọi hoàng đế nhà Minh là thằng nhãi | Cần tra thêm |
+| 8 | BN21 | 飲象 voi uống | Tập xướng: hình lớn nhất của cả bài | Chỉ cần nguyên văn |
+| 9 | BN23 | 不殺 bất sát | Vì sao giặc được cấp 500 thuyền mà vẫn run | Đủ nguồn chính |
+| 10 | BN24 | 息 nghỉ | Bài cáo thắng trận kết bằng chữ "nghỉ" | Đủ nguồn chính |
 | Phụ | BN05 | 擒 / 殪 bắt / giết | Hai câu thơ chép ngược với sử | **Đã dựng xong**, để dành · [thư mục](extra-toa-do-o-ma/kich-ban.md) |
 
-Vì sao thứ tự này: tập 1 hỏi "dựa vào đâu", tập 2 trả lời, rồi hứa kể 20 năm nhà Minh. Tập 3 kết bằng "chặt hết trúc Nam Sơn", tập 4 mở bằng chính câu đó. Tập phụ kết bằng chiếc thuyền bị đục, nên đăng ngay trước tập 10.
+Vì sao thứ tự này: tập 1 hỏi "dựa vào đâu", tập 2 trả lời, rồi hứa kể 20 năm nhà Minh. Tập 3 kết bằng "chặt hết trúc Nam Sơn", tập 4 mở bằng chính câu đó. Tập phụ kết bằng chiếc thuyền bị đục, nên đăng ngay trước tập 9. Tập 5 kết bằng "nếm mật nằm gai", tập 6 mở bằng đúng bốn chữ đó.
 
 Nhịp đề xuất: một tập mỗi tuần. Sau tập 4, xem số liệu giữ người xem ở giây 3 và giây 15 rồi mới làm tiếp.
 
@@ -49,6 +48,7 @@ Nhịp đề xuất: một tập mỗi tuần. Sau tập 4, xem số liệu gi�
 | BN01 | P2 | 吳 Ngô | Đánh quân Minh, sao tên bài lại là "Ngô" |
 | BN02 | P2 | 誥 cáo | "Đại cáo" từng là tên văn bản của chính vua khai quốc nhà Minh |
 | BN03 | P2 | 弔 điếu | Tên của một cuộc hành quân bắt đầu bằng chữ thương xót |
+| BN13 | P3 | 氓隸 manh lệ | Bản dịch quen thuộc làm rơi mất người cày và kẻ ở |
 | BN12 | P2 | 旅 lữ | Một lữ là bao nhiêu người, và ai từng dựng lại nước từ một lữ |
 | BN14 | P2 | 醪 rượu | Rượu không rót ra chén, mà đổ xuống sông |
 | BN17 | P2 | 心 lòng | Đánh vào chỗ không có thành |
@@ -153,14 +153,18 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Hình:** hai cái bóng trên vách, chung một ngọn đèn.
 - **Cẩn thận:** chuyện hai cha con chia tay ở ải Nam Quan là truyền thuyết. Nói rõ nếu dùng.
 
-### BN10 · 膽 · mật — tập 7
+### BN10 · 膽 · mật — tập 6
 
-- **Câu:** 嘗膽臥薪者蓋非一日。 *Thường đảm ngọa tân giả cái phi nhất nhật.*
-- **Hook:** "Nếm mật nằm gai" là chuyện của một ông vua. Vua nước nào, và ông diệt nước nào?
-- **Lời giải:** ✅ Đó là Câu Tiễn, vua nước Việt thời Xuân Thu, chịu nhục rồi diệt nước **Ngô**. Bài cáo thì tên là "Bình **Ngô**". 💭 Trùng hợp hay cố ý, không ai chắc, nhưng ai thuộc điển đều thấy.
-- **Chốt:** Vua Việt diệt Ngô. Chuyện cũ, và cũng là chuyện mới.
-- **Hình:** túi mật treo trên xà nhà, giọt rơi; củi gai trải làm giường.
-- **Cẩn thận:** nước Việt của Câu Tiễn không phải Đại Việt. Chỉ nói "cùng một chữ Việt".
+- **Câu:** 予奮跡藍山，棲身荒野 … 嘗膽臥薪者，蓋非一日。
+- **Xướng (10 câu, 82 tiếng, khoảng 37–40 giây, bản Ngô Tất Tố):** Ta đây: Núi Lam Sơn dấy nghĩa, Chốn hoang dã nương mình. Ngẫm thù lớn há đội trời chung, Căm giặc nước thề không cùng sống. Đau lòng nhức óc, chốc đà mười mấy năm trời, Nếm mật nằm gai, há phải một hai sớm tối. Quên ăn vì giận, sách lược thao suy xét đã tinh, Ngẫm trước đến nay, lẽ hưng phế đắn đo càng kỹ. Những trằn trọc trong cơn mộng mị, Chỉ băn khoăn một nỗi đồ hồi.
+- **Hook:** Nếm mật nằm gai. Bốn chữ ai cũng thuộc. Nhưng người nếm mật ngày xưa, là vua nước nào?
+- **Lời giải:** ✅ Câu Tiễn, vua nước **Việt** thời Xuân Thu. Thua ở Cối Kê, được tha về, ông để túi mật cạnh chỗ ngồi, ăn uống đều nếm, tự hỏi: ngươi quên nỗi nhục Cối Kê rồi sao? ✅ Khoảng hai mươi năm sau, năm 473 TCN, ông diệt nước **Ngô**.
+- **Chốt:** Vua Việt nếm mật, để diệt nước Ngô. Giờ đọc lại tên bài: Bình **Ngô** đại cáo.
+- **Móc sang tập 7:** có hai chữ, ông dùng để gọi thẳng hoàng đế nhà Minh.
+- **Hình:** túi mật treo trên xà (`tui-mat`, vẽ cùng bộ tập 5); củi gai; lán Lam Sơn (`lan-vang`); ngòi bút (`trai`); núi rừng.
+- **Cẩn thận:** 💭 trùng hợp hay cố ý, không ai chắc: nói "không ai dám chắc". Nước Việt của Câu Tiễn không phải Đại Việt, chỉ nói "cùng một chữ Việt". Sử ký chỉ chép chuyện **nếm mật**, không chép chuyện nằm gai; phần "nằm gai" ghép vào sau. Để ý này ở bình luận ghim.
+- **Nguồn:** Sử ký, Việt vương Câu Tiễn thế gia, [trích ở từ điển thành ngữ Bộ Giáo dục Đài Loan](https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=198&webMd=2&la=1); [nằm gai không có trong Sử ký](https://read01.com/zh-hk/QAg0MkE.html); [nguyên văn bài cáo](https://zh.wikisource.org/wiki/平吳大誥).
+- **Còn tra:** đối chiếu lời thơ với sách in: các trang mạng in khác nhau vài chữ ("chốc đà" / "chốc đã").
 
 ### BN11 · 左 · bên trái — tập 5
 
@@ -177,16 +181,16 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Hook:** Ngày xưa có người chỉ còn một lữ quân mà dựng lại được cả nước. Lê Lợi còn không có nổi một lữ.
 - **Lời giải:** ✅ Tả truyện, năm Ai công thứ nhất: Thiếu Khang chỉ có "một thành đất, một lữ quân" mà khôi phục nhà Hạ. ✅ Người kể chuyện này là Ngũ Tử Tư, để can vua **Ngô** đừng tha nước **Việt**. 🔎 Một lữ là 500 người.
 - **Chốt:** Vua Ngô không nghe. Hai mươi năm sau, nước Ngô mất.
-- **Nối tập:** làm ngay sau tập 7 nếu tập đó chạy tốt.
+- **Nối tập:** làm ngay sau tập 6 nếu tập đó chạy tốt.
 
-### BN13 · 氓隸 · manh lệ — tập 6
+### BN13 · 氓隸 · manh lệ — chuyển vào kho
 
 - **Câu:** 揭竿為旗，氓隸之徒四集。 *Yết can vi kỳ, manh lệ chi đồ tứ tập.*
 - **Hook:** Có hai chữ trong nguyên văn mà bản dịch quen thuộc làm rơi mất.
-- **Lời giải:** ✅ Bản Trần Trọng Kim dịch câu này thành cảnh gậy, cờ và bốn cõi, không còn hai chữ *manh lệ*. 🔎 *Manh* là dân cày, *lệ* là kẻ tôi tớ. 🔎 Cả hình ảnh giơ gậy làm cờ lẫn chữ *manh lệ* đều gợi đoạn Giả Nghị viết về Trần Thắng.
+- **Lời giải:** ✅ Bản Trần Trọng Kim dịch câu này thành cảnh gậy, cờ và bốn cõi, không còn hai chữ *manh lệ*. 🔎 *Manh* là dân cày, *lệ* là kẻ tôi tớ. ✅ Cả hình ảnh giơ gậy làm cờ (揭竿為旗) lẫn chữ *manh lệ* (氓隸之人) đều có trong đoạn Giả Nghị viết về Trần Thắng ([Quá Tần luận](https://zh.wikisource.org/wiki/過秦論)).
 - **Chốt:** Trong bản tuyên cáo của một triều đại, ông chừa chỗ cho người không có tên.
 - **Hình:** gậy tre buộc vải đỏ; bốn ngả đường, người vác cuốc và đòn gánh đi tới.
-- **Còn tra:** *Quá Tần luận*; bản Ngô Tất Tố dịch hai chữ này thế nào.
+- **Còn tra:** nghĩa từng chữ *manh*, *lệ* trong tự điển; bản Ngô Tất Tố in "Nhân dân bốn cõi một nhà" (mới thấy trên mạng, đối chiếu sách in).
 
 ### BN14 · 醪 · rượu
 
@@ -223,7 +227,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Hình:** mũi tên buộc thư bay qua tường thành; ngọn nến và lá thư.
 - **Còn tra:** các thư trong *Quân trung từ mệnh tập*. Chọn một câu ngắn để trích.
 
-### BN18 · 狡童 · giảo đồng — tập 8
+### BN18 · 狡童 · giảo đồng — tập 7
 
 - **Câu:** 遂令宣德之狡童，黷兵無厭。 *Toại linh Tuyên Đức chi giảo đồng, độc binh vô yếm.*
 - **Hook:** Có một chữ mắng thẳng hoàng đế nhà Minh.
@@ -249,7 +253,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Hình:** bản đồ ải Chi Lăng và bốn tờ lịch (code vẽ).
 - **Cẩn thận:** Lý Khánh: bản Việt chép tự vẫn, bản Hán khác chép một chữ nghĩa là chết. Nói "Lý Khánh chết".
 
-### BN21 · 飲象 · voi uống — tập 9
+### BN21 · 飲象 · voi uống — tập 8
 
 - **Câu:** 飲象而河水乾，磨刀而山石缺；一鼓而鯨刳鱷斷，再鼓而鳥散麕驚。 *Ẩm tượng nhi hà thủy càn, ma đao nhi sơn thạch khuyết; nhất cổ nhi kình khô ngạc đoạn, tái cổ nhi điểu tán quân kinh.*
 - **Dạng khác:** tập xướng. Thơ 40 giây, bình 15 giây.
@@ -266,7 +270,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Lời giải:** 🔎 *Diện phược* là nghi thức xin hàng thời cổ. 🔎 Hoàng Phúc cai trị Giao Chỉ nhiều năm, sau được thả về.
 - **Còn tra:** Minh sử, truyện Hoàng Phúc. Nhân vật phức tạp, chưa tra thì chưa làm.
 
-### BN23 · 不殺 · bất sát — tập 10
+### BN23 · 不殺 · bất sát — tập 9
 
 - **Câu:** 神武不殺，予亦體上帝好生之心。 *Thần võ bất sát, dư diệc thể thượng đế hiếu sinh chi tâm.*
 - **Hook:** Quân thua được cấp 500 chiếc thuyền để về nước. Ra tới biển, họ vẫn run. Vì sao?
@@ -276,7 +280,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Nguồn:** Đại Việt thông sử (truyện Trần Phong, Lương Nhữ Hốt); Việt Nam sử lược, quyển I, chương XIV. Còn đối chiếu lời Lê Lợi với Toàn thư.
 - **Đây là tập mạnh nhất về cảm xúc.** Làm kỹ.
 
-### BN24 · 息 · nghỉ — tập 11
+### BN24 · 息 · nghỉ — tập 10
 
 - **Câu:** 予以全軍為上，而欲民之得息。 *Dư dĩ toàn quân vi thượng, nhi dục dân chi đắc tức.*
 - **Hook:** Thắng trận rồi, điều ông muốn nhất chỉ là một chữ rất nhỏ.
