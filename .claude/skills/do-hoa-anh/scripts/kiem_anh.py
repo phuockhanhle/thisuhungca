@@ -50,7 +50,7 @@ def main():
     tm = Path(o.thu_muc)
     ra = Path(o.ra)
     co = {p.name: p for p in sorted(tm.iterdir())
-          if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp") and p.name != ra.name}
+          if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp") and p.name != ra.name and not p.name.endswith(".sau.png")}
     loi = 0
     if o.prompt:
         txt = Path(o.prompt).read_text(encoding="utf-8")
