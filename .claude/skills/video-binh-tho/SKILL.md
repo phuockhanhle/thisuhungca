@@ -1,6 +1,6 @@
 ---
 name: video-binh-tho
-description: Làm trọn video dọc bình luận thơ, hịch, cáo cho kênh Thi Sử Hùng Ca, từ chọn đoạn, viết hook và lời bình tới file mp4 đăng TikTok (xướng thơ, rồi lời bình có phụ đề, ảnh mực 2.5D, logo và chữ ký). Dùng khi người dùng muốn bình thơ, giải nghĩa một câu thơ, viết hoặc sửa kịch bản bình, viết hook, làm tập tiếp theo của Bình Ngô đại cáo hay series bình khác, sửa một tập đã có. Không dùng cho video chỉ đọc thơ.
+description: Làm trọn video dọc bình luận thơ, hịch, cáo cho kênh Thi Sử Hùng Ca, từ chọn đoạn, viết hook và lời bình tới file mp4 đăng TikTok (xướng thơ, rồi lời bình có phụ đề, ảnh mực 2.5D, logo và chữ ký). Dùng khi người dùng muốn bình thơ, giải nghĩa một câu thơ, viết hoặc sửa kịch bản bình, viết hook, làm tập tiếp theo của Bình Ngô đại cáo hay series bình khác, sửa một tập đã có, hoặc gửi một video bình thơ nhờ review. Không dùng cho video chỉ đọc thơ.
 ---
 
 # Video bình thơ
@@ -33,6 +33,7 @@ python3 $D            # in danh sách lệnh
 | Thu giọng, mốc chữ | [chung/giong-doc.md](../chung/giong-doc.md) |
 | Vẽ cảnh | [references/ve-canh.md](references/ve-canh.md) |
 | Trộn tiếng | [references/tieng.md](references/tieng.md) |
+| Review một phim, soát trước khi xuất | [references/tu-xem-lai.md](references/tu-xem-lai.md) |
 
 **Bảo "làm tập tiếp theo":**
 
@@ -50,7 +51,7 @@ Cài đặt: [chung/README.md](../chung/README.md).
 
 `python3 $D tao <series>/tap-04-ten-chu` chép ba file mẫu và tạo `audio/`, `img/`. Thư mục đã có kịch bản vẫn chạy được, kịch bản giữ nguyên.
 
-Mở `tl.py`, **điền `BAI` trước tiên**: tên bài, tác giả, bản dịch. Hai chỗ trên phim lấy từ đây: dòng đầu phần thơ và chữ ký cuối. Rồi chép lời thơ vào `THO`, mỗi dòng là một cảnh, dấu `|` là chỗ xuống dòng; máy so từng chữ với giọng đọc và báo chỗ lệch.
+Mở `tl.py`, **điền `BAI` trước tiên**: tên bài, tác giả, bản dịch. Hai chỗ trên phim lấy từ đây: dòng đầu phần thơ và chữ ký cuối. Rồi chép lời thơ vào `THO`, mỗi dòng là một cảnh, dấu `|` là chỗ xuống dòng, đặt giữa hai cụm nghĩa và không quá 3 dòng; máy so từng chữ với giọng đọc và báo chỗ lệch.
 
 ### 2. Giọng
 
@@ -72,7 +73,9 @@ Cả phim 85–95 giây. Dài quá thì cắt lời, đừng tua nhanh giọng.
 
 Viết `canh.py`. Bộ hàm, công thức cảnh và vùng an toàn: [references/ve-canh.md](references/ve-canh.md). Tập mẫu để bắt chước: `binh-ngo-dai-cao/tap-02-bang-chung/canh.py`.
 
-Vẽ thử nhiều lần, vì rẻ: `python3 $D soi 0.5,3,8,12.4,...` rồi nhìn `out/soi.jpg`. Mỗi cảnh xem ít nhất một khung lúc nhiều chữ nhất. **Chưa soi hết các cảnh thì chưa xuất phim.**
+Vẽ thử nhiều lần, vì rẻ: `python3 $D soi 0.5,3,8,12.4,...` rồi nhìn `out/soi.jpg`. Mỗi cảnh xem ít nhất một khung lúc nhiều chữ nhất. 
+
+Rồi `python3 $D soat`: máy đi qua cả phim, báo chữ khó đọc, chữ đè nhau, cảnh tối, ảnh lặp. Sửa xong thì tự nhìn theo [references/tu-xem-lai.md](references/tu-xem-lai.md). **Chưa soi hết các cảnh thì chưa xuất phim.**
 
 ### 6. Tiếng
 

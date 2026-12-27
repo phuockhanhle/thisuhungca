@@ -23,7 +23,7 @@ L2. Có viền hoặc khung quanh tranh.
 L3. Không phải khổ dọc 9:16.
 L4. Thừa hoặc thiếu ngón tay, chân tay dính nhau, mặt méo.
 L5. Có vật hiện đại, tóc đuôi sam, kimono hoặc giáp samurai.
-L6. Máu me cận cảnh.
+L6. Máu, xác người, cảnh đang giết người.
 L7. Có mảng màu nằm ngoài BẢNG MÀU, hoặc giấy sáng hơn, vàng hơn, lạnh hơn ảnh reference.
 <L8. lỗi riêng của tập, nếu có>
 

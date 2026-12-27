@@ -13,13 +13,15 @@ def hook(t):
 
 # ---------- thơ: mỗi dòng của THO trong tl.py một cảnh. (ảnh, y của chữ, màu chữ); thiếu thì dùng lại từ đầu
 ANH = [('tho1', 330, MUC), ('tho2', 975, KEM)]
+NHAN = {}                                          # cụm tô đỏ ở mỗi dòng, vd {0: 'dân đen', 2: 'cá mập'}
 def tho(k):
     anh, y, mau = ANH[k % len(ANH)]; dong = DONG[k]; t0 = Tw[dong[0][0]][1] - .2; t1 = Tw[DONG[k + 1][0][0]][1] + .1 if k + 1 < len(DONG) else BINH + .1
     def c(t):
         u = t - t0; o, d = cam(anh, t, 1.05 + .025 * u, (.5, .5), .05 * u, (10 * u, 0), flut=5); o = fog(o, d, t, .55, v=60)
         toi = mau == KEM; o = band(o, y + 110, 210, .68 if toi else .3, *([] if toi else [(236, 220, 190)]))
         if k == 0: head(o, t, t0 + .1, t1)
-        lines(o, t, [tw(*x) for x in dong], y, 112, mau, t0 + .05, t1, **(D if toi else L)); return o
+        rows = [tw(*x) for x in dong]; rows = to_mau(rows, NHAN[k], DO if toi else SON) if k in NHAN else rows
+        lines(o, t, rows, y, 112, mau, t0 + .05, t1, dim=.38, **(D if toi else L)); return o
     return t0, c
 TH = [tho(k) for k in range(len(DONG))]
 

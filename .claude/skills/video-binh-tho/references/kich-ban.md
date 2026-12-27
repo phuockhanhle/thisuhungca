@@ -63,6 +63,8 @@ Viết **lời giải trước, hook sau cùng**. Hook chỉ được hứa đi�
 - [ ] Xóa hết tính từ khen (hào hùng, bất hủ, sâu sắc, thiên cổ). Nếu phần bình không còn gì thì chưa có thông tin.
 - [ ] Đọc to câu chốt. Nếu nó đúng với mọi bài thơ yêu nước thì viết lại cho riêng bài này.
 - [ ] Đọc cả bài thành tiếng. Câu nào phải lấy hơi giữa chừng thì cắt đôi.
+- [ ] Cột Hình ở câu chốt cho thấy đúng điều câu đó nói, và có ảnh cho nó trong `prompt-anh.md`. Đây là khung quan trọng nhất phim.
+- [ ] Bảng cảnh không có máu, xác, cảnh giết. Thay bằng cái còn lại sau đó.
 - [ ] Tắt tiếng: chữ trên màn hình có đủ để hiểu hook và lời giải không?
 
 ## Giọng viết

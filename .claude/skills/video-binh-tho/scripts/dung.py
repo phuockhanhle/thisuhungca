@@ -9,6 +9,7 @@
   dung.py nhan THU_MUC_ANH            nhận ảnh mới: cắt 9:16, phóng nét, tính độ sâu
   dung.py moc                         in mốc giờ từng chữ trên trục phim
   dung.py soi 1,5.2,30                vẽ thử vài khung -> out/soi.jpg
+  dung.py soat                        đi qua cả phim, báo chữ khó đọc, chữ đè chữ, cảnh tối, ảnh lặp. Chạy trước khi xuất
   dung.py khung 12.5                  một khung đủ cỡ -> out/khung.png
   dung.py tieng                       trộn tiếng -> audio/mix.wav
   dung.py xuat TEN.mp4                vẽ cả phim (chạy nhiều nhân), ghép tiếng, tự kiểm
@@ -49,6 +50,7 @@ def main():
     c, a = a[0], a[1:]
     if c == "moc": sys.exit(py("tl.py").returncode)
     if c == "tieng": Path("audio").mkdir(exist_ok=True); sys.exit(py("am.py").returncode)
+    if c == "soat": sys.exit(py("canh.py", "soat").returncode)
     if c in ("soi", "khung"):
         Path("out").mkdir(exist_ok=True); f = "out/soi.jpg" if c == "soi" else "out/khung.png"; r = py("canh.py", c, a[0], f).returncode; print("Nhìn:", f) if r == 0 else None; sys.exit(r)
     lenh = dict(LENH, tao=tao, xuat=xuat)

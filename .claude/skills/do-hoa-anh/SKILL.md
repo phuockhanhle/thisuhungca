@@ -71,7 +71,7 @@ Model hay lái sang Trung Hoa hoặc Nhật Bản. Tả bằng vật cụ thể 
 
 Ảnh từ ChatGPT hay mềm hơn ảnh tập 1, có vân li ti đều khắp. Phần phong cách chung trong mẫu đã có câu chống lỗi này, giữ nguyên câu đó.
 
-Không tả máu me cận cảnh. Không vẽ chân dung người có thật ở thời có ảnh chụp.
+Không tả máu, xác, người đang bị giết, nhất là trẻ em: vẽ cái còn lại sau đó (nôi trống, mảnh vải, khói, dấu chân). Bộ ảnh phải có ảnh riêng cho **câu chốt**, cho thấy đúng điều câu đó nói. Cả tập một kiểu vẽ: mọi nhân vật đều đi qua ChatGPT cùng một reference, đừng vẽ người bằng code rồi đặt cạnh tranh. Thẻ tre, sách, bia thì yêu cầu để trống, chữ thêm sau bằng code. Không vẽ chân dung người có thật ở thời có ảnh chụp.
 
 ### 6. Ghép vào mẫu
 

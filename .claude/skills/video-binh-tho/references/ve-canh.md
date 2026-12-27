@@ -39,6 +39,7 @@ def c14(t):
 | `text(o,chữ,x,y,phông,cỡ,màu,alpha,phóng)` | Một dòng chữ. `y` là mép trên |
 | `hien(o,chữ,y,cỡ,màu,t,t0,big)` | Chữ hiện ở `t0`; `big` 1,2–1,45 thì đập xuống. Tự co cho vừa ngang |
 | `lines(o,t,[tw(0,5),tw(5,7)],y,cỡ,màu,t0,t1)` | Dòng thơ, chữ sáng dần theo giọng. `tw(a,b)` lấy theo chỉ số chữ |
+| `to_mau([tw(0,5),...],'dân đen')` | Tô đỏ một cụm trong dòng thơ, đưa thẳng vào `lines`. Báo lỗi nếu cụm bị ngắt đôi. **Đừng tự vẽ rời chữ đỏ**, khoảng trắng sẽ lệch |
 | `head(o,t,a,b)` | Tên bài, tác giả lấy từ `BAI`, hiện ở dòng thơ đầu |
 | `bw(chữ, từ giây)` | Giây đọc một chữ trong lời bình |
 | `cap(o)` | Dải tối sau phụ đề. Gọi ở mọi cảnh có phụ đề |
@@ -66,7 +67,10 @@ Muốn một cảnh 3D sâu hơn (máy quay đi xuyên qua các lớp, bay qua v
 - **Hook:** `cam` lao tới, ba dòng chữ to có sẵn từ khung đầu, `shake` ở chữ chốt.
 - **Liệt kê:** nền đá, mỗi mục hiện đúng lúc đọc, cuối cùng gạch cả loạt bằng `strike`.
 - **Kể tội, mất mát:** ảnh bỏ màu, chỉ giữ màu đỏ (hàm `xam()` trong tập 2), sương xám, nhịp chậm.
-- **Một ảnh dùng 2–3 lần:** đổi `tâm` và `z` để thành khung khác hẳn. Đừng lặp cùng một khung.
+- **Dùng lại ảnh:** tối đa hai lần trong một phim, lần sau đổi `tâm` và `z` để thành khung khác hẳn.
+- **Nứt vỡ:** ở chữ như "nát", vết nứt chạy từ chữ ra đất, kèm `shake`.
+- **Cháy, mất:** tờ giấy hoặc chữ cháy từ mép vào đúng lúc đọc tới, còn lại khoảng trống.
+- **Đếm năm:** số năm chạy phải đi cùng hình đổi theo (em bé, đứa trẻ, người lính), không chạy trên một hình đứng yên. Đặt số ở vùng trống, không đè đầu nhân vật.
 
 ## Lỗi đã gặp
 
@@ -76,4 +80,6 @@ Muốn một cảnh 3D sâu hơn (máy quay đi xuyên qua các lớp, bay qua v
 | Phụ đề ngắt giữa cụm | Để máy tự ngắt | Dùng `phu_de` |
 | Cảnh đau thương mà ảnh có người cười | Dùng lại ảnh, không nhìn kỹ | Mở ảnh gốc ra xem trước khi dùng lại |
 | Hai chữ "cho nên" gặp hai lần, lấy nhầm mốc | `bw` lấy lần gặp đầu tiên | Đưa giây bắt đầu tìm sát hơn |
+| Chữ đỏ chìm vào lửa hoặc nền xanh đen | Chọn màu theo nghĩa, không nhìn nền | `soat` báo; dùng `KEM`, chỉ tô đỏ chữ nhấn, thêm `band` |
+| Câu thơ vỡ thành 4 dòng, cắt giữa cụm | Chữ quá to so với bề ngang | Ngắt theo cụm bằng dấu gạch đứng trong `THO`, để `lines` tự co chữ |
 | Chữ Hán hiện ô vuông | Phông Việt không có chữ Hán | Dùng phông `HAN` |

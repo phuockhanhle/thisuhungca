@@ -19,7 +19,7 @@ def sm(a,b,x):
 def eo(a,b,x): u=min(1,max(0,(x-a)/(b-a))); return 1-(1-u)**3
 def bt(w,after): return [b for a,b,c in Bw if a.strip('.,:!').lower()==w.lower() and b>=after-.05][0]
 # ---------- ảnh nguồn
-IM={};DP={}
+IM={};DP={}; ANH_NK=None
 def tim(n,*duoi):
     for k in KHO:
         for d in duoi:
@@ -47,6 +47,7 @@ def redmask(n):
 def cam(n,t,z,foc=(.5,.5),k=0.,pan=(0,0),d0=.35,src=None,flut=0.):
     """t: giây trong cảnh; z: phóng; k: độ sâu; pan: lệch theo chiều sâu (px)"""
     im=img(n) if src is None else src; D=DP[n]; s=SW/W
+    if ANH_NK is not None and n!='flat': ANH_NK.add(n)
     fx,fy=foc[0]*SW,foc[1]*SH
     X=gx*s;Y=gy*s
     # khung cắt: tâm nhìn chạy về tiêu điểm khi phóng
@@ -113,14 +114,26 @@ def paste(o,c,a,x,y,al=1.,sc=1.):
     x,y=int(round(x)),int(round(y)); x0,y0,x1,y1=max(0,x),max(0,y),min(o.shape[1],x+w),min(o.shape[0],y+h)
     if x1<=x0 or y1<=y0: return
     A=(a[y0-y:y1-y,x0-x:x1-x]*al)[...,None]; r=o[y0:y1,x0:x1]; r[:]=(r*(1-A)+c[y0-y:y1-y,x0-x:x1-x]*A+.5).astype(np.uint8)
+NK=None   # nhật ký chữ, chỉ bật khi chạy `dung.py soat`
+def ghi(o,txt,x,y,font,size,col,al,loai='chữ'):
+    if NK is None or al<.9: return
+    f=F(font,size); b=f.getbbox(txt); w,h=b[2]-b[0]+12,b[3]-b[1]+12; x0,y0=int(x+b[0])-6,int(y+b[1])-6; m=Image.new('L',(w,h),0); ImageDraw.Draw(m).text((6-b[0],6-b[1]),txt,font=f,fill=255); m=np.asarray(m)
+    X0,Y0,X1,Y1=max(0,x0),max(0,y0),min(W,x0+w),min(H,y0+h)
+    if X1<=X0 or Y1<=Y0: return
+    v=(np.power(o[Y0:Y1,X0:X1]/255.,2.2)@np.array([.2126,.7152,.0722])); g=m[Y0-y0:Y1-y0,X0-x0:X1-x0]; quanh=(cv2.dilate(g,np.ones((13,13),np.uint8))>60)&(g<20); trong=g>200
+    if quanh.sum()<20 or trong.sum()<20: return
+    A,B=float(np.median(v[trong])),float(np.median(v[quanh])); NK.append(dict(txt=txt,box=(X0,Y0,X1,Y1),tp=(max(A,B)+.05)/(min(A,B)+.05),loai=loai,size=size))
 def text(o,txt,cx,y,font,size,col,al=1.,sc=1.,**k):
-    c,a,p,l=spr(txt,font,size,col,**k); paste(o,c,a,cx-l/2-p,y-p,al,sc)
+    c,a,p,l=spr(txt,font,size,col,**k); paste(o,c,a,cx-l/2-p,y-p,al,sc); ghi(o,txt,cx-l/2,y,font,size,col,al)
 def words(o,ws,cx,y,font,size,col,t,t0,t1,dim=.20,**k):
-    """ws: [(chữ, giây)]; cả dòng hiện mờ rồi từng chữ đậm dần"""
-    f=F(font,size); sp=f.getlength(' '); L=[f.getlength(w) for w,_ in ws]; x=cx-(sum(L)+sp*(len(ws)-1))/2
-    ap=sm(t0,t0+.3,t)*(1-sm(t1-.28,t1,t))
-    for (w,tt),l in zip(ws,L):
-        c,a,p,_=spr(w,font,size,col,**k); u=eo(tt-.06,tt+.28,t); paste(o,c,a,x-p,y-p,ap*(dim+(1-dim)*u)); x+=l+sp
+    """ws: [(chữ, giây)] hoặc [(chữ, giây, màu riêng)] (xem to_mau); cả dòng hiện mờ rồi từng chữ đậm dần"""
+    f=F(font,size); sp=f.getlength(' '); L=[f.getlength(w[0]) for w in ws]; x=cx-(sum(L)+sp*(len(ws)-1))/2
+    ap=sm(t0,t0+.3,t)*(1-sm(t1-.28,t1,t)); x_=x; lo=k.pop('loai','thơ')
+    for (w,tt,*m),l in zip(ws,L):
+        c,a,p,_=spr(w,font,size,m[0] if m else col,**k); u=eo(tt-.06,tt+.28,t); paste(o,c,a,x-p,y-p,ap*(dim+(1-dim)*u)); x+=l+sp
+    if NK is not None:
+        x=x_
+        for (w,tt,*m),l in zip(ws,L): ghi(o,w,x,y,font,size,col,ap*(dim+(1-dim)*eo(tt-.06,tt+.28,t)),lo); x+=l+sp
 # phụ đề lời bình
 CAP=[]
 def _cap():
@@ -134,7 +147,7 @@ _cap()
 def caption(o,t,y=1205):
     for i,c in enumerate(CAP):
         a=c[0][1]-.08; b=min(c[-1][2]+.35,CAP[i+1][0][1]-.08 if i+1<len(CAP) else 1e9)
-        if a<=t<b: words(o,[(w,s) for w,s,_ in c],525,y,VN,50,KEM,t,a-.25,b+.25,dim=.55,sh=.95,blur=8)
+        if a<=t<b: words(o,[(w,s) for w,s,_ in c],525,y,VN,50,KEM,t,a-.25,b+.25,dim=.55,sh=.95,blur=8,loai='phụ đề')
 # nét bút đỏ
 def stroke(w,h,seed=5):
     r=np.random.default_rng(seed); yy,xx=np.mgrid[0:h,0:w].astype(np.float32); u=xx/w
@@ -194,9 +207,16 @@ def shift(o,s):
     if abs(s[0])+abs(s[1])<.3: return o
     return cv2.warpAffine(o,np.float32([[1.02,0,s[0]-W*.01],[0,1.02,s[1]-H*.01]]),(W,H),borderMode=cv2.BORDER_REFLECT_101)
 def lines(o,t,rows,y,size,col,t0,t1,gap=1.22,mw=800,dim=.2,**k):
-    size=min(fit(' '.join(w for w,_ in r),SC,size,mw) for r in rows)
+    size=min(fit(' '.join(w[0] for w in r),SC,size,mw) for r in rows)
     for i,r in enumerate(rows): words(o,r,CX,y+i*size*gap,SC,size,col,t,t0,t1,dim=dim,**k)
 def tw(a,b): return [(w,s) for w,s,_ in Tw[a:b]]
+def to_mau(rows,cum,mau=None):
+    """tô màu một cụm chữ trong các dòng thơ: to_mau(rows,'con đỏ'). Cụm phải nằm trọn trên một dòng, không thì báo lỗi để ngắt dòng lại"""
+    g=lambda x:x.lower().strip('.,:;!?…'); c=[g(x) for x in cum.split()]
+    for r in rows:
+        for i in range(len(r)-len(c)+1):
+            if [g(w[0]) for w in r[i:i+len(c)]]==c: return [[(w[0],w[1],mau or DO) if q is r and i<=j<i+len(c) else w for j,w in enumerate(q)] for q in rows]
+    raise ValueError(f"'{cum}' bị ngắt giữa hai dòng hoặc không có trong câu: sửa chỗ đặt dấu | trong THO")
 L=dict(shc=(240,224,192),sh=.75,blur=12)   # chữ mực trên giấy
 D=dict(sh=.95,blur=10)
 
@@ -257,6 +277,43 @@ def chu_ky(t,t0,nguon=NGUON):
     q=sm(t0+.7,t0+1.15,t); x=W/2; c,a,p_,l=spr('Thi Sử Hùng Ca',SC,fit('Thi Sử Hùng Ca',SC,118,860),MUC,**L); paste(o,c,a,x-l/2-p_,1075-p_,q)
     g=sm(t0+1.,t0+1.4,t); c,a,p_,l=spr('@thi.s.hng.ca',VN,46,SON,sh=.5,shc=(240,224,192),blur=8); paste(o,c,a,x-l/2-p_,1250-p_,g); text(o,nguon,W/2,1420,SCR,fit(nguon,SCR,36,1000),(92,66,44),g,sh=.4,shc=(240,224,192),blur=8); return o
 
+# ---------- tự soát trước khi xuất
+def soat(SH_,frame,g,buoc=.4):
+    """đi qua cả phim, tìm lỗi mà máy thấy được: chữ khó đọc, chữ đè chữ, ra ngoài vùng an toàn, thơ quá nhiều dòng, ảnh lặp, cảnh tối, cảnh đứng lâu"""
+    global NK,ANH_NK
+    loi={}; dung={}; bang=[]; het=g.get('LOGO_HET',1e9)
+    def them(k,t,nang=1): a=loi.setdefault(k,[t,t,nang]); a[1]=t
+    for k in range(len(SH_)-1):
+        a,b=SH_[k][0],SH_[k+1][0]; ANH_NK=set(); sang=[]
+        if a>=min(g.get('KET',1e9),het)-.01: break                 # chữ ký cuối: cố định, không cần soát
+        for t in np.arange(a+.12,b,buoc):
+            NK=[]; f=frame(int(t*FPS)); v=[q for q in NK if q['txt']!='Thi Sử Hùng Ca']; sang.append(float(f[::16,::16].mean())/255)
+            for q in v:
+                x0,y0,x1,y1=q['box']; ten=q['txt'] if q['loai']!='phụ đề' else 'phụ đề'
+                if q['tp']<(3. if q['size']>=60 else 4.): them("câu thơ khó đọc: chữ gần bằng màu nền (tương phản dưới 3)" if q['loai']=='thơ' else f"chữ khó đọc: '{ten}'",t)
+                if q['size']>=34 and (x0<60 or x1>1000 or y0<250 or y1>1330): them(f"ra ngoài vùng an toàn: '{ten}'",t)
+            hang=sorted({(q['box'][1]//40,q['loai']) for q in v if q['loai']=='thơ'}); so=0; tr=-9
+            for y,_ in hang:
+                if y-tr>1: so+=1
+                tr=y
+            if so>3: them(f"thơ dài {so} dòng một lúc: tách thành hai cảnh",t)
+            for i,p in enumerate(v):
+                for q in v[i+1:]:
+                    if p['loai']==q['loai']=='thơ' or p['loai']==q['loai']=='phụ đề': continue
+                    A,B=p['box'],q['box']; w,h=min(A[2],B[2])-max(A[0],B[0]),min(A[3],B[3])-max(A[1],B[1])
+                    if w>14 and h>14: them(f"chữ đè chữ: '{p['txt']}' và '{q['txt']}'",t)
+        NK=None; s=float(np.median(sang)) if sang else 1.; bang.append((a,b,sorted(ANH_NK),s))
+        for n in ANH_NK: dung.setdefault(n,[]).append(k)
+        if s<.10 and b-a>1.2: them("cảnh gần như đen: ngoài nắng nhìn điện thoại không thấy gì",a+.01)
+        if b-a>9: them(f"một cảnh dài {b-a:.1f} giây: đổi khung hoặc thêm chuyển động",a+.01)
+        if not ANH_NK and b-a>2.5: them("cảnh không có ảnh, chỉ có nền và chữ",a+.01,0)
+    ANH_NK=None
+    print("CẢNH"); [print(f"  {a:5.1f}-{b:5.1f}  sáng {s:.2f}  {', '.join(n) or '-'}") for a,b,n,s in bang]
+    print("\nLỖI MÁY THẤY ĐƯỢC"); [print(f"  {a:5.1f}-{b:5.1f}s  {k}") for k,(a,b,_) in sorted(loi.items(),key=lambda z:z[1][0])] or print("  không có")
+    for n,ks in dung.items():
+        dot=1+sum(y-x>1 for x,y in zip(ks,ks[1:]))        # các cảnh liền nhau tính là một lần
+        if dot>2 and n!='bia': print(f"  ảnh '{n}' quay lại {dot} lần: người xem thấy lặp")
+    print("\nMáy không thấy được chữ đè mặt người, hình có đúng lời hay không, ảnh có chữ giả. Chụp `soi` ở giữa mỗi cảnh rồi tự nhìn theo references/tu-xem-lai.md")
 # ---------- chạy
 def chay(g):
     """g=globals() của canh.py. Cần: SH_ (danh sách cảnh), LOANG (giây loang mực ở chỗ chuyển), PHU ([(từ giây, tới giây)] có phụ đề).
@@ -274,6 +331,7 @@ def chay(g):
         if any(x<=t<y for x,y in PHU): capt(o,t,yc(t))
         return goc(o,t,het)
     if sys.argv[1]=='so': print(round(DUR*FPS)); return
+    if sys.argv[1]=='soat': return soat(SH_,frame,g)
     if sys.argv[1]=='soi':
         ims=[]
         for x in sys.argv[2].split(','):
