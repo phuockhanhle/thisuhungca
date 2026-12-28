@@ -1,0 +1,90 @@
+{
+  "binh": {
+    "hook": {
+      "start": 0.0,
+      "end": 7.235938,
+      "word_start": 0,
+      "word_end": 19,
+      "source": "ElevenLabs_2026-12-28T22_24_44_giong-ke-chuyen-hao-hung_ivc_s50_sim75_v4.mp3",
+      "asr_check": []
+    },
+    "binh": {
+      "start": 7.485938,
+      "end": 39.694938,
+      "word_start": 19,
+      "word_end": 113,
+      "source": "ElevenLabs_2026-12-28T22_25_07_giong-ke-chuyen-hao-hung_ivc_s50_sim75_v4.mp3",
+      "asr_check": [
+        [
+          "Ngô,",
+          "nô",
+          4.0
+        ],
+        [
+          "Cối",
+          "cuối",
+          5.16
+        ],
+        [
+          "xin",
+          "sinh",
+          6.42
+        ],
+        [
+          "Cối",
+          "cuối",
+          15.74
+        ],
+        [
+          "vợ",
+          "và",
+          19.58
+        ],
+        [
+          "Ngô.",
+          "nô.",
+          24.34
+        ],
+        [
+          "suy",
+          "xuy",
+          29.64
+        ],
+        [
+          "sách",
+          "sắp",
+          30.18
+        ],
+        [
+          "lược,",
+          "lượt",
+          30.44
+        ]
+      ]
+    },
+    "chot": {
+      "start": 39.944938,
+      "end": 64.134333,
+      "word_start": 113,
+      "word_end": 178,
+      "source": "ElevenLabs_2026-12-28T22_26_09_giong-ke-chuyen-hao-hung_ivc_s50_sim75_v4.mp3",
+      "asr_check": [
+        [
+          "Việt",
+          "việc",
+          9.26
+        ],
+        [
+          "Ngô.",
+          "nô.",
+          11.02
+        ],
+        [
+          "Ngô",
+          "nô",
+          15.5
+        ]
+      ]
+    }
+  }
+}
