@@ -1,6 +1,6 @@
 # Tập 5: Bên trái (chỗ trống trên cỗ xe)
 
-Mã BN11 trong [backlog](../BACKLOG.md). **Bản nháp, chờ duyệt lời.** Chưa thu tiếng. Cần 8 ảnh mới, prompt ở [prompt-anh.md](prompt-anh.md).
+Mã BN11 trong [backlog](../BACKLOG.md). **Đã dựng xong**, 94,7 giây, 28/12/2026. Lời dưới đây là lời đã thu. 8 ảnh mới nằm ở [../images](../images), prompt ở [prompt-anh.md](prompt-anh.md).
 
 **Ý chính:** Cỗ xe của Lê Lợi luôn chừa trống bên trái, chỗ danh dự, để chờ người tài. Người viết câu thơ về chỗ trống ấy là một người đã đến ngồi vào.
 
@@ -49,7 +49,7 @@ Mã BN11 trong [backlog](../BACKLOG.md). **Bản nháp, chờ duyệt lời.** C
 > Cũng bài cáo ấy, có bốn chữ, ai cũng thuộc: nếm mật nằm gai.
 > Tập tới: người nếm mật ngày xưa, là vua nước nào?
 
-Dài 246 tiếng, ước 90–93 giây kể cả chữ ký. Số giây thật lấy từ giọng đã thu. Nếu dài quá 95 giây, cắt câu "Về sau, nước Triệu bị vây…" trước.
+Dài 246 tiếng. Phim 94,7 giây kể cả chữ ký.
 
 ### Hai hook khác để thử
 
@@ -58,7 +58,7 @@ Dài 246 tiếng, ước 90–93 giây kể cả chữ ký. Số giây thật l�
 
 ## Bảng cảnh
 
-Ảnh **đậm** là ảnh mới. Còn lại có sẵn trong [../images](../images). Giây là ước lượng.
+Ảnh **đậm** vẽ riêng cho tập này. Giây là ước lượng lúc viết kịch bản; mốc thật nằm trong `tl.py` và `canh.py`.
 
 | Giây | Phần | Lời | Hình | Chữ trên màn hình | Ảnh |
 | --- | --- | --- | --- | --- | --- |
@@ -125,7 +125,9 @@ Hai câu xướng 1 và 2 là một cú máy liền, nên `sao-va-la` tính là 
 
 ## Lời kèm chỉ dẫn giọng (dán vào ElevenLabs)
 
-Đã hỏi giá: thơ 266 credit, bình khoảng 1000 credit (tính theo bản lời trước, 983), mỗi file 2 bản đọc. Flow thơ `o916bHFjqr1Qcp7f69XO` dùng được luôn. Flow bình `fikh1xDrB5TTRShgUNl0` đang chứa **lời cũ**, phải thu bằng lời dưới đây.
+ElevenLabs, flow `ri3Y65clMZpwR4pjkFEY`, hết 1.314 credit. Bản dùng trên phim: thơ `GfHyV8JLfMlndD0XiTji`, bình `opzvrraRWscvlMRMNyHC`. Bản còn lại: thơ `I8yH6gJnB1cegbTbJYPq`, bình `P0S2HCP45ae3cg5QjetP`.
+
+Lấy lại giọng để dựng lại: lưu hai bản dùng trên phim thành `audio/tho.mp3` và `audio/binh.mp3`. Đổi sang bản kia thì thay cả file mốc `.json`; cảnh tự khớp vì mọi mốc tính theo số thứ tự chữ.
 
 Thơ:
 
@@ -138,7 +140,7 @@ Tấm lòng cứu nước, vẫn đăm đăm muốn tiến về Đông,
 Cỗ xe cầu hiền, thường chăm chắm, còn dành phía tả.
 ```
 
-Bình (hook và phần bình chung một file; phần hook có 34 chữ, đặt `HOOK = 34` trong `tl.py`):
+Bình (hook và phần bình chung một file; phần hook có 34 chữ, `HOOK = 34` trong `tl.py`):
 
 ```
 [curious, quiet] Có một cỗ xe, luôn chừa trống một chỗ. Chờ ai? Nguyễn Trãi nhắc tới nó, khi kể lúc Lam Sơn còn yếu. Nghe nhé. Để ý xem, chỗ trống ấy, ở bên nào.

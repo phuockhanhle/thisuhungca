@@ -29,7 +29,7 @@ Thứ tự này chốt lại ngày 26/12/2026, sửa ngày 28/12/2026: tập 6 �
 | 2 | BN15 | 故 cho nên | Dựa vào đâu mà dám xưng đế: bốn cái tên là bằng chứng | **Đã dựng xong** · [thư mục](ep-02-evidence/kich-ban.md) |
 | 3 | BN06 | 赤子 xích tử | "Con đỏ" là đứa bé mới sinh; 20 năm vừa đủ để nó thành người lính | **Làm tiếp tập này** · [kịch bản](ep-03-newborn/kich-ban.md) và [prompt ảnh](ep-03-newborn/prompt-anh.md) đã viết, chờ duyệt lời |
 | 4 | BN09 | 竹 trúc | Câu chửi giặc Minh vốn dùng để chửi một hoàng đế Trung Hoa | Đủ nguồn chính, chưa viết kịch bản |
-| 5 | BN11 | 左 bên trái | Chỗ trống trên cỗ xe là để chờ ai | [Kịch bản](ep-05-left-seat/kich-ban.md) và [prompt ảnh](ep-05-left-seat/prompt-anh.md) đã viết, chờ duyệt lời |
+| 5 | BN11 | 左 bên trái | Chỗ trống trên cỗ xe là để chờ ai | **Đã dựng xong** · [thư mục](ep-05-left-seat/kich-ban.md) |
 | 6 | BN10 | 膽 mật | Người nếm mật năm xưa là vua Việt, và ông diệt nước Ngô. Xướng dài 10 câu | Đủ nguồn, dàn ý ở dưới, chưa viết kịch bản |
 | 7 | BN18 | 狡童 giảo đồng | Gọi hoàng đế nhà Minh là thằng nhãi | Cần tra thêm |
 | 8 | BN21 | 飲象 voi uống | Tập xướng: hình lớn nhất của cả bài | Chỉ cần nguyên văn |
@@ -166,7 +166,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Nguồn:** Sử ký, Việt vương Câu Tiễn thế gia, [trích ở từ điển thành ngữ Bộ Giáo dục Đài Loan](https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=198&webMd=2&la=1); [nằm gai không có trong Sử ký](https://read01.com/zh-hk/QAg0MkE.html); [nguyên văn bài cáo](https://zh.wikisource.org/wiki/平吳大誥).
 - **Còn tra:** đối chiếu lời thơ với sách in: các trang mạng in khác nhau vài chữ ("chốc đà" / "chốc đã").
 
-### BN11 · 左 · bên trái — tập 5
+### BN11 · 左 · bên trái — tập 5, đã dựng
 
 - **Câu:** 待賢之車，常汲汲以虛左。 *Đãi hiền chi xa, thường cấp cấp dĩ hư tả.*
 - **Hook:** Giữa lúc thua trận, có một cỗ xe luôn chừa trống một chỗ.
@@ -322,7 +322,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 
 ## Kho ảnh dùng chung
 
-[images/](images/) có 20 ảnh 1152×2048 kèm độ sâu, dùng ngay khi dựng.
+[images/](images/) có 28 ảnh 1152×2048 kèm độ sâu, dùng ngay khi dựng.
 
 | Ảnh | Cảnh |
 | --- | --- |
@@ -342,6 +342,13 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 | haokiet | Tướng trên ngựa giơ gươm |
 | ham-tu, bach-dang | Trận Hàm Tử; cọc Bạch Đằng |
 | ao-ngu, bi-bat | Áo ngự phủ lên; tướng bị trói |
+| co-xe-trong, ngoi-vao | Cỗ xe nhìn từ sau, chỗ bên trái trống; cùng khung, có người ngồi vào. Hai ảnh trùng khít, loang qua nhau được |
+| em-vua-cam-cuong | Quý tộc cầm cương, ông già áo vá ngồi bên trái, phố thành cổ |
+| ong-gac-cong | Ông già ngồi dưới cổng thành |
+| tiec-bo-do | Tiệc đông khách, chỗ chủ trống, xe đợi ngoài cửa |
+| lan-vang | Lán tre ban đêm, một người quay lưng giữa các chiếu trống. Ảnh tối, nâng sáng khi dựng |
+| sao-va-la | Trời gần sáng, vài ngôi sao, cây còn vài chiếc lá. Ảnh tối, nâng sáng khi dựng |
+| tui-mat | Túi mật treo trên giường củi gai (dùng cho tập 6). Ảnh tối, nâng sáng khi dựng |
 | thuyen-dem, khong-dam-len | Thuyền bị đục trong đêm; lính Minh đứng trước thuyền trống |
 
 ## Xong một tập khi
