@@ -5,7 +5,7 @@ Kịch bản và tư liệu cho các video về lịch sử và thần thoại V
 ## Nội dung
 
 - [Backlog kênh](BACKLOG.md) (ý tưởng xếp theo ưu tiên, lịch đề xuất, việc cần nghiên cứu)
-- [Bình Ngô đại cáo: mỗi tập một chữ](binh-ngo-dai-cao/BACKLOG.md) (backlog riêng cho cả bài cáo; tập 1 và 2 đã dựng, tập 3 có kịch bản và prompt ảnh)
+- [Bình Ngô đại cáo: mỗi tập một cách kể](binh-ngo-dai-cao/BACKLOG.md) (backlog riêng cho cả bài cáo, sáu dạng tập; tập 1–5 đã xong, tập 6 chờ thu giọng)
 - [Lĩnh Nam chích quái: 22 kịch bản video](linh-nam-chich-quai/22-kich-ban.md) (dàn ý, phần sử liệu chưa kiểm chứng)
 - [Lĩnh Nam chích quái: 22 kịch bản TikTok](linh-nam-chich-quai/22-kich-ban-tiktok.md) (lời dẫn, chữ trên màn hình và hình cho từng cảnh)
 
