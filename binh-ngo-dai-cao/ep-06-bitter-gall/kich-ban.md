@@ -41,7 +41,8 @@ Mã BN10 · 膽 (mật) trong [backlog](../BACKLOG.md). **Đã dựng xong bản
 
 ### Móc tập 7
 
-> Trong bài cáo ấy, Nguyễn Trãi còn dùng hai chữ, để gọi thẳng hoàng đế nhà Minh. Đó là hai chữ gì?
+> Vua Việt xưa, nếm mật để nhớ. Còn Lê Lợi, có lúc, hết sạch lương.
+> Tập tới: ông cho quân ăn gì?
 
 ## Bảng cảnh (mốc giây sẽ tính lại theo bản thu)
 
@@ -60,7 +61,7 @@ Mã BN10 · 膽 (mật) trong [backlog](../BACKLOG.md). **Đã dựng xong bản
 | Bình 5 | 21 năm sau | Trở lại Câu Tiễn, người đứng trước núi | **cau-tien**, khung gần | 473 TCN |
 | Bình 6 | Nguyễn Trãi mượn chuyện | Ngòi bút trên giấy tại Lam Sơn | trai | |
 | Chốt | Nước Việt ấy không phải Đại Việt. Vua Việt diệt Ngô. Bình Ngô đại cáo | Cổng thành và cờ hạ, từ vật thể tới toàn cảnh; tên bài nổi lên ở vùng trời | **ngo-mat-nuoc** | VIỆT → NGÔ · BÌNH NGÔ ĐẠI CÁO |
-| Móc | Hai chữ gọi vua Minh | Ngòi bút dừng trên trang giấy, cắt sang đen | trai | Tập 7 · ? |
+| Móc | Hết sạch lương, ông cho quân ăn gì? | Áp sát bát cơm, đèn tắt, cắt sang đen | com-nguoi, khung gần | Tập 7 · Hết lương |
 
 Ảnh chung lấy từ `../images`. Ảnh in đậm đặt mới, phỏng dựng, không phải chân dung/tư liệu khảo cổ. Không dùng lật ngang. Chữ do code ghép. Tập này không miêu tả việc Câu Tiễn thật sự ngủ trên củi gai: Sử ký chỉ chép nếm mật, còn thành ngữ ghép hai việc vào về sau. Cảnh túi mật và củi gai ở hook/xướng là hình tượng của câu thơ.
 
