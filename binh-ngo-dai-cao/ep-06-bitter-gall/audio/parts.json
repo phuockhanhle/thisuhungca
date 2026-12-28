@@ -86,5 +86,40 @@
         ]
       ]
     }
+  },
+  "tho": {
+    "start": 0,
+    "end": 36.65,
+    "source": "bndc-3.mp3",
+    "source_end": 36.65,
+    "source_duration": 41.482438,
+    "alignment": "ASR tách cụm + khoảng im lặng; mốc chữ ước lượng tại các từ không chắc",
+    "asr_check": [
+      [
+        "dấy",
+        "ghế / bỏ sót",
+        2.18
+      ],
+      [
+        "trời",
+        "hai ASR bỏ sót; cần nghe lại",
+        15.56
+      ],
+      [
+        "sách lược thao",
+        "ASR có thể nghe thêm “đã”",
+        22.27
+      ],
+      [
+        "chốc đà",
+        "ASR nhận chốc đã",
+        14.34
+      ],
+      [
+        "đồ hồi",
+        "đã kết thúc trước câu tiếp theo",
+        36.22
+      ]
+    ]
   }
 }

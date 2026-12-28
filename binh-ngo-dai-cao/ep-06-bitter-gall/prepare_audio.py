@@ -79,9 +79,11 @@ def main():
     p=argparse.ArgumentParser(__doc__)
     p.add_argument("--hook",type=Path);p.add_argument("--binh",type=Path);p.add_argument("--chot",type=Path);p.add_argument("--tho",type=Path)
     p.add_argument("--model",default="small");p.add_argument("--asr-dir",type=Path)
+    p.add_argument("--reuse-tho-timing",action="store_true",help="Khôi phục WAV xướng từ nguồn trùng tên/thời lượng và mốc đã soát trong audio/tho.json, parts.json")
     args=p.parse_args(); AUDIO.mkdir(exist_ok=True)
     from faster_whisper import WhisperModel
-    model=None if args.asr_dir and all((args.asr_dir/(f.stem+".json")).exists() for f in [x for x in [args.hook,args.binh,args.chot,args.tho] if x]) else WhisperModel(args.model,device="cpu",compute_type="int8",cpu_threads=5)
+    need_asr=[x for x in [args.hook,args.binh,args.chot,None if args.reuse_tho_timing else args.tho] if x]
+    model=None if not need_asr or (args.asr_dir and all((args.asr_dir/(f.stem+".json")).exists() for f in need_asr)) else WhisperModel(args.model,device="cpu",compute_type="int8",cpu_threads=5)
     sc=script(); parts_path=AUDIO/"parts.json"
     parts=json.loads(parts_path.read_text()) if parts_path.exists() else {}
     if any([args.hook,args.binh,args.chot]):
@@ -94,7 +96,18 @@ def main():
             parts["binh"][name]=dict(start=round(sec,6),end=round((offset+len(samples))/SR,6),word_start=begin,word_end=len(allwords),source=path.name,asr_check=review)
             merged += [samples,np.zeros(int(.25*SR),np.float32)];offset+=len(samples)+int(.25*SR)
         save_wave(AUDIO/"binh.wav",np.concatenate(merged)); (AUDIO/"binh.json").write_text(json.dumps(allwords,ensure_ascii=False,indent=2)+"\n")
-    if args.tho:
+    if args.reuse_tho_timing:
+        assert args.tho, "Cần --tho tệp nguồn"
+        rec=parts["tho"]; raw=json.loads((AUDIO/"tho.json").read_text())
+        assert rec["source"]==args.tho.name and " ".join(w["text"] for w in raw)==sc["Xướng"], "Sai nguồn hoặc kịch bản"
+        samples=decode(args.tho)
+        duration=len(samples)/SR
+        assert abs(duration-rec.get("source_duration",rec["end"]))<.06, "Nguồn khác thời lượng"
+        end=rec.get("source_end",rec["end"])
+        assert raw[-1]["end"]<=end<=duration+.001
+        save_wave(AUDIO/"tho.wav",samples[:round(end*SR)])
+        print(f"Khôi phục xướng {end:.3f}s từ {args.tho.name}; giữ nguyên mốc đã soát.")
+    elif args.tho:
         raw,review=align(args.tho,sc["Xướng"],model,args.asr_dir)
         samples=decode(args.tho); save_wave(AUDIO/"tho.wav",samples)
         (AUDIO/"tho.json").write_text(json.dumps(raw,ensure_ascii=False,indent=2)+"\n")

@@ -30,7 +30,7 @@ Thứ tự này chốt lại ngày 26/12/2026, sửa ngày 28/12/2026: tập 6 �
 | 3 | BN06 | 赤子 xích tử | "Con đỏ" là đứa bé mới sinh; 20 năm vừa đủ để nó thành người lính | **Làm tiếp tập này** · [kịch bản](ep-03-newborn/kich-ban.md) và [prompt ảnh](ep-03-newborn/prompt-anh.md) đã viết, chờ duyệt lời |
 | 4 | BN09 | 竹 trúc | Câu chửi giặc Minh vốn dùng để chửi một hoàng đế Trung Hoa | Đủ nguồn chính, chưa viết kịch bản |
 | 5 | BN11 | 左 bên trái | Chỗ trống trên cỗ xe là để chờ ai | **Đã dựng xong** · [thư mục](ep-05-left-seat/kich-ban.md) |
-| 6 | BN10 | 膽 mật | Người nếm mật năm xưa là vua Việt, và ông diệt nước Ngô. Xướng dài 10 câu | Đã dựng nháp lời bình và soát hình; [kịch bản](ep-06-bitter-gall/kich-ban.md), [tiến độ dựng](ep-06-bitter-gall/dung-phim.md). Chờ bản xướng đúng 10 câu |
+| 6 | BN10 | 膽 mật | Người nếm mật năm xưa là vua Việt, và ông diệt nước Ngô. Xướng dài 10 câu | **Đã dựng xong bản 1 (106 giây), chờ duyệt giọng** · [kịch bản](ep-06-bitter-gall/kich-ban.md), [ghi chú dựng](ep-06-bitter-gall/dung-phim.md) |
 | 7 | BN18 | 狡童 giảo đồng | Gọi hoàng đế nhà Minh là thằng nhãi | Cần tra thêm |
 | 8 | BN21 | 飲象 voi uống | Tập xướng: hình lớn nhất của cả bài | Chỉ cần nguyên văn |
 | 9 | BN23 | 不殺 bất sát | Vì sao giặc được cấp 500 thuyền mà vẫn run | Đủ nguồn chính |

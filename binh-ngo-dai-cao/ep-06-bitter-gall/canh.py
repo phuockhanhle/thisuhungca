@@ -115,7 +115,7 @@ def b7(t):
     return o
 def b8(t):
     o=move("trai",t,B_NT,CH,1.02,1.20,(.48,.68),(13,6),True,mist=.04)
-    nt(o,"Lê Lợi",320,110,t,cue("Lê Lợi",B_NT),VANG)
+    nt(o,"Lam Sơn",320,110,t,cue("Lê Lợi",B_NT),VANG)
     return o
 
 def c0(t):

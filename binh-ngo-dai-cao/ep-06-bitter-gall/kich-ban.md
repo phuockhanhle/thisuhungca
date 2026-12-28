@@ -1,6 +1,6 @@
 # Tập 6: Nếm mật nằm gai
 
-Mã BN10 · 膽 (mật) trong [backlog](../BACKLOG.md). **Đã dựng nháp phần lời bình (18 giây), soát hình toàn tập; chờ bản thu xướng đúng 10 câu.** Xem [tiến độ dựng](dung-phim.md).
+Mã BN10 · 膽 (mật) trong [backlog](../BACKLOG.md). **Đã dựng xong bản 1 (105,91 giây, 1080×1920), chờ duyệt giọng và bản dịch.** Xem [tiến độ dựng](dung-phim.md).
 
 **Ý chính:** Người nếm mật trong điển tích là vua nước Việt cổ. Ông thắng nước Ngô sau nhiều năm. Liên tưởng tới tên bài *Bình Ngô đại cáo* không phải bằng chứng về dụng ý đặt tên của Nguyễn Trãi.
 
