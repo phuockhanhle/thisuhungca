@@ -1,6 +1,6 @@
 # Tập 5: Bên trái (chỗ trống trên cỗ xe)
 
-Mã BN11 trong [backlog](../BACKLOG.md). **Đã dựng xong**, 94,7 giây, 28/12/2026. Lời dưới đây là lời đã thu. 8 ảnh mới nằm ở [../images](../images), prompt ở [prompt-anh.md](prompt-anh.md).
+Mã BN11 trong [backlog](../BACKLOG.md). **Đã dựng xong**, 96,5 giây, 28/12/2026. Phần xướng dùng giọng từ video đọc của kênh. Lời dưới đây là lời đã thu. 8 ảnh mới nằm ở [../images](../images), prompt ở [prompt-anh.md](prompt-anh.md).
 
 **Ý chính:** Cỗ xe của Lê Lợi luôn chừa trống bên trái, chỗ danh dự, để chờ người tài. Người viết câu thơ về chỗ trống ấy là một người đã đến ngồi vào.
 
@@ -18,6 +18,7 @@ Mã BN11 trong [backlog](../BACKLOG.md). **Đã dựng xong**, 94,7 giây, 28/12
 
 ### Xướng thơ (giọng của kênh, bản dịch Ngô Tất Tố)
 
+> Lại ngặt vì:
 > Tuấn kiệt như sao buổi sớm,
 > Nhân tài như lá mùa thu,
 > Việc bôn tẩu thiếu kẻ đỡ đần,
@@ -49,7 +50,7 @@ Mã BN11 trong [backlog](../BACKLOG.md). **Đã dựng xong**, 94,7 giây, 28/12
 > Cũng bài cáo ấy, có bốn chữ, ai cũng thuộc: nếm mật nằm gai.
 > Tập tới: người nếm mật ngày xưa, là vua nước nào?
 
-Dài 246 tiếng. Phim 94,7 giây kể cả chữ ký.
+Dài 246 tiếng. Phim 96,5 giây kể cả chữ ký.
 
 ### Hai hook khác để thử
 
@@ -125,11 +126,15 @@ Hai câu xướng 1 và 2 là một cú máy liền, nên `sao-va-la` tính là 
 
 ## Lời kèm chỉ dẫn giọng (dán vào ElevenLabs)
 
-ElevenLabs, flow `ri3Y65clMZpwR4pjkFEY`, hết 1.314 credit. Bản dùng trên phim: thơ `GfHyV8JLfMlndD0XiTji`, bình `opzvrraRWscvlMRMNyHC`. Bản còn lại: thơ `I8yH6gJnB1cegbTbJYPq`, bình `P0S2HCP45ae3cg5QjetP`.
+**Giọng thơ trên phim:** file người dùng đưa, `bndc-4.mp3`, cắt từ video đọc thơ (23,5 giây; phim bỏ 0,68 giây đầu vì còn dính đuôi câu trước). Muốn dựng lại thì chép file đó thành `audio/tho.mp3`. File không nằm trong repo.
 
-Lấy lại giọng để dựng lại: lưu hai bản dùng trên phim thành `audio/tho.mp3` và `audio/binh.mp3`. Đổi sang bản kia thì thay cả file mốc `.json`; cảnh tự khớp vì mọi mốc tính theo số thứ tự chữ.
+- 🔎 Ở câu cuối, giọng đọc nghe là "**vẫn** chăm chắm", các trang đăng bản Ngô Tất Tố đều in "**thường** chăm chắm". Chữ trên màn hình để theo bản in.
 
-Thơ:
+**Giọng bình trên phim:** ElevenLabs, flow `ri3Y65clMZpwR4pjkFEY`, bản `opzvrraRWscvlMRMNyHC`, lưu thành `audio/binh.mp3`. Bản còn lại: `P0S2HCP45ae3cg5QjetP`.
+
+Giọng thơ ElevenLabs đã thu nhưng không dùng: `GfHyV8JLfMlndD0XiTji`, `I8yH6gJnB1cegbTbJYPq`.
+
+Thơ (bản ElevenLabs, không dùng trên phim):
 
 ```
 [deep voice, slow, lonely, restrained longing] Tuấn kiệt, như sao buổi sớm,

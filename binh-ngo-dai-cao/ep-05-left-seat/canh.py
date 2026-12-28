@@ -42,7 +42,7 @@ def c1(t):
     text(o, 'Bình Ngô đại cáo  ·  1428', CX, 290, SC, 52, VANG, sm(G(11) - .1, G(11) + .3, t), **D); hien(o, 'Lam Sơn còn yếu', 370, 104, KEM, t, G(19)); return cap(o)
 # lời mời, sao, lá: một cú máy liền, từ trời sao hạ xuống cây trụi lá
 def sao_la(t):
-    a, b = G(23) - .2, Tw[12][1]; p = sm(a + 2, b, t); o, d = cam('sao-va-la', t, 1.34 - .20 * p, (.52, .06 + .62 * p), .03, (-8 * (t - a) / 3, 0), src=troi_sao(t, 1 - .55 * sm(Tw[5][1], Tw[11][1], t))); return fog(o, d, t, .35, KHOI, v=40)
+    a, b = G(23) - .2, Tw[DONG[2][0][0]][1]; p = sm(a + 2, b, t); o, d = cam('sao-va-la', t, 1.34 - .20 * p, (.52, .06 + .62 * p), .03, (-8 * (t - a) / 3, 0), src=troi_sao(t, 1 - .55 * sm(Tw[DONG[0][-1][-1]][1], T0[2], t))); return fog(o, d, t, .35, KHOI, v=40)
 def c2(t):
     o = sao_la(t); hien(o, 'Bên nào?', 400, 150, VANG, t, G(31)); return cap(o)
 
@@ -63,7 +63,7 @@ def x3(t):
 def x4(t):
     u = t - T0[4]; o, d = cam('nuisong', t, 1.10 + .035 * u, (.6, .62), .05 * u, (0, 22 * (u - 1.5))); o = fog(o, d, t, .8, v=60, far=.7); o = band(o, 470, 270, .62, (236, 220, 190)); lines(o, t, tr(4), 330, 104, MUC, T0[4], T1[4] + .1, dim=.42, **L); return o
 def x5(t):
-    u = t - T0[5]; o, d = cam('co-xe-trong', t, 1.16 - .025 * u, (.47, .56), -.02 * u, (10 * (u - 2), 0)); o = fog(o, d, t, .6, v=70); o = la(o, t, 12, t0=T0[5]); lines(o, t, tr(5), 330, 112, MUC, T0[5], T1[5] + .1, dim=.42, **SANGT); return shift(o, shake(t, Tw[47][1], 9))
+    u = t - T0[5]; o, d = cam('co-xe-trong', t, 1.16 - .025 * u, (.47, .56), -.02 * u, (10 * (u - 2), 0)); o = fog(o, d, t, .6, v=70); o = la(o, t, 12, t0=T0[5]); lines(o, t, tr(5), 330, 112, MUC, T0[5], T1[5] + .1, dim=.42, **SANGT); return shift(o, shake(t, Tw[-1][1], 9))
 
 # ---------- giải: chữ 左
 def g0(t):

@@ -4,7 +4,7 @@ from moc import *
 
 BAI = dict(ten='Bình Ngô đại cáo', tac_gia='Nguyễn Trãi', dich='Bản dịch Ngô Tất Tố')
 THO = """
-Tuấn kiệt|như sao buổi sớm,
+Lại ngặt vì:|Tuấn kiệt|như sao buổi sớm,
 Nhân tài|như lá mùa thu,
 Việc bôn tẩu|thiếu kẻ đỡ đần,
 Nơi duy ác|hiếm người bàn bạc,
@@ -17,7 +17,7 @@ T = doc("audio/tho.json"); B = doc("audio/binh.json")
 HOOK = 34                          # số chữ của phần hook trong file bình
 
 SB1 = tach(B[:HOOK], .05)
-ST = tach(T, sau(SB1) + .6, toi_da=.8)
+ST = tach(T, sau(SB1) + .6, toi_da=1.1)      # giữ nguyên nhịp nghỉ của người đọc
 # phần bình chia khúc: (từ chữ, tới chữ, khoảng lặng trước khúc)
 KHUC = [(34, 50, .95), (50, 80, .45), (80, 100, .45), (100, 111, .55), (111, 125, .45), (125, 147, .55), (147, 158, .55), (158, 169, .85), (169, 173, .3), (173, 187, 1.4), (187, 198, .35)]
 SB2 = []; _f = sau(ST)

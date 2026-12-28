@@ -2,8 +2,8 @@
 from tieng import *
 from tl import G
 
-MO = ST[0][2]; X = [Tw[d[0][0]][1] for d in DONG]; TA = Tw[47][1]; CH = G(158); NG = G(170); MOC = G(173)
-v = giong(seg("audio/tho.mp3", ST), seg("audio/binh.mp3", SB, 7.2))
+MO = ST[0][2]; X = [Tw[d[0][0]][1] for d in DONG]; TA = Tw[-1][1]; CH = G(158); NG = G(170); MOC = G(173)
+v = giong(seg("audio/tho.mp3", ST, 2.4), seg("audio/binh.mp3", SB, 7.2))
 mus(0, MO + .8, 0, .46, .002, 1.6)                                          # hook
 mus(19.9, 28.95, MO - .9, .40, 1.0, 1.0); mus(28.92, 38.9, MO + 8.1, .46, .01, 1.6)   # thơ
 mus(38, 46, TA - 1.6, .42, .8, 2.5)
