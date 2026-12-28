@@ -6,7 +6,7 @@
 
 ## Cài
 
-Chép ba thư mục `video-poem-3d`, `graphics-3d` và `shared` vào `.agents/skills/` của bản OpenMontage trên máy, giữ nguyên tên vì chúng gọi nhau bằng đường dẫn tương đối. Trong yêu cầu, bảo agent đọc `.agents/skills/video-poem-3d/SKILL.md` trước khi viết đề xuất.
+Dùng [bridge OpenMontage](../../../../integrations/openmontage/README.md) ở gốc repo: `python3 integrations/openmontage/bridge.py setup --install`. Bridge ghim đúng commit, giữ checkout riêng và liên kết cả 7 thư mục skill vào `.agents/skills/`. Dùng `setup --archive --install` nếu Git lỗi mà HTTPS vẫn tải được. Với video bình thơ, đọc `video-poem-commentary/SKILL.md` và giữ engine của kênh; với video chỉ xướng thơ, đọc `video-poem-3d/SKILL.md`.
 
 ## Những thứ phải khoá ngay ở đề xuất
 

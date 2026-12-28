@@ -8,3 +8,12 @@ __pycache__/
 .claude/skills/video-poem-commentary/template/out/
 node_modules/
 .hyperframes/
+
+# Credentials and unapproved OpenMontage voice candidates
+.env
+.env.*
+!.env.example
+**/audio/candidates/
+**/audio/tho.mp3
+**/audio/binh.mp3
+**/audio/ket.mp3

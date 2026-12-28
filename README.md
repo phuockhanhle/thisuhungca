@@ -33,6 +33,10 @@ Giọng, âm thanh, vùng an toàn, logo, cài đặt: [shared](.claude/skills/s
 
 Gắn logo kênh lên clip bất kỳ: `python3 .claude/skills/shared/scripts/cong_cu.py logo CLIP.mp4 RA.mp4`
 
+## OpenMontage
+
+[Bridge OpenMontage](integrations/openmontage/README.md): cài bản ghim riêng ngoài repo, liên kết các skill, dùng pipeline cinematic với HyperFrames/atelier và nhập timestamp ElevenLabs về đúng định dạng giọng của kênh. Không lưu API key, MP3 hay code OpenMontage trong repo.
+
 ## Bản mẫu cũ
 
 [Đề vách núi Truyền Đăng](examples/truyen-dang/README.md): bản nháp 1 viết riêng cho một bài, kèm danh sách điểm cần sửa. Làm phim mới thì dùng `graphics-3d`.
