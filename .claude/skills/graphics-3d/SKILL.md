@@ -87,6 +87,8 @@ Người phải *hành động* (đi, rút gươm, ngựa phi) thì không kiể
 - **Kéo nét** (`net` và `mo`) hợp với ảnh có người gần và cảnh xa kể thêm chuyện. Kết thúc ở chỗ câu thơ nói tới.
 - **Núi của `dia-hinh` khô hơn núi vẽ tay.** Cần chất tranh mực thì dùng ảnh ChatGPT.
 - `rung` và `loe` chỉ ở một hai cú trống lớn.
+- **Cảnh đêm có lửa, trăng:** dùng `den_khoi` thay cho `den_sang`. Ánh sáng bám theo mặt người và vách núi, đẹp hơn hẳn.
+- **Hình ảnh riêng của tập** (con ngựa, thanh gươm, con thuyền): `hat_khoi`. **Bị vây, hành quân đêm:** `duoc`. **Nước mắt, mưa, sông:** chuyển cảnh `GiotNuoc`.
 
 Kỹ thuật bên trong, cách thêm kiểu cảnh mới và lỗi đã gặp: [references/ky-thuat.md](references/ky-thuat.md). Rút từ repo nào, giấy phép, luật khi rút thêm: [references/nguon-repo.md](references/nguon-repo.md).
 

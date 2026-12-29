@@ -4,6 +4,7 @@ import * as THREE from "./three.module.js";
 import K from "./data.js";
 import {canhDiaHinh} from "./dia-hinh.js";
 import {luaKhoi,thuRoi,tiaSet} from "./hieu-ung.js";
+import {maDen,denKhoi,doanDuoc,hatKhoi} from "./khoi.js";
 const W=1080,H=1920,V2=THREE.Vector2,V3=THREE.Vector3,C3=THREE.Color,RAD=Math.PI/180;
 const R=new THREE.WebGLRenderer({canvas:document.getElementById("c"),preserveDrawingBuffer:true,antialias:false});
 R.setSize(W,H,false);R.outputColorSpace=THREE.LinearSRGBColorSpace;R.autoClear=false;R.setClearColor(0,1);
@@ -41,21 +42,24 @@ const B3={THREE,V3,R,G,U,SN,M,mau,track,cl,ss,mix,tai:(...a)=>tai(...a),rung,W,H
 // ================= CẢNH "lop": một ảnh phẳng tách lớp, máy quay đi thật giữa các lớp
 function canhLop(c){
  const zg=c.gan||3,zx=c.xa||13,tan=Math.tan((c.goc||52)*RAD/2),cam=new THREE.PerspectiveCamera(c.goc||52,W/H,.05,300),S=new THREE.Scene();cam.rotation.order="YXZ";const lop=[];
- const u0={...G,...U({cS:mau(c.mau_suong||M.suong),suong:c.suong??.35,vai:c.vai??1,den:den3(c.den_sang),cD:mau(M.sang),toi:c.toi||0,net:.5,mo:0})},them=[];
+ const u0={...G,...U({cS:mau(c.mau_suong||M.suong),suong:c.suong??.35,vai:c.vai??1,den:den3(c.den_sang),cD:mau(M.sang),toi:c.toi||0,net:.5,mo:0})},them=[],DK=c.den_khoi||c.nen_toi!==undefined?denKhoi(c.den_khoi,B3,c.nen_toi):null;if(DK)Object.assign(u0,DK.u);
  return{cam,async tai(){const n=c.so_lop,sau=await tai(c.anh+"_sau.png",0);const g=new THREE.PlaneGeometry(1,1,96,170);
    for(let i=0;i<n;i++){const map=await tai(`${c.anh}_${i}.${i?"png":"jpg"}`,1,1);const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{...u0,map:{value:map},sau:{value:sau}},transparent:i>0,depthTest:false,depthWrite:false,
 vertexShader:`varying vec2 q;varying float d;uniform sampler2D sau;void main(){q=(uv-.5)*1.5+.5;vec2 s=abs(mod(q+1.,2.)-1.);s=vec2(s.x,s.y);s=mix(vec2(.012),vec2(.988),s);
  d=texture2D(sau,vec2((s.x+${i}.)/${n}.,s.y)).r;float Z=1./mix(1./${zx.toFixed(3)},1./${zg.toFixed(3)},d);vec2 p=(q-.5)*2.*vec2(${(tan*9/16).toFixed(6)},${tan.toFixed(6)})*Z;gl_Position=projectionMatrix*viewMatrix*vec4(p,-Z,1.);}`,
-fragmentShader:`varying vec2 q;varying float d;uniform sampler2D map;uniform vec3 cS,cD;uniform float suong,vai,toi,net,mo;uniform vec4 den[4];${SN}
+fragmentShader:`varying vec2 q;varying float d;uniform sampler2D map;uniform vec3 cS,cD;uniform float suong,vai,toi,net,mo;uniform vec4 den[4];${DK?maDen.khai:""}${SN}
 vec4 moNet(vec2 p,float r){vec4 s=texture2D(map,p,r*1.2)*.0001;float w=.0001;for(int i=0;i<16;i++){float a=float(i)*2.39996,k=sqrt((float(i)+.5)/16.)*r*.0075;vec4 c=texture2D(map,p+vec2(cos(a),sin(a)*.5625)*k,r*1.1);s+=c;w+=1.;}return s/w;}
 void main(){vec2 p=q;vec3 b=texture2D(map,p,3.2).rgb;float m=smoothstep(.13,.26,b.r-max(b.g,b.b))*smoothstep(.62,.45,b.g)*vai; // vải đỏ: gợn
  float ph=p.x*24.+p.y*14.-t*4.6;p+=vec2(sin(ph)*.0030+sin(ph*1.7+1.)*.0014,sin(ph*.9+.6)*.0036)*m;
  vec4 a=mo>.01?moNet(p,mo*max(abs(d-net)-.12,0.)*2.2):texture2D(map,p);vec3 c=a.rgb*(1.-toi*.6);
  for(int i=0;i<4;i++){vec2 v=(vec2(q.x,1.-q.y)-den[i].xy)*vec2(.5625,1.);float n=.86+.14*sin(t*9.+float(i)*2.)*sin(t*13.7+float(i));c+=(c*1.6+.05)*cD*exp(-dot(v,v)/(den[i].z*den[i].z))*den[i].w*n;}
- float f=n4(vec2(q.x*.42-t*.010*(1.+d),q.y*.60+d*.7)).r*.65+n4(vec2(q.x*1.1+t*.014,q.y*1.7-d)).g*.35;f=smoothstep(.36,.74,f)*suong*(1.15-d)*smoothstep(1.05,.55,q.y);
- c=mix(c,cS*(1.-toi*.55),clamp(f,0.,.92));gl_FragColor=vec4(c,a.a);}`}));m.frustumCulled=false;m.renderOrder=i;S.add(m);lop.push(m)}
-   for(const loai of["khoi","lua"])for(const q of c[loai]||[]){const d=q.sau??.7,Z=1/mix(1/zx,1/zg,d),m=luaKhoi(loai,{...(loai==="lua"?{mau:"#D9691F",mau_sang:"#F6CF86",dam:.95}:{}),...q},B3,q.x*9+q.y*5),h=q.co*2*tan*Z;m.position.set((q.x-.5)*2*tan*9/16*Z,(.5-q.y)*2*tan*Z,-Z);m.scale.set(h*(q.rong||.8),h,1);m.material.depthTest=false;m.renderOrder=q.sau_lop!==undefined?q.sau_lop+.5:n+d;S.add(m)}},
- ve(t,rt){u0.mo.value=c.mo||0;u0.net.value=Array.isArray(c.net)?track(c.net,t-c.tu)[0]:c.net??c.tieu??.6;const u=t-c.tu,[x,y,z,ng=0,le=0]=track(c.may,u),zc=1/mix(1/zx,1/zg,c.tieu??.6),s=rung(t);
+ ${DK?maDen.than:""}float f=n4(vec2(q.x*.42-t*.010*(1.+d),q.y*.60+d*.7)).r*.65+n4(vec2(q.x*1.1+t*.014,q.y*1.7-d)).g*.35;f=smoothstep(.36,.74,f)*suong*(1.15-d)*smoothstep(1.05,.55,q.y);
+ c=mix(c,cS*(1.-toi*.55)${DK?"*mix(.30,1.,min(dn.x,1.))":""},clamp(f,0.,.92));gl_FragColor=vec4(c,a.a);}`}));m.frustumCulled=false;m.renderOrder=i;S.add(m);lop.push(m)}
+   for(const loai of["khoi","lua"])for(const q of c[loai]||[]){const d=q.sau??.7,Z=1/mix(1/zx,1/zg,d),m=luaKhoi(loai,{...(loai==="lua"?{mau:"#D9691F",mau_sang:"#F6CF86",dam:.95}:{}),...q},B3,q.x*9+q.y*5),h=q.co*2*tan*Z;m.position.set((q.x-.5)*2*tan*9/16*Z,(.5-q.y)*2*tan*Z,-Z);m.scale.set(h*(q.rong||.8),h,1);m.material.depthTest=false;m.renderOrder=q.sau_lop!==undefined?q.sau_lop+.5:n+d;S.add(m)}
+   if(DK)u0.kh.value=await tai(c.anh+"_khoi.png",0);
+   if(c.duoc){const im=await anh(c.anh+"_khoi.png"),v=document.createElement("canvas");v.width=im.width;v.height=im.height;const x=v.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0);const dd=x.getImageData(0,0,v.width,v.height).data,st=(a,b)=>dd[((cl(b)*(v.height-1)|0)*v.width+(cl(a)*(v.width-1)|0))*4+2]/255,gn=(a,b,d)=>{const Z=1/mix(1/zx,1/zg,d);return[(a-.5)*2*tan*9/16*Z,(.5-b)*2*tan*Z,-Z]};
+    for(const q of c.duoc){const o=doanDuoc(q,B3,st,gn);o.p.renderOrder=n+2;S.add(o.p);them.push(o)}}},
+ ve(t,rt){if(DK)DK.dat(t);for(const o of them)o.dat(t);u0.mo.value=Array.isArray(c.mo)?track(c.mo,t-c.tu)[0]:c.mo||0;u0.net.value=Array.isArray(c.net)?track(c.net,t-c.tu)[0]:c.net??c.tieu??.6;const u=t-c.tu,[x,y,z,ng=0,le=0]=track(c.may,u),zc=1/mix(1/zx,1/zg,c.tieu??.6),s=rung(t);
   cam.position.set(x+Math.sin(t*.7)*.012,y+Math.sin(t*.9+1)*.009,-z);cam.rotation.set(le*RAD-Math.atan2(y,zc-z)*(c.bam??1)+s*.006,-ng*RAD+Math.atan2(x,zc-z)*(c.bam??1),Math.sin(t*.4)*.004+s*.004);cam.updateMatrixWorld();
   R.setRenderTarget(rt);R.clear();R.render(S,cam)}}}
 
@@ -191,7 +195,7 @@ void main(){vec3 c=texture2D(a,vu).rgb;c+=(texture2D(g1,vu).rgb*.42+texture2D(g2
  c*=1.-giay+2.*giay*(n4(vu*vec2(1.7,3.1)).b*.5+n4(vu*vec2(7.3,12.7)+.3).g*.5);c+=(h(vu*vec2(1080.,1920.)+floor(t*24.)*7.13)-.5)*.030;gl_FragColor=vec4(c*toi,1.);}`);
 
 const KIEU={lop:canhLop,bay:canhBay,khac:canhKhac,"dia-hinh":c=>canhDiaHinh(c,B3)},CHUYEN={mo:0,muc:1,vang:2};
-const DS=K.canh.map(c=>({c,may:KIEU[c.kieu](c)})),HAT=(K.hat||[]).map(lopHat);
+const DS=K.canh.map(c=>({c,may:KIEU[c.kieu](c)})),HAT=[...(K.hat||[]).map(lopHat),...(K.hat_khoi||[]).map(q=>{const h=hatKhoi(q,B3);return{tai:h.tai,ve:(t,rt)=>h.ve(t,rt,fsCam)}})];
 let cuoi=0,xong=false;
 function ve(t){cuoi=t;if(!xong)return;t=cl(t,0,K.thoi_luong-1e-3);G.t.value=t;
  let i=0;while(i<DS.length-1&&t>=DS[i+1].c.tu)i++;let A=DS[i],B=null,k=0,kieu=0;
