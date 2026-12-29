@@ -52,7 +52,7 @@ Nguyễn Trãi không viết cả bài bằng một giọng: lúc lập luận, 
 | Tập | Mã | Dạng | Tên tập | Điều người xem mang về | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
 | 6 | BN10 | Chữ | Nếm mật nằm gai | Người nếm mật năm xưa là vua Việt, và ông diệt nước Ngô | **Đã dựng bản 2 (3D)**, chờ duyệt · [thư mục](ep-06-bitter-gall/kich-ban.md) |
-| 7 | BN29 | Người | Con ngựa của Lê Lợi | Hết lương hai tháng, ông giết cả ngựa mình cưỡi | **Đang làm.** Lời đã duyệt, chờ ảnh và giọng · [thư mục](ep-07-horse/kich-ban.md) |
+| 7 | BN29 | Người | Con ngựa của Lê Lợi | Hết lương hai tháng, ông giết cả ngựa mình cưỡi | **Đang làm.** Đủ ảnh, đã dựng nháp, chờ giọng · [thư mục](ep-07-horse/kich-ban.md) |
 | 8 | BN30 | Trận | Tốt Động: chờ tiếng pháo | Dùng chính ám hiệu của giặc để đánh giặc | Có [lời thử](kich-ban-thu-dang-moi.md) |
 | 9 | BN31 | Kẻ thù | Con mọt | Lý Lượng gặm từ gốc hồ tiêu tới cả nhà anh học trò | Có [lời thử](kich-ban-thu-dang-moi.md) |
 | 10 | BN20 | Trận | Liễu Thăng: hai ngày | Mười vạn quân, viên tướng sống được hai ngày | Đủ nguồn chính |
@@ -440,7 +440,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 
 ## Kho ảnh dùng chung
 
-[images/](images/) có 43 ảnh 1152×2048 kèm độ sâu, dùng ngay khi dựng.
+[images/](images/) có 53 ảnh 1152×2048 kèm độ sâu, và một khuôn hạt, dùng ngay khi dựng.
 
 | Ảnh | Cảnh |
 | --- | --- |
@@ -471,6 +471,10 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 | dung-co, loi-rung, duoi-troi, hoi-the | Dựng cờ trên núi; đoàn người lội suối; một người dưới trời giông, làng cháy; hội thề quanh lửa đêm |
 | ruong-nut, cong-do, thao-thuc, rang-dong | Người ngồi bên ruộng nứt; cổng thành đổ, rễ cây; nằm thức dưới ánh trăng; thủ lĩnh trên đèo lúc mặt trời mọc |
 | com-nguoi | Bát cơm chưa động, bản đồ không chữ, đèn; hợp tập 6 và 7 |
+| ngua-ben-lua, dat-ngua, yen-trong | Lê Lợi ngồi bên lửa với con ngựa; dắt ngựa lên dốc; chiếc yên trống treo cành (tập 7) |
+| bi-vay, noi-voi-quan, nam-co | Trại nhỏ giữa thung lũng đêm, hai con đường; thủ lĩnh nói với quân, cận mặt; quân nằm trong cỏ lau (hợp cả tập 8) |
+| linh-son, dao-mang, voi-trong-suong, dau-chan | Núi sương năm lớp, lán nhỏ; ba người đào rễ, măng; bốn con voi đi vào sương; giáo bỏ lại và dấu chân |
+| ngua-hat | Con ngựa nét trắng trên nền đen, khuôn cho hiệu ứng `hat_khoi`, không dùng làm cảnh |
 | thuyen-dem, khong-dam-len | Thuyền bị đục trong đêm; lính Minh đứng trước thuyền trống |
 
 ## Xong một tập khi

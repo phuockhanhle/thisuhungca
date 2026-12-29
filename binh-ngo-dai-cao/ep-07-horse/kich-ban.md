@@ -1,6 +1,6 @@
 # Tập 7: Con ngựa của Lê Lợi
 
-Mã BN29 trong [backlog](../BACKLOG.md) · dạng **Người**. Lời đã duyệt 29/12/2026, chờ ảnh và giọng. Ảnh: [prompt-anh.md](prompt-anh.md).
+Mã BN29 trong [backlog](../BACKLOG.md) · dạng **Người**. Lời đã duyệt 29/12/2026. Đủ ảnh, đã dựng nháp hình và tiếng bằng thời lượng ước tính; **chờ giọng**. Ảnh: [prompt-anh.md](prompt-anh.md). Cách dựng: [dung-phim.md](dung-phim.md).
 
 **Ý chính:** Hết lương hơn hai tháng, Lê Lợi giết cả con ngựa mình cưỡi cho quân ăn.
 
