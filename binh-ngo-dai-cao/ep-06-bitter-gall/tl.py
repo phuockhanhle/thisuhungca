@@ -13,14 +13,14 @@ Ta đây:|Núi Lam Sơn dấy nghĩa,
 Chốn hoang dã|nương mình.
 Ngẫm thù lớn|há đội trời chung,
 Căm giặc nước|thề không cùng sống.
-Đau lòng nhức óc,|chốc đà mười mấy năm trời,
-Nếm mật nằm gai,|há phải một hai sớm tối.
-Quên ăn vì giận,|sách lược thao suy xét đã tinh,
-Ngẫm trước đến nay,|lẽ hưng phế đắn đo càng kỹ.
+Đau lòng nhức óc,|chốc đà|mười mấy năm trời,
+Nếm mật nằm gai,|há phải một hai|sớm tối.
+Quên ăn vì giận,|sách lược thao|suy xét đã tinh,
+Ngẫm trước đến nay,|lẽ hưng phế|đắn đo càng kỹ.
 Những trằn trọc|trong cơn mộng mị,
 Chỉ băn khoăn|một nỗi đồ hồi.
 """
-FPS=30
+FPS=24
 B=doc("audio/binh.json")
 PARTS=json.loads(Path("audio/parts.json").read_text())
 P=PARTS["binh"]

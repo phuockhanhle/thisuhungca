@@ -51,8 +51,8 @@ Nguyễn Trãi không viết cả bài bằng một giọng: lúc lập luận, 
 
 | Tập | Mã | Dạng | Tên tập | Điều người xem mang về | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
-| 6 | BN10 | Chữ | Nếm mật nằm gai | Người nếm mật năm xưa là vua Việt, và ông diệt nước Ngô | **Làm tiếp tập này.** Có [kịch bản](ep-06-bitter-gall/kich-ban.md) và [tranh](ep-06-bitter-gall/prompt-anh.md), chờ thu giọng |
-| 7 | BN29 | Người | Con ngựa của Lê Lợi | Hết lương hai tháng, ông giết cả ngựa mình cưỡi | Đủ nguồn chính |
+| 6 | BN10 | Chữ | Nếm mật nằm gai | Người nếm mật năm xưa là vua Việt, và ông diệt nước Ngô | **Đã dựng bản 2 (3D)**, chờ duyệt · [thư mục](ep-06-bitter-gall/kich-ban.md) |
+| 7 | BN29 | Người | Con ngựa của Lê Lợi | Hết lương hai tháng, ông giết cả ngựa mình cưỡi | **Làm tiếp tập này.** Đủ nguồn chính |
 | 8 | BN30 | Trận | Tốt Động: chờ tiếng pháo | Dùng chính ám hiệu của giặc để đánh giặc | Có [lời thử](kich-ban-thu-dang-moi.md) |
 | 9 | BN31 | Kẻ thù | Con mọt | Lý Lượng gặm từ gốc hồ tiêu tới cả nhà anh học trò | Có [lời thử](kich-ban-thu-dang-moi.md) |
 | 10 | BN20 | Trận | Liễu Thăng: hai ngày | Mười vạn quân, viên tướng sống được hai ngày | Đủ nguồn chính |
@@ -67,7 +67,7 @@ Nguyễn Trãi không viết cả bài bằng một giọng: lúc lập luận, 
 
 | Cuối tập | Câu móc hỏi | Tập sau trả lời |
 | --- | --- | --- |
-| 6 | Hết sạch lương, Lê Lợi cho quân ăn gì? | 7: voi, và con ngựa của ông |
+| 6 | Hai chữ nào Nguyễn Trãi dùng để gọi thẳng hoàng đế nhà Minh? (giọng đã thu) | "Giảo đồng", BN18. Trả lời bằng bình luận ghim hoặc clip 30 giây; tập 7 mở bằng hook riêng |
 | 7 | Đạo quân đói ấy, mấy năm sau, chờ một tiếng pháo. Để làm gì? | 8: Tốt Động |
 | 8 | Có kẻ chết trong trận, bị gọi là con mọt. Hắn đã gặm những gì? | 9: Lý Lượng |
 | 9 | Vua Minh gửi thêm mười vạn quân. Viên tướng dẫn đầu sống được mấy ngày? | 10: Liễu Thăng |
@@ -202,7 +202,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Hook:** Nếm mật nằm gai. Bốn chữ ai cũng thuộc. Nhưng người nếm mật ngày xưa, là vua nước nào?
 - **Lời giải:** ✅ Câu Tiễn, vua nước **Việt** thời Xuân Thu. Thua ở Cối Kê, được tha về, ông để túi mật cạnh chỗ ngồi, ăn uống đều nếm, tự hỏi: ngươi quên nỗi nhục Cối Kê rồi sao? ✅ Khoảng hai mươi năm sau, năm 473 TCN, ông diệt nước **Ngô**.
 - **Chốt:** Vua Việt nếm mật, để diệt nước Ngô. Giờ đọc lại tên bài: Bình **Ngô** đại cáo.
-- **Móc sang tập 7:** hết sạch lương, Lê Lợi cho quân ăn gì?
+- **Móc (đã thu):** hai chữ ông dùng để gọi thẳng hoàng đế nhà Minh. Đáp án là BN18.
 - **Hình:** túi mật treo trên xà (`tui-mat`, vẽ cùng bộ tập 5); củi gai; lán Lam Sơn (`lan-vang`); ngòi bút (`trai`); núi rừng.
 - **Cẩn thận:** 💭 trùng hợp hay cố ý, không ai chắc: nói "không ai dám chắc". Nước Việt của Câu Tiễn không phải Đại Việt, chỉ nói "cùng một chữ Việt". Sử ký chỉ chép chuyện **nếm mật**, không chép chuyện nằm gai; phần "nằm gai" ghép vào sau. Để ý này ở bình luận ghim.
 - **Nguồn:** Sử ký, Việt vương Câu Tiễn thế gia, [trích ở từ điển thành ngữ Bộ Giáo dục Đài Loan](https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=198&webMd=2&la=1); [nằm gai không có trong Sử ký](https://read01.com/zh-hk/QAg0MkE.html); [nguyên văn bài cáo](https://zh.wikisource.org/wiki/平吳大誥).
@@ -440,7 +440,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 
 ## Kho ảnh dùng chung
 
-[images/](images/) có 35 ảnh 1152×2048. 28 ảnh có độ sâu, dùng ngay; 7 ảnh tập 6 chưa có.
+[images/](images/) có 43 ảnh 1152×2048 kèm độ sâu, dùng ngay khi dựng.
 
 | Ảnh | Cảnh |
 | --- | --- |
@@ -468,6 +468,8 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 | sao-va-la | Trời gần sáng, vài ngôi sao, cây còn vài chiếc lá. Ảnh tối, nâng sáng khi dựng |
 | tui-mat | Túi mật treo trên giường củi gai (dùng cho tập 6). Ảnh tối, nâng sáng khi dựng |
 | cau-tien, coi-ke, nem-mat, vua-cay-ruong, vuong-hau-det-vai, ngo-mat-nuoc | Chuyện Câu Tiễn, vẽ cho tập 6 |
+| dung-co, loi-rung, duoi-troi, hoi-the | Dựng cờ trên núi; đoàn người lội suối; một người dưới trời giông, làng cháy; hội thề quanh lửa đêm |
+| ruong-nut, cong-do, thao-thuc, rang-dong | Người ngồi bên ruộng nứt; cổng thành đổ, rễ cây; nằm thức dưới ánh trăng; thủ lĩnh trên đèo lúc mặt trời mọc |
 | com-nguoi | Bát cơm chưa động, bản đồ không chữ, đèn; hợp tập 6 và 7 |
 | thuyen-dem, khong-dam-len | Thuyền bị đục trong đêm; lính Minh đứng trước thuyền trống |
 
