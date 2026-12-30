@@ -18,8 +18,8 @@ if NHAP and "xuat" in sys.argv: raise RuntimeError("Đang dùng mốc ước tí
 tron = lambda s: s.lower().strip('.,:;!?…“”"')
 
 
-def cho_nghi(a, b, dat, cho):
-    """đoạn bình [a, b] của file nguồn đặt ở giây `dat`; cho: [(cụm chữ, số giây lặng tối thiểu sau cụm)]. Không kéo giãn giọng, chỉ chèn lặng"""
+def cho_nghi(a, b, dat, cho, B=B, HOOK=HOOK):
+    """đoạn [a, b] của file nguồn đặt ở giây `dat`; cho: [(cụm chữ, số giây lặng tối thiểu sau cụm)]. Không kéo giãn giọng, chỉ chèn lặng"""
     o = []; bd = a; f = dat
     for cum, s in cho:
         p = [tron(w) for w in cum.split()]; i = next(i for i in range(HOOK, len(B)) if [tron(x["text"]) for x in B[i:i + len(p)]] == p and B[i]["start"] >= bd) + len(p) - 1
@@ -28,8 +28,8 @@ def cho_nghi(a, b, dat, cho):
 
 
 SB1 = [(P["hook"][0], P["hook"][1], .04)]
-ST = [(P["tho"][0], P["tho"][1], round(sau(SB1) + .85, 3))]
-SB2 = cho_nghi(*P["binh"], round(sau(ST) + .75, 3), [("ông rơi nước mắt", 1.3), ("con ngựa của mình", 1.7), ("Chia cho quân sĩ", 1.3), ("để quân được nghỉ", .9), ("đúng bảy chữ", .7), ("hết mấy tuần", 1.2)])
+ST = cho_nghi(*P["tho"], round(sau(SB1) + .85, 3), [("ngang dọc", .62), ("khó khăn", 1.1), ("mấy tuần", .62), ("một đội", 1.1), ("mệnh lớn", .75)], T, 0)
+SB2 = cho_nghi(*P["binh"], round(sau(ST) + .75, 3), [("đánh kẹp hai đầu", .7), ("ông rơi nước mắt", 1.3), ("và măng", .9), ("bốn con voi", 1.35), ("con ngựa của mình", 1.7), ("Chia cho quân sĩ", 1.3), ("để quân được nghỉ", .9), ("đúng bảy chữ", .7), ("hết mấy tuần", 1.2)])
 SB = SB1 + SB2
 KET = round(sau(SB2) + .75, 2); DUR = round(KET + 3.1, 2)
 Bw = xep(B, SB); Tw = xep(T, ST); DONG = chia_dong(THO, Tw)

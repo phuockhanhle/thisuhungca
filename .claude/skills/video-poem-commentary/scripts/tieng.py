@@ -87,5 +87,5 @@ def xuat(v, doan, ha=None, nen=.85, dong=.6, dong_ha=.3):
         print(f"{n}: giọng {x:.1f} dB, nền {y:.1f} dB, chênh {x - y:.1f}" + ("  <- nền to, nên chênh từ 5 dB" if x - y < 5 else ""))
     m = v + b2; f = int(1.2 * SR); m[-f:] *= np.linspace(1, 0, f)[:, None]
     m.astype(np.float32).tofile("audio/raw.f32")
-    subprocess.run(f"ffmpeg -y -v error -f f32le -ar {SR} -ac 2 -i audio/raw.f32 -af alimiter=limit=0.85:level=0,loudnorm=I=-14:TP=-1.2:LRA=9 -ar 48000 audio/mix.wav".split(), check=True)
+    subprocess.run(f"ffmpeg -y -v error -f f32le -ar {SR} -ac 2 -i audio/raw.f32 -af alimiter=limit=0.85:level=0,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,alimiter=limit=0.80:level=0:attack=2:release=60 -ar 48000 audio/mix.wav".split(), check=True)
     Path("audio/raw.f32").unlink()

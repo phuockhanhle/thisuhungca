@@ -49,7 +49,7 @@ lop(H2 - .25, "rung-toi", [0, .05, .10], [0, -.02, .40], mo(.9), suong=.10, nen_
 # --- xướng: mỗi câu một nơi
 lop(T0[0] - .35, "bi-vay", [0, .12, .16], [.02, .0, .46], muc(1.1), suong=.22, nen_toi=1.25, duoc=[dict(so=34, duong=[[-.03, .80], [.10, .755], [.15, .70]], tu=round(T0[0] - 3, 2), den=round(T0[0] - 1, 2), trai=.9, co=.030, rong=.02), dict(so=34, duong=[[1.03, .33], [.94, .38], [.86, .42]], tu=round(T0[0] - 3, 2), den=round(T0[0] - 1, 2), trai=.9, co=.026, rong=.02, hat=8)])
 lop(T0[1], "nguoi-linh", [-.08, .06, .30], [.06, .0, .55], co(1.0, 80), suong=.26, vai=1.7)
-lop(T0[2], "linh-son", [.04, .04, .05], [-.03, .04, 1.02], dict(kieu="CloudDive", dai=1.3), suong=.42)
+lop(T0[2], "linh-son", [.04, .04, .05], [-.03, .04, 1.02], dict(kieu="WatercolorDissolve", dai=1.3), suong=.42)
 lop(T0[3], "lan-vang", [-.08, .05, .42], [.09, .0, .62], mo(.8), suong=.18, nen_toi=.75, den_khoi=[dict(x=.35, y=.60, sau=.62, muc=.9, tam=.26, nhay=.25)])
 lop(T0[4], "sao-va-la", [.0, -.12, .50], [.04, .12, .30], muc(1.0), suong=.22)
 lop(T0[5], "dat-ngua", [.02, -.02, .30], [.07, .03, .12], co(1.1, 25), suong=.34, vai=1.5)
@@ -58,7 +58,7 @@ lop(B0, "bi-vay", [0, .12, .12], [0, .0, .46], muc(1.1), suong=.16, nen_toi=1.0,
     dict(so=120, duong=[[-.04, .81], [.10, .755], [.15, .70], [.17, .66], *vong(200, 372)], tu=round(B_KEP - 3.0, 2), den=round(B_VAY + .4, 2), trai=.62, co=.032, rong=.026),
     dict(so=120, duong=[[1.03, .33], [.94, .38], [.86, .42], [.77, .445], *vong(35, 205)], tu=round(B_KEP - 3.0, 2), den=round(B_VAY + .4, 2), trai=.62, co=.029, rong=.026, hat=9)],
     den_khoi=[dict(x=VAY[0], y=VAY[1] - .02, sau=.6, muc=.7, tam=.12, nhay=.3)])
-lop(B_NOI - .15, "noi-voi-quan", [-.07, .0, .22], [.05, .0, .62], mo(.7), suong=.08, nen_toi=.62, den_khoi=[dict(x=.10, y=.72, sau=1.05, mau="#D3AA7E", muc=1.25, tam=.46, nhay=.34)], mo=2.2, net=[[0, .95], [round(B_CHET - B_NOI + .15, 2), .95], [round(B_CHET - B_NOI + 1.1, 2), .55]])
+lop(B_NOI - .15, "noi-voi-quan", [-.07, .0, .22], [.05, .0, .62], mo(.7), suong=.08, nen_toi=.62, den_khoi=[dict(x=.10, y=.72, sau=1.05, mau="#D3AA7E", muc=1.5, tam=.50, nhay=.34)], mo=2.2, net=[[0, .95], [round(B_CHET - B_NOI + .15, 2), .95], [round(B_CHET - B_NOI + 1.1, 2), .55]])
 lop(B_MAT + 1.15, "linh-son", [.0, .10, .86], [.0, .02, .24], dict(kieu="GiotNuoc", dai=2.6, center=[.515, .365], top=.585, size=.012), suong=.46)
 lop(B_AN - .15, "dao-mang", [-.06, .06, .22], [.07, .0, .60], mo(.9), suong=.12, nen_toi=.46, den_khoi=[dict(x=.1, y=.2, mau="#C9B48E", nhay=0, di=g((B_AN - .4, -.15, .42, .85, 1.5, .55), (B_AN + 1.8, .45, .05, 1.1, 1.4, .60), (B_VOI, 1.15, .42, .85, 1.5, .55)))])
 lop(B_VOI - .15, "voi-trong-suong", [-.05, .03, .10], [.04, .0, .46], dict(kieu="WatercolorDissolve", dai=1.2), suong=.55)

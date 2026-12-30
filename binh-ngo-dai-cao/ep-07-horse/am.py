@@ -5,7 +5,7 @@ from tl import cue, T0, B0
 H2 = cue("Con ngựa ông"); MO = ST[0][2]; TA = sau(ST); BI = B0
 KEP = cue("đánh kẹp"); VAY = cue("Bị vây bốn mặt"); CHET = cue("đất chết"); MAT = cue("ông rơi nước mắt", cuoi=True); LUI = cue("Họ đánh lui"); AN = cue("Hơn hai tháng", LUI); VOI = cue("bốn con voi")
 NGUA = cue("Rồi tới con ngựa"); MINH = cue("con ngựa của mình", NGUA, True); CHIA = cue("Chia cho quân sĩ"); TRON = cue("Vẫn có người"); HOA = cue("Rồi ông giả"); CH = cue("Những ngày đói"); CH7 = cue("Khi Linh Sơn", CH); MOC = cue("Bốn năm sau"); HOI = cue("Để làm gì")
-v = giong(seg("audio/tho.wav", ST, 2.4), seg("audio/binh.wav", SB, 3.2))
+v = giong(seg("audio/tho.wav", ST, 1.6), seg("audio/binh.wav", SB[:1], 7.) + seg("audio/binh.wav", SB[1:], 5.2))
 
 
 def lua(a, b, g):

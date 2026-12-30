@@ -1,6 +1,6 @@
 # Tập 7: Con ngựa của Lê Lợi
 
-Mã BN29 trong [backlog](../BACKLOG.md) · dạng **Người**. Lời đã duyệt 29/12/2026. Đủ ảnh, đã dựng nháp hình và tiếng bằng thời lượng ước tính; **chờ giọng**. Ảnh: [prompt-anh.md](prompt-anh.md). Cách dựng: [dung-phim.md](dung-phim.md).
+Mã BN29 trong [backlog](../BACKLOG.md) · dạng **Người**. Lời đã duyệt 29/12/2026, giọng thu 30/12/2026, **đã dựng xong, chờ duyệt**. Ảnh: [prompt-anh.md](prompt-anh.md). Cách dựng: [dung-phim.md](dung-phim.md).
 
 **Ý chính:** Hết lương hơn hai tháng, Lê Lợi giết cả con ngựa mình cưỡi cho quân ăn.
 
@@ -37,6 +37,18 @@ Mã BN29 trong [backlog](../BACKLOG.md) · dạng **Người**. Lời đã duy�
 > Bốn năm sau, đạo quân từng đói ấy, nằm im trong đêm, chờ một tiếng pháo. Để làm gì?
 
 Móc dẫn sang tập 8, Tốt Động (tháng 10/1426).
+
+## Giọng
+
+ElevenLabs, model `eleven_v4`, flow `g1uFg0XfArxILfhP9aia`, thu 30/12/2026, mỗi khối hai bản, hết 1.184 credit. Lời kèm chỉ dẫn giọng nằm trong flow.
+
+| File | Giọng | Bản dùng trên phim | Bản còn lại |
+| --- | --- | --- | --- |
+| A hook | Bá Lực `KJmTHSk3TjHp87WObL98` | `c0zUGtHb4ddelxSnLwI1` | `ztUNeHpxv08jwPGm8w5y` |
+| B thơ | giong-ke-chuyen-hao-hung `3vgkUMzfIXcZwpDAF4z5` | `zd3zSxd5TwjlPlm8JFb8` | `G7YdcUZWlHAb1IeWaobn` |
+| C bình tới móc | Bá Lực | `zTd42PnKVeXWmJDdrkGp` | `NdqCqHiiKhsVDMqdXLUk` (chữ "lui" trong "đánh lui" không rõ) |
+
+Thơ đọc 15,4 giây, hơi nhanh; `tl.py` chèn lặng giữa các câu.
 
 ## Bảng cảnh
 

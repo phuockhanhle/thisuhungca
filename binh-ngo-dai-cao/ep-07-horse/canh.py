@@ -3,17 +3,19 @@ from may import *
 import json
 from tl import cue,T0,B0
 
-BO=json.loads(Path("out/3d/canh.json").read_text())["canh"]; KHUNG=Path("out/3d/khung"); TAM=json.loads(Path("out/3d/tam.json").read_text())
+BO=json.loads(Path("out/3d/canh.json").read_text())["canh"]; KHUNG=Path("out/3d/khung"); CUOI=round(json.loads(Path("out/3d/canh.json").read_text())["thoi_luong"]*FPS)-2; TAM=json.loads(Path("out/3d/tam.json").read_text())
 def p3(t):
     """khung 3D ở giây t"""
     c=next((c for c in BO if t<c["den"]),BO[-1])
     import may
     if may.ANH_NK is not None: may.ANH_NK.add(c["anh"])
-    im=cv2.imread(str(KHUNG/f"{int(t*FPS+.002):05d}.jpg"))
+    im=cv2.imread(str(KHUNG/f"{min(int(t*FPS+.002),CUOI):05d}.jpg"))
     if im is None:
         assert sys.argv[1]!="xuat",f"thiếu khung 3D ở giây {t:.2f}: chạy ve3d.py het"
         return cv2.resize(cv2.imread(f"out/3d/images/{c['anh']}.jpg"),(W,H))[:,:,::-1].copy()
-    return im[:,:,::-1].copy()
+    # cảnh đêm: nâng trung độ theo độ sáng của chính khung hình, liền mạch qua chỗ chuyển cảnh; vùng đen vẫn đen
+    m=cv2.resize(im,(27,48),interpolation=cv2.INTER_AREA).mean()/255; g=.70+.30*min(1.,m/.34)
+    return cv2.LUT(im,(255*(np.arange(256)/255)**g).clip(0,255).astype(np.uint8))[:,:,::-1].copy()
 if sys.argv[1:2]==["xuat"]: assert not TAM["thieu"],f"còn thiếu ảnh: {TAM['thieu']}"
 
 H1=cue("Lê Lợi còn một"); H2=cue("Con ngựa ông")
@@ -32,7 +34,7 @@ def h1(t):
     o=band(p3(t),330,190,.30); hien(o,"Con ngựa ông vẫn cưỡi",300,92,VANG,t,H2,1.12,**DEM); return o
 
 # ---------- xướng: (đêm?, dải nền, cụm nhấn, màu nhấn, y)
-XUONG=[(1,.34,"quân thù ngang dọc,",VANG,318),(0,.36,None,None,318),(0,.36,"Linh Sơn",SONB,318),(1,.24,"quân không một đội.",VANG,318),(1,.24,"mệnh lớn,",VANG,318),(0,.32,"khắc phục gian nan.",SONB,318)]
+XUONG=[(1,.34,"quân thù ngang dọc,",VANG,352),(0,.36,None,None,318),(0,.36,"Linh Sơn",SONB,318),(1,.24,"quân không một đội.",VANG,318),(1,.24,"mệnh lớn,",VANG,318),(0,.32,"khắc phục gian nan.",SONB,318)]
 def poem(i):
     dem,nen,cum,mau,y=XUONG[i]
     def f(t):
@@ -41,7 +43,7 @@ def poem(i):
         if cum: rows=to_mau(rows,cum,mau)
         o=band(p3(t),y+110,200,nen,(12,8,6) if dem else (238,214,178))
         lines(o,t,rows,y,106,KEM if dem else MUC,a,b+.05,gap=1.22,mw=820,dim=.34,**(DEM if dem else NGAY))
-        if i==0: text(o,"Bình Ngô đại cáo  ·  Nguyễn Trãi",CX,252,SC,44,KEM,sm(a,a+.4,t)*(1-sm(b-.4,b,t)),**DEM)
+        if i==0: text(o,"Bình Ngô đại cáo  ·  Nguyễn Trãi",CX,280,SC,44,KEM,sm(a,a+.4,t)*(1-sm(b-.4,b,t)),**DEM)
         return o
     return f
 

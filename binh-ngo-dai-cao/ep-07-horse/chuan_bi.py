@@ -21,6 +21,10 @@ def ghi(f, x):
 
 def that(f, chu, ten):
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], check=True, capture_output=True).stdout, np.float32)
+    j = Path(f).with_suffix(".json")                                          # mốc có sẵn của ElevenLabs, chỉ có ở lời ngắn
+    if j.exists():
+        w = json.loads(j.read_text())
+        if [q["text"] for q in w] == chu.split(): return x, [{k: q[k] for k in ("text", "start", "end")} for q in w]
     r = A / f"{ten}.tam.json"; subprocess.run([sys.executable, str(CC), "khop", f, chu, "--ra", str(r)], check=True); w = json.loads(r.read_text()); r.unlink(); return x, w
 
 

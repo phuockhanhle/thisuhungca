@@ -52,7 +52,7 @@ Nguyễn Trãi không viết cả bài bằng một giọng: lúc lập luận, 
 | Tập | Mã | Dạng | Tên tập | Điều người xem mang về | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
 | 6 | BN10 | Chữ | Nếm mật nằm gai | Người nếm mật năm xưa là vua Việt, và ông diệt nước Ngô | **Đã dựng bản 2 (3D)**, chờ duyệt · [thư mục](ep-06-bitter-gall/kich-ban.md) |
-| 7 | BN29 | Người | Con ngựa của Lê Lợi | Hết lương hai tháng, ông giết cả ngựa mình cưỡi | **Đang làm.** Đủ ảnh, đã dựng nháp, chờ giọng · [thư mục](ep-07-horse/kich-ban.md) |
+| 7 | BN29 | Người | Con ngựa của Lê Lợi | Hết lương hai tháng, ông giết cả ngựa mình cưỡi | **Đã dựng, chờ duyệt** · [thư mục](ep-07-horse/kich-ban.md) |
 | 8 | BN30 | Trận | Tốt Động: chờ tiếng pháo | Dùng chính ám hiệu của giặc để đánh giặc | Có [lời thử](kich-ban-thu-dang-moi.md) |
 | 9 | BN31 | Kẻ thù | Con mọt | Lý Lượng gặm từ gốc hồ tiêu tới cả nhà anh học trò | Có [lời thử](kich-ban-thu-dang-moi.md) |
 | 10 | BN20 | Trận | Liễu Thăng: hai ngày | Mười vạn quân, viên tướng sống được hai ngày | Đủ nguồn chính |
