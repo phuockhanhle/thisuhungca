@@ -67,7 +67,7 @@ Nguyễn Trãi không viết cả bài bằng một giọng: lúc lập luận, 
 
 | Cuối tập | Câu móc hỏi | Tập sau trả lời |
 | --- | --- | --- |
-| 6 | Hai chữ nào Nguyễn Trãi dùng để gọi thẳng hoàng đế nhà Minh? (giọng đã thu) | "Giảo đồng", BN18. Trả lời bằng bình luận ghim hoặc clip 30 giây; tập 7 mở bằng hook riêng |
+| 6 | Mùa đông hết lương hơn hai tháng, Lê Lợi đã làm gì với con ngựa của mình? | 7: Con ngựa của Lê Lợi |
 | 7 | Đạo quân đói ấy, mấy năm sau, chờ một tiếng pháo. Để làm gì? | 8: Tốt Động |
 | 8 | Có kẻ chết trong trận, bị gọi là con mọt. Hắn đã gặm những gì? | 9: Lý Lượng |
 | 9 | Vua Minh gửi thêm mười vạn quân. Viên tướng dẫn đầu sống được mấy ngày? | 10: Liễu Thăng |
@@ -202,7 +202,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Hook:** Nếm mật nằm gai. Bốn chữ ai cũng thuộc. Nhưng người nếm mật ngày xưa, là vua nước nào?
 - **Lời giải:** ✅ Câu Tiễn, vua nước **Việt** thời Xuân Thu. Thua ở Cối Kê, được tha về, ông để túi mật cạnh chỗ ngồi, ăn uống đều nếm, tự hỏi: ngươi quên nỗi nhục Cối Kê rồi sao? ✅ Khoảng hai mươi năm sau, năm 473 TCN, ông diệt nước **Ngô**.
 - **Chốt:** Vua Việt nếm mật, để diệt nước Ngô. Giờ đọc lại tên bài: Bình **Ngô** đại cáo.
-- **Móc (đã thu):** hai chữ ông dùng để gọi thẳng hoàng đế nhà Minh. Đáp án là BN18.
+- **Móc (thu lại 30/12/2026):** vua Việt nếm mật; còn Lê Lợi, có mùa đông hết lương hơn hai tháng, ông đã làm gì với con ngựa của mình? Dẫn sang tập 7. Câu cũ về "giảo đồng" để dành cho BN18.
 - **Hình:** túi mật treo trên xà (`tui-mat`, vẽ cùng bộ tập 5); củi gai; lán Lam Sơn (`lan-vang`); ngòi bút (`trai`); núi rừng.
 - **Cẩn thận:** 💭 trùng hợp hay cố ý, không ai chắc: nói "không ai dám chắc". Nước Việt của Câu Tiễn không phải Đại Việt, chỉ nói "cùng một chữ Việt". Sử ký chỉ chép chuyện **nếm mật**, không chép chuyện nằm gai; phần "nằm gai" ghép vào sau. Để ý này ở bình luận ghim.
 - **Nguồn:** Sử ký, Việt vương Câu Tiễn thế gia, [trích ở từ điển thành ngữ Bộ Giáo dục Đài Loan](https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=198&webMd=2&la=1); [nằm gai không có trong Sử ký](https://read01.com/zh-hk/QAg0MkE.html); [nguyên văn bài cáo](https://zh.wikisource.org/wiki/平吳大誥).

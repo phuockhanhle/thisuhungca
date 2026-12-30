@@ -21,7 +21,7 @@ B_K=cue("Câu Tiễn"); B_C=cue("Thua vua Ngô",B_K); B_S=cue("Sử ký chép",B
 B_V=cue("Vua tự cày ruộng",B_Q); B_W=cue("vợ tự dệt vải",B_V); B_Y=cue("Hai mươi mốt năm",B_W); B_WIN=cue("ông diệt nước Ngô",B_Y)
 B_NT=cue("Nguyễn Trãi mượn",B_WIN); B_L=cue("để kể những năm",B_NT); B_T=cue("tìm đường cứu nước",B_L)
 CH=cue("Nước Việt ấy",B_NT); CH_L=cue("Nhưng để ý mà xem",CH); CH_V=cue("Vua Việt nếm mật",CH_L); CH_N=cue("để diệt nước Ngô",CH_V)
-CH_B=cue("Còn bài cáo này",CH_N); CH_T=cue("Bình Ngô đại cáo",CH_B); MOC=cue("Trong bài cáo ấy",CH_T); M_G=cue("để gọi thẳng",MOC); M_Q=cue("Đó là hai chữ gì",M_G)
+CH_B=cue("Còn bài cáo này",CH_N); CH_T=cue("Bình Ngô đại cáo",CH_B); MOC=cue("Vua Việt nếm mật",CH_T); M_L=cue("Còn Lê Lợi",MOC); M_HL=cue("hết lương",M_L); M_Q=cue("Ông đã làm gì",M_L); M_N=cue("với con ngựa",M_Q)
 NGAY=dict(shc=(240,218,182),sh=.88,blur=11); DEM=dict(sh=.95,blur=12)
 
 def chu(o,t,txt,y,size,a,col=MUC,dem=False,big=1.12): hien(o,txt,y,size,col,t,a,big,**(DEM if dem else NGAY))
@@ -87,15 +87,19 @@ def c2(t):
 def c3(t): return cap(p3(t),a=.5*(1-sm(CH_T-.3,CH_T,t)))
 def m0(t): return cap(p3(t))
 def m1(t):
-    o=band(p3(t),440,230,.42*sm(M_Q-.5,M_Q-.1,t))
-    hien(o,"Hai chữ gì?",316,132,KEM,t,M_Q,1.3,**DEM); hien(o,"Bạn đoán được không?",480,56,VANG,t,M_Q+.55,1.,**DEM)
-    return shift(cap(o,a=.5*(1-sm(M_Q-.3,M_Q,t))),shake(t,M_Q,12))
+    o=p3(t); hien(o,"Hết lương",312,132,KEM,t,M_HL,1.2,**DEM); hien(o,"hơn hai tháng",460,84,VANG,t,cue("hơn hai tháng",M_HL),1.1,**DEM)
+    return cap(o)
+def m2(t):
+    o=band(p3(t),420,230,.34*sm(M_Q-.1,M_Q+.2,t))
+    hien(o,"Ông đã làm gì",300,112,KEM,t,M_Q,1.2,**DEM); hien(o,"với con ngựa của mình?",428,72,KEM,t,M_N,1.05,**DEM)
+    hien(o,"Xem tiếp ở tập 7",560,52,VANG,t,M_N+.2,1.,**DEM)
+    return shift(o,shake(t,M_Q,8))
 
 SH_=[(0,h0),(H_Q-.12,h1)]+[(T0[i]-(.35 if i==0 else .1),poem(i)) for i in range(10)]+[(B0-.2,b1),(B_C-.12,b2),(B_S-.15,b3),(B_N-.12,b4),(B_Q-.12,b5),(B_V-.1,b6),(B_W-.08,b7),(B_Y-.12,b8),(B_NT-.12,b9),(B_L-.1,b10),(B_T-.12,b11),
-     (CH-.16,c0),(CH_L-.12,c1),(CH_V-.1,c2),(CH_B-.12,c3),(MOC-.09,m0),(M_G-.1,m1),(KET,lambda t:chu_ky(t,KET)),(DUR,None)]
+     (CH-.16,c0),(CH_L-.12,c1),(CH_V-.1,c2),(CH_B-.12,c3),(MOC-.09,m0),(M_L-.12,m1),(M_Q-.12,m2),(KET,lambda t:chu_ky(t,KET)),(DUR,None)]
 assert all(a[0]<b[0] for a,b in zip(SH_,SH_[1:]))
 LOANG={KET:.24}
 PHU=[(cue("Bốn chữ",.5)-.08,H_LAST-.08),(B0-.1,CH_T-.05),(MOC-.1,M_Q-.05)]
 LOGO_HET=KET
-phu_de("""Nếm mật nằm gai.|Bốn chữ ai cũng thuộc.|Nhưng người nếm mật ngày xưa,|là vua nước nào?|Câu Tiễn,|vua nước Việt thời Xuân Thu.|Thua vua Ngô,|bị vây ở Cối Kê,|ông phải xin hàng.|Sử ký chép,|khi được về nước,|ông đặt một túi mật|bên chỗ ngồi.|Mỗi bữa ăn đều nếm,|tự hỏi:|Ngươi đã quên|nỗi nhục Cối Kê rồi sao?|Vua tự cày ruộng,|vợ tự dệt vải.|Hai mươi mốt năm|sau trận thua ấy,|ông diệt nước Ngô.|Nguyễn Trãi mượn chuyện ấy,|để kể những năm|Lê Lợi gian khổ,|ngày đêm suy xét sách lược,|tìm đường cứu nước.|Nước Việt ấy,|không phải Đại Việt ta.|Không ai dám chắc|đây có phải dụng ý|của Nguyễn Trãi.|Nhưng để ý mà xem.|Vua Việt nếm mật,|để diệt nước Ngô.|Còn bài cáo này,|tên là…|Bình Ngô đại cáo.|Trong bài cáo ấy,|Nguyễn Trãi còn dùng hai chữ,|để gọi thẳng|hoàng đế nhà Minh.|Đó là hai chữ gì?""")
+phu_de("""Nếm mật nằm gai.|Bốn chữ ai cũng thuộc.|Nhưng người nếm mật ngày xưa,|là vua nước nào?|Câu Tiễn,|vua nước Việt thời Xuân Thu.|Thua vua Ngô,|bị vây ở Cối Kê,|ông phải xin hàng.|Sử ký chép,|khi được về nước,|ông đặt một túi mật|bên chỗ ngồi.|Mỗi bữa ăn đều nếm,|tự hỏi:|Ngươi đã quên|nỗi nhục Cối Kê rồi sao?|Vua tự cày ruộng,|vợ tự dệt vải.|Hai mươi mốt năm|sau trận thua ấy,|ông diệt nước Ngô.|Nguyễn Trãi mượn chuyện ấy,|để kể những năm|Lê Lợi gian khổ,|ngày đêm suy xét sách lược,|tìm đường cứu nước.|Nước Việt ấy,|không phải Đại Việt ta.|Không ai dám chắc|đây có phải dụng ý|của Nguyễn Trãi.|Nhưng để ý mà xem.|Vua Việt nếm mật,|để diệt nước Ngô.|Còn bài cáo này,|tên là…|Bình Ngô đại cáo.|Vua Việt nếm mật.|Còn Lê Lợi,|có mùa đông hết lương|hơn hai tháng.|Ông đã làm gì,|với con ngựa của mình?""")
 if __name__=="__main__": chay(globals())

@@ -33,7 +33,8 @@ Xem thử vài khung cho nhanh: `python3 ve3d.py chup 9,15.5,40`, rồi `soi` c�
 | --- | --- | ---: |
 | Hook | ElevenLabs_2026-12-28T22_24_44_… | 7,236 s |
 | Bình | ElevenLabs_2026-12-28T22_25_07_… | 32,209 s |
-| Chốt và móc | ElevenLabs_2026-12-28T22_26_09_… | 24,189 s |
+| Chốt | ElevenLabs_2026-12-28T22_26_09_…, chỉ dùng tới hết "Bình Ngô đại cáo." (`CHOT_HET` trong `tl.py`) | 17,055 s |
+| Móc | `audio/ket.mp3`, ElevenLabs `eleven_v4`, giọng giong-ke-chuyen-hao-hung, bản `kQfMBLfAAlvkYu5BJmRg` (bản kia: `FCItDSettaM5ffEZIdQ7`), flow `g1uFg0XfArxILfhP9aia` | 8,64 s |
 | Xướng | bndc-3.mp3, cắt ở 36,65 s sau chữ "đồ hồi" | 36,650 s |
 
 Mốc từng chữ đã soát nằm trong `audio/*.json`, không cần căn lại. Ghép lại `binh.wav` và `tho.wav`:
