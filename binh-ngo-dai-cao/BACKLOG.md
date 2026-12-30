@@ -53,7 +53,7 @@ Nguyễn Trãi không viết cả bài bằng một giọng: lúc lập luận, 
 | --- | --- | --- | --- | --- | --- |
 | 6 | BN10 | Chữ | Nếm mật nằm gai | Người nếm mật năm xưa là vua Việt, và ông diệt nước Ngô | **Đã dựng bản 2 (3D)**, chờ duyệt · [thư mục](ep-06-bitter-gall/kich-ban.md) |
 | 7 | BN29 | Người | Con ngựa của Lê Lợi | Hết lương hai tháng, ông giết cả ngựa mình cưỡi | **Đã dựng, chờ duyệt** · [thư mục](ep-07-horse/kich-ban.md) |
-| 8 | BN30 | Trận | Tốt Động: chờ tiếng pháo | Dùng chính ám hiệu của giặc để đánh giặc | Lời đã duyệt, đã thu giọng, chờ ảnh · [thư mục](ep-08-tot-dong/kich-ban.md) |
+| 8 | BN30 | Trận | Tốt Động: chờ tiếng pháo | Dùng chính ám hiệu của giặc để đánh giặc | **Đã dựng, chờ duyệt** · [thư mục](ep-08-tot-dong/kich-ban.md) |
 | 9 | BN31 | Kẻ thù | Con mọt | Lý Lượng gặm từ gốc hồ tiêu tới cả nhà anh học trò | Có [lời thử](kich-ban-thu-dang-moi.md) |
 | 10 | BN20 | Trận | Liễu Thăng: hai ngày | Mười vạn quân, viên tướng sống được hai ngày | Đủ nguồn chính |
 | 11 | BN21 | Xướng | Voi uống cạn sông | Hình lớn nhất của cả bài, để nghe | Chỉ cần nguyên văn |
@@ -474,6 +474,10 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 | ngua-ben-lua, dat-ngua, yen-trong | Lê Lợi ngồi bên lửa với con ngựa; dắt ngựa lên dốc; chiếc yên trống treo cành (tập 7) |
 | bi-vay, noi-voi-quan, nam-co | Trại nhỏ giữa thung lũng đêm, hai con đường; thủ lĩnh nói với quân, cận mặt; quân nằm trong cỏ lau (hợp cả tập 8) |
 | linh-son, dao-mang, voi-trong-suong, dau-chan | Núi sương năm lớp, lán nhỏ; ba người đào rễ, măng; bốn con voi đi vào sương; giáo bỏ lại và dấu chân |
+| ba-duong, muoi-van, vuong-thong, tran-hiep | Bản đồ trận nhìn từ trên cao; đoàn quân Minh ra khỏi thành; Vương Thông; Trần Hiệp can (tập 8) |
+| voi-xong, khien-chong, phao-lenh, bun-lay, dung-day | Voi xông qua ruộng lầy; khiên vứt lại; đặt pháo hiệu; quân Minh sa bùn; phục binh đứng dậy (tập 8) |
+| haokiet, rong, bo-dang, tra-lan, xuat-quan, ninh-kieu, tot-dong | Ảnh video xướng cũ của người dùng, đã xoá chữ in sẵn (tập 8) |
+| vay-thanh, ngua-khong-chu | Đông Quan bị vây trong vòng lửa trại; con ngựa đứng cạnh cờ rách (tập 8) |
 | ngua-hat | Con ngựa nét trắng trên nền đen, khuôn cho hiệu ứng `hat_khoi`, không dùng làm cảnh |
 | thuyen-dem, khong-dam-len | Thuyền bị đục trong đêm; lính Minh đứng trước thuyền trống |
 

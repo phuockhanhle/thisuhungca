@@ -1,6 +1,6 @@
 # Tập 8: Tốt Động, chờ tiếng pháo
 
-Mã BN30 trong [backlog](../BACKLOG.md) · dạng **Trận**. **Lời đã duyệt 30/12/2026, đã thu giọng kể; chờ ảnh ([prompt-anh.md](prompt-anh.md)) và file xướng của người dùng.** Tập dài, khoảng 2 phút 45 giây: kể trận đánh qua bốn hồi, rồi mới xướng.
+Mã BN30 trong [backlog](../BACKLOG.md) · dạng **Trận**. **Đã dựng xong 30/12/2026**, cách dựng ở [dung-phim.md](dung-phim.md). Tập dài, 3 phút 13 giây: kể trận đánh qua bốn hồi, rồi mới xướng.
 
 **Ý chính:** Đinh Lễ dùng chính ám hiệu của giặc để đánh giặc. Sau trận ấy, bên đi vây thành bên bị vây.
 
