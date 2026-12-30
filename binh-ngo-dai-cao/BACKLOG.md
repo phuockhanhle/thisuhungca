@@ -53,7 +53,7 @@ Nguyễn Trãi không viết cả bài bằng một giọng: lúc lập luận, 
 | --- | --- | --- | --- | --- | --- |
 | 6 | BN10 | Chữ | Nếm mật nằm gai | Người nếm mật năm xưa là vua Việt, và ông diệt nước Ngô | **Đã dựng bản 2 (3D)**, chờ duyệt · [thư mục](ep-06-bitter-gall/kich-ban.md) |
 | 7 | BN29 | Người | Con ngựa của Lê Lợi | Hết lương hai tháng, ông giết cả ngựa mình cưỡi | **Đã dựng, chờ duyệt** · [thư mục](ep-07-horse/kich-ban.md) |
-| 8 | BN30 | Trận | Tốt Động: chờ tiếng pháo | Dùng chính ám hiệu của giặc để đánh giặc | Có [lời thử](kich-ban-thu-dang-moi.md) |
+| 8 | BN30 | Trận | Tốt Động: chờ tiếng pháo | Dùng chính ám hiệu của giặc để đánh giặc | Lời đã duyệt, đã thu giọng, chờ ảnh · [thư mục](ep-08-tot-dong/kich-ban.md) |
 | 9 | BN31 | Kẻ thù | Con mọt | Lý Lượng gặm từ gốc hồ tiêu tới cả nhà anh học trò | Có [lời thử](kich-ban-thu-dang-moi.md) |
 | 10 | BN20 | Trận | Liễu Thăng: hai ngày | Mười vạn quân, viên tướng sống được hai ngày | Đủ nguồn chính |
 | 11 | BN21 | Xướng | Voi uống cạn sông | Hình lớn nhất của cả bài, để nghe | Chỉ cần nguyên văn |
@@ -383,7 +383,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
   3. Đêm: Đinh Lễ, Nguyễn Xí đem hơn 3.000 quân và hai con voi tới Cao Bộ. Bắt được do thám, biết giặc định vòng ra sau lưng, nổ pháo làm hiệu.
   4. Lệnh: nghe pháo thì nằm im. Pháo nổ, giặc tưởng hiệu của mình, kéo cả vào sâu. Ba mặt phục binh nổi dậy.
 - **Ý nghĩa:** ✅ Vương Thông chạy về Đông Quan, đắp thêm lũy, chờ viện binh. Thế trận đổi vai: bên đi vây thành bên bị vây.
-- **Chốt:** hai tướng thắng trận không sống tới ngày bài cáo được đọc.
+- **Chốt:** bốn năm trước nghĩa quân bị vây giữa núi; từ sáng hôm ấy, kẻ bị vây là giặc. (Chuyện hai tướng không về để dành cho BN34.)
 - **Cẩn thận:** *Toàn thư* chép giết 5 vạn, bắt hơn 1 vạn; nguồn khác chép 2–3 vạn. Nói "theo Toàn thư" hoặc bỏ số. Tiếng pháo do bên nào nổ, câu chữ Hán không nói rõ; chỉ nói "pháo nổ".
 
 ### BN31 · Con mọt — tập 9
