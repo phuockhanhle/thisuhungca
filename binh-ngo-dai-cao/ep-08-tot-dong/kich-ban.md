@@ -81,6 +81,14 @@ ElevenLabs `eleven_v4`, giọng kể Bá Lực `KJmTHSk3TjHp87WObL98`, flow `Rnb
 | B | B3, B4 | `6l5Hlw1WSiY23Vbvx6Bd` | `KqTiZg2iahudoddAOx8V` |
 | D | Bình, chốt, móc | `Jis5T9Bcm90t7UXMJTtS` | `2qTsIfCajMIcXX1RP3Ej` (chữ "Ninh Kiều" nghe thành "Minh Kiều") |
 
+## Cảnh động
+
+Ảnh thành video bằng `kling-2.5-turbo` trong cùng flow, 5 giây, 1080×1920, 24 fps, 1.060 credit một cảnh. Nối ảnh đầu vào `start_frame`, ảnh cuối vào `end_frame`: giữ đúng nét tranh.
+
+| Cảnh | Từ ảnh | Generation | Ghi chú |
+| --- | --- | --- | --- |
+| Phục binh đứng dậy | `nam-co` → `dung-day` | `KLPLZSphqqGwbbB604BA` | Cảnh thử. Vệt sáng lạ cạnh con voi ở giây 2,9 tới 3,3: che bằng chớp và mưa khi dựng |
+
 ## Nguồn và giới hạn
 
 - [Toàn thư, bản kỷ quyển 10](https://zh.wikisource.org/wiki/大越史記全書/本紀卷之十), tháng 10 năm Bính Ngọ (1426): mười vạn quân cũ và mới, ba đường; voi và quân phục ở Cổ Lãm, giả thua, dụ Sơn Thọ, Mã Kỳ vào ruộng lầy; giặc đan khiên tre giấu chông sắt, giả vứt khiên mà chạy; Đinh Lễ và các tướng đem hơn 3.000 quân, hai voi, đi đêm tới Cao Bộ; bắt được gián điệp; lệnh nghe pháo thì nằm im; đánh ở Tốt Động, Chúc Động; nước sông Ninh Kiều nghẽn không chảy.
