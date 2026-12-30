@@ -1,6 +1,6 @@
 # Tập 6: Nếm mật nằm gai
 
-Mã BN10 · 膽 (mật) trong [backlog](../BACKLOG.md). **Đã dựng bản 2 bằng cảnh 3D (105,91 giây, 1080×1920, 24 fps), chờ duyệt.** Cách dựng: [dung-phim.md](dung-phim.md).
+Mã BN10 · 膽 (mật) trong [backlog](../BACKLOG.md). **Đã dựng bản 3 bằng cảnh 3D (108,16 giây, đổi câu móc sang tập 7, 1080×1920, 24 fps), chờ duyệt.** Cách dựng: [dung-phim.md](dung-phim.md).
 
 **Ý chính:** Người nếm mật trong điển tích là vua nước Việt cổ. Ông thắng nước Ngô sau nhiều năm. Liên tưởng tới tên bài *Bình Ngô đại cáo* không phải bằng chứng về dụng ý đặt tên của Nguyễn Trãi.
 
@@ -39,9 +39,11 @@ Mã BN10 · 膽 (mật) trong [backlog](../BACKLOG.md). **Đã dựng bản 2 b�
 > Nhưng để ý mà xem. Vua Việt nếm mật, để diệt nước Ngô.
 > Còn bài cáo này, tên là… Bình Ngô đại cáo.
 
-### Móc (đúng lời đã thu; đáp án là "giảo đồng", BN18)
+### Móc (thu lại 30/12/2026, dẫn sang [tập 7](../ep-07-horse/kich-ban.md))
 
-> Trong bài cáo ấy, Nguyễn Trãi còn dùng hai chữ, để gọi thẳng hoàng đế nhà Minh. Đó là hai chữ gì?
+> Vua Việt nếm mật. Còn Lê Lợi, có mùa đông hết lương hơn hai tháng. Ông đã làm gì, với con ngựa của mình?
+
+Câu móc cũ hỏi hai chữ gọi hoàng đế nhà Minh ("giảo đồng", BN18). Bỏ vì tập 7 không trả lời câu đó; để dành cho tập BN18.
 
 ## Bảng cảnh (bản 2, mốc lấy từ giọng)
 
@@ -65,7 +67,9 @@ Hình sinh từ `canh3d.py`, chữ từ `canh.py`. Ảnh **đậm** vẽ thêm c
 | 78–85 | không phải Đại Việt ta | Lùi lên cao khỏi núi sông | nuisong |
 | 85–90,7 | để diệt nước Ngô | Chữ "Ngô" bằng hạt vàng, vỡ tan ở chữ cuối | ngo-mat-nuoc |
 | 90,7–96 | Bình Ngô đại cáo | Xé giấy; tên bài khắc lên bia đúng lúc đọc | bia |
-| 96–102,8 | Hai chữ gì? | Ngòi bút, rồi triều đình nhà Minh | trai, bac |
+| 96–98 | Vua Việt nếm mật | Câu Tiễn nhìn túi mật | nem-mat |
+| 98–102 | Hết lương · hơn hai tháng | Mực loang sang Lê Lợi bên đống lửa, con ngựa đứng cạnh | ngua-ben-lua (ảnh của tập 7) |
+| 102–105 | Ông đã làm gì với con ngựa của mình? · Xem tiếp ở tập 7 | Cận cảnh người và ngựa nhìn nhau | ngua-gan (cắt từ ngua-ben-lua) |
 
 Ảnh chung lấy từ `../images`. Ảnh in đậm đặt mới, phỏng dựng, không phải chân dung/tư liệu khảo cổ. Không dùng lật ngang. Chữ do code ghép. Tập này không miêu tả việc Câu Tiễn thật sự ngủ trên củi gai: Sử ký chỉ chép nếm mật, còn thành ngữ ghép hai việc vào về sau. Cảnh túi mật và củi gai ở hook/xướng là hình tượng của câu thơ.
 

@@ -1,6 +1,6 @@
 """Trộn nhạc của kênh và âm FX theo cue. Không thu lại hoặc đổi giọng người dùng."""
 from tieng import *
-from tl import cue,T0,B0,PREVIEW
+from tl import cue,T0,B0,SK,PREVIEW
 
 MO=ST[0][2]; TA=sau(ST); BI=B0
 COI=cue("Thua vua Ngô",BI); MAT=cue("Sử ký chép",COI)
@@ -12,11 +12,11 @@ CH=cue("Nước Việt ấy",NT)
 VIET=cue("Vua Việt nếm mật",CH)
 NGO=cue("để diệt nước Ngô",VIET)
 TITLE=cue("Bình Ngô đại cáo",NGO)
-MOC=cue("Trong bài cáo ấy",TITLE)
-MOI=cue("Đó là hai chữ gì",MOC); MOC2=cue("để gọi thẳng",MOC); H0=cue("là vua nước nào")
+MOC=cue("Vua Việt nếm mật",TITLE)
+MOI=cue("Ông đã làm gì",MOC); MOC2=cue("Còn Lê Lợi",MOC); H0=cue("là vua nước nào")
 # Voice: source recordings are preserved at natural speed. Preview is never a final render.
 tho=np.zeros((N,2)) if PREVIEW else seg("audio/tho.wav",ST,2.4)
-v=giong(tho,seg("audio/binh.wav",SB,3.2))
+v=giong(tho,seg("audio/binh.wav",SB,3.2)+seg("audio/ket.mp3",SK,3.7))
 # Nhạc cùng series, do tài khoản ElevenLabs của kênh tạo và đã lưu trong repo.
 mus(0,8.0,0,.42,.02,1.3)
 mus(19.9,28.95,MO-.8,.36,.7,1.0)
@@ -26,6 +26,7 @@ mus(19.9,28.9,TA-5.0,.29,1.0,2.0)
 mus(19.9,28.9,MAT-.4,.16,1.0,1.7)
 mus(38,46,NAM-.15,.28,.7,2.4)
 mus(19.9,28.5,TITLE-.5,.25,.3,2.)
+mus(38,46,MOC2-.2,.20,1.2,2.2)      # móc: nền căng dần dưới chuyện con ngựa
 # Trầm nền duy trì nhịp chậm; gần như tắt ngay trước điểm chốt.
 drone([0,MO,TA,BI,COI,MAT,NHUC,CV,NAM,NT,CH,VIET,NGO,TITLE-.25,TITLE,MOC,KET,DUR],
       [.65,.55,.65,.58,.75,.50,.40,.65,.60,.48,.42,.45,.48,.19,.82,.6,.70,0])
@@ -44,7 +45,7 @@ def lua(a,b,g):
     """lửa trại: nền ấm và tiếng nổ tí tách"""
     n=int((b-a)*SR); x=sosfilt(butter(2,[120,900],"band",fs=SR,output="sos"),rng.standard_normal(n))*np.sin(np.pi*np.linspace(0,1,n))**.5; put(bed,x,a,g)
     for _ in range(int((b-a)*7)): put(bed,chip()*rng.uniform(.2,1.),a+rng.uniform(.1,b-a-.2),g*2.2,rng.uniform(-.5,.5))
-sam(SET+.03,.62); sam(SET+1.05,.26,2.6); mua(SET-.3,T0[3]+.2,.05); lua(T0[3]-.2,T0[4]+.2,.10)
+sam(SET+.03,.62); sam(SET+1.05,.26,2.6); mua(SET-.3,T0[3]+.2,.05); lua(T0[3]-.2,T0[4]+.2,.10); lua(MOC2-.3,KET+.4,.09)
 gio([(T0[1]-.2,1.4,.09),(T0[7]-.1,2.2,.06),(T0[9]-.35,1.2,.12)])
 put(fx,lap_lanh(2.4),VO,.42); put(fx,drum(46,1.6),VO,.62)
 CT=TITLE                            # khắc bia: Bình / Ngô / đại cáo

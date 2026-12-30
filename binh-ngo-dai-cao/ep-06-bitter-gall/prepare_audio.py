@@ -13,6 +13,9 @@ import numpy as np
 SR=48000
 AUDIO=Path("audio")
 
+# File chốt thu kèm câu móc cũ. Phim không dùng nữa (tl.py cắt ở CHOT_HET), nhưng vẫn cần để căn chữ.
+MOC_CU="Trong bài cáo ấy, Nguyễn Trãi còn dùng hai chữ, để gọi thẳng hoàng đế nhà Minh. Đó là hai chữ gì?"
+
 def script():
     sec={}
     for section in re.split(r"^### ",Path("kich-ban.md").read_text().split("## Bảng cảnh")[0],flags=re.M)[1:]:
@@ -89,7 +92,7 @@ def main():
     if any([args.hook,args.binh,args.chot]):
         assert all([args.hook,args.binh,args.chot]),"Cần cả 3 file hook/binh/chot"
         offset=0; merged=[]; allwords=[]; parts["binh"]={}
-        for name,path,txt in (("hook",args.hook,sc["Hook"]),("binh",args.binh,sc["Bình"]),("chot",args.chot,sc["Chốt"]+" "+sc["Móc"])):
+        for name,path,txt in (("hook",args.hook,sc["Hook"]),("binh",args.binh,sc["Bình"]),("chot",args.chot,sc["Chốt"]+" "+MOC_CU)):
             raw,review=align(path,txt,model,args.asr_dir); samples=decode(path)
             begin=len(allwords); sec=offset/SR
             allwords.extend(dict(text=w["text"],start=round(w["start"]+sec,3),end=round(w["end"]+sec,3)) for w in raw)
