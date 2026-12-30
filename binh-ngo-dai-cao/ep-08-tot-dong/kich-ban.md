@@ -46,6 +46,8 @@ Mã BN30 trong [backlog](../BACKLOG.md) · dạng **Trận**. **Lời đã duy�
 
 ### C. Xướng (giọng thơ của kênh)
 
+> Đem đại nghĩa để thắng hung tàn,
+> Lấy chí nhân để thay cường bạo.
 > Trận Bồ Đằng sấm vang chớp giật,
 > Miền Trà Lân trúc chẻ tro bay.
 > Sĩ khí đã hăng,
@@ -73,7 +75,7 @@ Móc dẫn sang tập 9, Con mọt.
 
 ## Giọng
 
-ElevenLabs `eleven_v4`, giọng kể Bá Lực `KJmTHSk3TjHp87WObL98`, flow `RnbLAgziOSyHxHtqLyKr`, thu 30/12/2026, mỗi khối hai bản, hết 2.236 credit. Phần xướng (C) người dùng đã có sẵn, không thu lại.
+ElevenLabs `eleven_v4`, giọng kể Bá Lực `KJmTHSk3TjHp87WObL98`, flow `RnbLAgziOSyHxHtqLyKr`, thu 30/12/2026, mỗi khối hai bản, hết 2.236 credit. Phần xướng (C) là file người dùng gửi, `bndc-5.mp3` (89,4 giây): dùng từ 1,48 ("Đem đại nghĩa") tới sau "ngàn năm" (42,36). Bốn câu sau đó là của tập 9.
 
 | File | Gồm | Bản dùng | Bản còn lại |
 | --- | --- | --- | --- |
@@ -81,13 +83,22 @@ ElevenLabs `eleven_v4`, giọng kể Bá Lực `KJmTHSk3TjHp87WObL98`, flow `Rnb
 | B | B3, B4 | `6l5Hlw1WSiY23Vbvx6Bd` | `KqTiZg2iahudoddAOx8V` |
 | D | Bình, chốt, móc | `Jis5T9Bcm90t7UXMJTtS` | `2qTsIfCajMIcXX1RP3Ej` (chữ "Ninh Kiều" nghe thành "Minh Kiều") |
 
-## Cảnh động
+## Hình
 
-Ảnh thành video bằng `kling-2.5-turbo` trong cùng flow, 5 giây, 1080×1920, 24 fps, 1.060 credit một cảnh. Nối ảnh đầu vào `start_frame`, ảnh cuối vào `end_frame`: giữ đúng nét tranh.
+Tranh 3D, máy quay di chuyển. Đã thử biến ảnh thành video bằng Kling, người dùng không duyệt: **không làm lại**.
 
-| Cảnh | Từ ảnh | Generation | Ghi chú |
-| --- | --- | --- | --- |
-| Phục binh đứng dậy | `nam-co` → `dung-day` | `KLPLZSphqqGwbbB604BA` | Cảnh thử. Vệt sáng lạ cạnh con voi ở giây 2,9 tới 3,3: che bằng chớp và mưa khi dựng |
+| Lời xướng | Ảnh |
+| --- | --- |
+| Đem đại nghĩa | haokiet |
+| Lấy chí nhân | rong |
+| Bồ Đằng | bo-dang, sét |
+| Trà Lân | tra-lan |
+| Sĩ khí, quân thanh | xuat-quan |
+| Trần Trí, Lý An | tran-hiep, chỉ lấy nửa dưới: mặt quân Minh hoảng sợ |
+| Tây Kinh | dung-co |
+| Đông Đô | rang-dong |
+| Ninh Kiều | ninh-kieu |
+| Tốt Động | tot-dong |
 
 ## Nguồn và giới hạn
 
