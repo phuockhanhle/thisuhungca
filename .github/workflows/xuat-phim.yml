@@ -1,5 +1,5 @@
 # Xuất phim graphics-3d trên máy của GitHub: chia phim thành nhiều đoạn, mỗi máy dựng một đoạn, rồi nối lại.
-# Chỉ dựng HÌNH, không có tiếng: giọng đọc không nằm trong repo công khai. Ghép tiếng, logo sau bằng `github.py ghep`.
+# Ra phim câm đã có logo và chữ ký: giọng đọc không nằm trong repo công khai. Ghép tiếng sau bằng `github.py ghep`.
 # Cách chạy: .claude/skills/graphics-3d/references/xuat-github.md
 name: Xuất phim 3D
 on:
@@ -78,7 +78,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { pattern: 'doan-*', path: doan, merge-multiple: true }
-      - name: Nối các đoạn và đếm khung
+      - name: Nối các đoạn, đếm khung, gắn logo và chữ ký
         env:
           DOAN: ${{ needs.chuan-bi.outputs.doan }}
           FPS: ${{ needs.chuan-bi.outputs.fps }}
