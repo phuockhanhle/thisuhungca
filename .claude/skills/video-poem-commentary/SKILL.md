@@ -59,7 +59,9 @@ Thơ một file, **toàn bộ lời bình một file, một lần đọc, một 
 
 ### 3. Dòng thời gian
 
-Đặt `HOOK` (số chữ phần hook trong file bình) trong `tl.py`, rồi `python3 $D moc`. Lệnh này in số thứ tự và giây của từng chữ. **Mọi thời gian trong `canh.py` lấy từ đây, không ước lượng.**
+Đặt `HOOK` (số **câu** phần hook trong file bình) trong `tl.py`, rồi `python3 $D moc`. Lệnh này in số thứ tự và giây của từng chữ. **Mọi thời gian trong `canh.py` lấy từ đây, không ước lượng.**
+
+Cần chờ hình thì dùng `dat_cau` (lặng nằm giữa hai câu), không cắt trong câu.
 
 Cần chờ hình thì dùng `dat_cau` (lặng nằm giữa hai câu), không cắt trong câu.
 

@@ -13,7 +13,7 @@
   dung.py soi 1,5.2,30                vẽ thử vài khung -> out/soi.jpg
   dung.py soat                        đi qua cả phim, báo chữ khó đọc, chữ đè chữ, cảnh tối, ảnh lặp. Chạy trước khi xuất
   dung.py khung 12.5                  một khung đủ cỡ -> out/khung.png
-  dung.py tieng                       trộn tiếng -> audio/mix.wav
+  dung.py tieng                       trộn tiếng -> audio/mix.wav, rồi tự đo giọng bình có đều không
   dung.py xuat TEN.mp4                vẽ cả phim (chạy nhiều nhân), ghép tiếng, tự kiểm
   dung.py kiem PHIM.mp4               độ dài, âm lượng, khung đen, ảnh ghép
   dung.py logo CLIP.mp4 RA.mp4        gắn logo góc và chữ ký cuối vào một clip bất kỳ
@@ -23,7 +23,7 @@ from pathlib import Path
 
 DAY = Path(__file__).resolve().parent; GOC = DAY.parent; CHUNG = GOC.parent / "shared"
 sys.path.append(str(CHUNG / "scripts"))
-from cong_cu import LENH, NEN, kiem, sh          # giong, khop, nghe, lang, nhan, kiem, logo nằm ở đây
+from cong_cu import LENH, NEN, deu, kiem, sh          # giong, khop, nghe, lang, nhan, kiem, logo nằm ở đây
 MOI = dict(os.environ, PYTHONPATH=os.pathsep.join([str(Path.cwd()), str(DAY), str(CHUNG / "scripts")]))
 
 
@@ -51,7 +51,10 @@ def main():
     if not a or a[0] in ("-h", "--help"): print(__doc__); return
     c, a = a[0], a[1:]
     if c == "moc": sys.exit(py("tl.py").returncode)
-    if c == "tieng": Path("audio").mkdir(exist_ok=True); sys.exit(py("am.py").returncode)
+    if c == "tieng":
+        Path("audio").mkdir(exist_ok=True); r = py("am.py").returncode; f = next((x for x in ("audio/binh.wav", "audio/binh.mp3") if Path(x).exists()), None)
+        if r == 0 and f and Path("audio/binh.json").exists(): deu(f)      # chỉ báo, không chặn: câu nào lệch giọng thì thu lại
+        sys.exit(r)
     if c == "soat": sys.exit(py("canh.py", "soat").returncode)
     if c in ("soi", "khung"):
         Path("out").mkdir(exist_ok=True); f = "out/soi.jpg" if c == "soi" else "out/khung.png"; r = py("canh.py", c, a[0], f).returncode; print("Nhìn:", f) if r == 0 else None; sys.exit(r)
