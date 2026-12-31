@@ -43,6 +43,51 @@ def tach(ws, dat, nghi=.28, toi_da=.65):
     return o
 
 
+def cac_cau(ws):
+    """[(chữ đầu, chữ cuối)]: các câu trọn vẹn, cắt ở . ? !"""
+    o = []; a = 0
+    for i, w in enumerate(ws):
+        if w["text"].rstrip('”"')[-1:] in ".?!" or i == len(ws) - 1: o.append((a, i)); a = i + 1
+    return o
+
+
+def dat_cau(ws, moc, wav, nghi=.35):
+    """Xếp lời kể lên phim, MỖI CÂU LÀ MỘT KHỐI. moc: giây phim muốn câu thứ i bắt đầu, None là nối tiếp câu trước.
+    Lặng chỉ nằm giữa hai câu, không bao giờ nằm trong câu: chèn lặng giữa câu nghe giật (tập 8, bản 1).
+    Câu trước chưa dứt thì câu sau tự lùi, cách ít nhất `nghi` giây. Chỗ cắt là điểm im nhất giữa hai câu, dò trong `wav`."""
+    import subprocess
+    import numpy as np
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(wav), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], check=True, capture_output=True).stdout, np.float32)
+    e = np.array([np.abs(x[i:i + 320]).mean() for i in range(0, len(x), 160)])      # mỗi 10 ms
+    C = cac_cau(ws); assert len(moc) == len(C), f"có {len(C)} câu nhưng {len(moc)} mốc"
+    cat = [0.]
+    for (_, b), (a2, _) in zip(C, C[1:]):
+        i, j = int((ws[b]["start"] + .10) * 100), int((ws[a2]["start"] + .10) * 100); im = e[i:j] < max(.004, e[i:j].min() * 2.5); k = m = 0; tot = (0, i + int(e[i:j].argmin()), i + int(e[i:j].argmin()))
+        for n, v in enumerate([*im, False]):
+            if v: k += 1
+            else:
+                if k > tot[0]: tot = (k, i + n - k, i + n)
+                k = 0
+        cat.append((tot[1] + tot[2]) / 200)
+    cat.append(len(x) / 16000); o = []; f = 0.
+    for n, (a, b) in enumerate(C):
+        i, j = int(cat[n] * 100), int(cat[n + 1] * 100); on = np.where(e[i:j] > .003)[0]; dau, cuoi = (i + on[0]) / 100, (i + on[-1]) / 100
+        A, B = max(cat[n], dau - .10), min(cat[n + 1], cuoi + .22); p = max(f, moc[n] if moc[n] is not None else f)
+        if moc[n] is not None and p - moc[n] > .02: print(f"  câu {n} lùi {p - moc[n]:.2f} giây vì câu trước chưa dứt: {' '.join(w['text'] for w in ws[a:a + 5])}...")
+        o.append(tuple(round(float(v), 3) for v in (A, B, p - (dau - A)))); f = p + (cuoi - dau) + nghi
+    return o
+
+
+def kiem_giat(ws, segs, cho=.12):
+    """Dừng nếu có chỗ chèn thêm lặng vào giữa câu. ws: chữ của lời bình; segs: SB trong tl.py"""
+    het = [ws[b]["start"] for _, b in cac_cau(ws)]; loi = []
+    for (a, b, f), (a2, _, f2) in zip(segs, segs[1:]):
+        them = (f2 - f) - (a2 - a)
+        i = max([k for k, w in enumerate(ws) if w["start"] < b - .02], default=None)
+        if them > cho and i is not None and i + 1 < len(ws) and ws[i]["start"] not in het: loi.append(f"thêm {them:.2f} giây sau chữ '{ws[i]['text']}' ({' '.join(w['text'] for w in ws[max(0, i - 3):i + 3])})")
+    assert not loi, "Chèn lặng vào giữa câu, nghe sẽ giật. Dùng dat_cau():\n  " + "\n  ".join(loi)
+
+
 def sau(segs):
     """giây phim lúc đoạn cuối kết thúc"""
     a, b, f = segs[-1]; return round(f + b - a, 2)

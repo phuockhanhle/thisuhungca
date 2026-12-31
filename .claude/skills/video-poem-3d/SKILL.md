@@ -31,7 +31,7 @@ Hình do skill `graphics-3d` dựng, ảnh do `graphics-image` xin từ ChatGPT:
 `$D` là `python3 .claude/skills/graphics-3d/scripts/dung.py`, `$V` là `.claude/skills/video-poem-3d/scripts`, `$C` là `.claude/skills/shared/scripts/cong_cu.py`.
 
 1. **Chốt lời.** Đối chiếu nguyên văn ít nhất hai nguồn, ghi dị bản, ghi ai dịch.
-2. **Giọng.** Cả bài đọc một lần. Cách thu, lấy mốc chữ: [shared/giong-doc.md](../shared/giong-doc.md). Cần thời gian cho hình thì chèn lặng *giữa* câu bằng `tieng.doan_giong`, không kéo giãn giọng.
+2. **Giọng.** Cả bài đọc một lần. Cách thu, lấy mốc chữ: [shared/giong-doc.md](../shared/giong-doc.md). Cần thời gian cho hình thì chèn lặng giữa **hai câu trọn vẹn** (không vào trong câu) bằng `tieng.doan_giong`, không kéo giãn giọng.
 3. **Tra trang phục, vũ khí, kiến trúc đúng thời,** lưu nguồn. Rồi mới xin ảnh.
 4. **Ảnh** theo `graphics-image`. Rút bảng màu trước, dùng chung cho mọi ảnh và cho `canh.json`.
 5. **Dựng cảnh** theo `graphics-3d`. Mốc `vao` của chữ là mốc giọng cộng giây đặt giọng. Đầu cảnh đặt sớm hơn chữ đầu của câu khoảng 0,3 giây.

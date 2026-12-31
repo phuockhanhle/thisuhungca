@@ -24,7 +24,11 @@ def chup(ds):
 
 def ve(i0, i1):
     f = R / f"doan-{i0:05d}.mp4"
-    subprocess.run(["npx", "--yes", HF, "render", ".", "--fps", str(FPS), "--crf", "10", "--start", f"{i0 / FPS:.5f}", "--end", f"{i1 / FPS:.5f}", "-o", f.name, *GPU, "--quiet"], check=True, cwd=R, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for lan in (1, 2):      # trình duyệt đôi khi chết giữa chừng khi máy bận: thử lại một lần
+        r = subprocess.run(["npx", "--yes", HF, "render", ".", "--fps", str(FPS), "--crf", "10", "--start", f"{i0 / FPS:.5f}", "--end", f"{i1 / FPS:.5f}", "-o", f.name, *GPU, "--quiet"], cwd=R, capture_output=True, text=True)
+        if r.returncode == 0: break
+        print(f"lỗi lần {lan} ở {i0 / FPS:.1f} giây", flush=True)
+    else: sys.exit((r.stdout + r.stderr)[-2500:])
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(f), "-start_number", str(i0), "-q:v", "2", str(K / "%05d.jpg")], check=True); f.unlink()
 
 

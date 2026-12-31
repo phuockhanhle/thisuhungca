@@ -8,41 +8,34 @@ Mã BN30 trong [backlog](../BACKLOG.md) · dạng **Trận**. **Đã dựng xong
 
 ## Lời đọc
 
+Lời bản 2 (31/12/2026): nối các mẩu câu ngắn thành câu liền, đổi "phục binh đứng dậy" thành "phục binh tràn ra đánh giặc" theo ý người dùng.
+
 ### A. Hook
 
-> Canh năm. Mấy nghìn người nằm im trong đêm, chờ một tiếng pháo.
-> Tiếng pháo ấy, vốn là ám hiệu của giặc.
+> Canh năm, mấy nghìn người nằm im trong đêm, chờ một tiếng pháo. Tiếng pháo ấy vốn là ám hiệu của giặc.
 
 ### B1. Mười vạn
 
-> Mùa đông năm một nghìn bốn trăm hai mươi sáu. Vương Thông, tổng binh nhà Minh, dẫn mười vạn quân ra khỏi Đông Quan. Chia ba đường. Trại nối trại, mấy chục dặm.
-> Đứng chắn trước họ, là Lý Triện, với vài nghìn quân.
+> Mùa đông năm một nghìn bốn trăm hai mươi sáu, Vương Thông, tổng binh nhà Minh, dẫn mười vạn quân ra khỏi Đông Quan. Quân chia ba đường, trại nối trại mấy chục dặm. Đứng chắn trước họ là Lý Triện, với vài nghìn quân.
 
 ### B2. Voi và chông
 
-> Trận đầu, ông giấu voi trong đồng, cho quân giả thua mà chạy. Giặc đuổi theo, sa xuống ruộng lầy. Voi xông ra. Cánh quân thứ nhất, vỡ.
-> Trận sau, giặc dùng lại đúng mẹo ấy. Chúng vứt khiên, giả thua mà chạy. Voi ta đuổi theo, giẫm lên khiên. Trong khiên, là chông sắt.
-> Lý Triện phải lui về Cao Bộ, sai người đi gọi cứu.
+> Trận đầu, ông giấu voi trong đồng, cho quân giả thua mà chạy. Giặc đuổi theo, sa xuống ruộng lầy. Voi xông ra, cánh quân thứ nhất vỡ trận.
+> Trận sau, giặc dùng lại đúng mẹo ấy. Chúng vứt khiên, giả thua mà chạy. Voi ta đuổi theo, giẫm lên khiên, mà trong khiên là chông sắt. Lý Triện phải lui về Cao Bộ, sai người đi gọi cứu.
 
 ### B3. Tên do thám
 
-> Đinh Lễ, Nguyễn Xí, nhận được tin. Ba nghìn quân, hai con voi, đi ngay trong đêm.
-> Vừa tới nơi, bắt được một tên do thám. Hắn khai: quân Minh đang vòng ra sau lưng. Hễ pháo nổ, hai mặt cùng đánh.
-> Không ai rút. Chỉ có một lệnh truyền xuống: Nghe pháo, nằm im.
+> Đinh Lễ và Nguyễn Xí nhận được tin, đem ba nghìn quân và hai con voi đi ngay trong đêm. Vừa tới nơi, họ bắt được một tên do thám. Hắn khai quân Minh đang vòng ra sau lưng, hễ pháo nổ thì hai mặt cùng đánh. Không ai rút lui. Chỉ có một lệnh truyền xuống, nghe pháo thì nằm im.
 
 ### B4. Tiếng pháo
 
-> Canh năm. Đinh Lễ, tự cho nổ pháo.
+> Canh năm, Đinh Lễ tự cho nổ pháo.
 >
 > *(pháo nổ, rồi im hẳn)*
 >
-> Không một ai nhúc nhích.
-> Vương Thông nghe, tưởng quân mình đã tới nơi, thúc cả đại quân qua sông.
-> Thượng thư Trần Hiệp can: đất này hiểm, e có phục binh. Vương Thông, không nghe.
-> Trời mưa. Đường lầy. Người ngựa lún trong bùn, hàng ngũ rối tung.
+> Không một ai nhúc nhích. Vương Thông nghe, tưởng quân mình đã tới nơi, thúc cả đại quân qua sông. Thượng thư Trần Hiệp can rằng đất này hiểm, e có phục binh, nhưng Vương Thông không nghe. Trời mưa, đường lầy, người ngựa lún trong bùn, hàng ngũ rối tung.
 >
-> Rồi, cỏ động.
-> Tốt Động. Chúc Động. Bốn phía, phục binh đứng dậy!
+> Rồi cả cánh đồng cỏ lay động. Từ Tốt Động tới Chúc Động, bốn phía phục binh tràn ra đánh giặc.
 
 ### C. Xướng (giọng thơ của kênh)
 
@@ -61,27 +54,25 @@ Mã BN30 trong [backlog](../BACKLOG.md) · dạng **Trận**. **Đã dựng xong
 
 ### D. Bình, chốt, móc
 
-> Sông Ninh Kiều hôm ấy, nghẽn lại, không chảy được. Đó không phải lời thơ. Toàn thư chép như vậy.
-> Sử nhà Minh cũng ghi: quân vỡ, chết hai ba vạn người.
-> Vương Thông bị thương, chạy về Đông Quan, đóng chặt cửa thành.
-> Hôm trước, ông ta đi tìm nghĩa quân mà đánh. Hôm sau, ông ta ngồi trong thành, đợi người tới cứu.
+> Sông Ninh Kiều hôm ấy nghẽn lại, không chảy được. Đó không phải lời thơ, Toàn thư chép như vậy. Sử nhà Minh cũng ghi quân vỡ, chết hai ba vạn người. Vương Thông bị thương, chạy về Đông Quan, đóng chặt cửa thành. Hôm trước, ông ta đi tìm nghĩa quân mà đánh. Hôm sau, ông ta ngồi trong thành đợi người tới cứu.
 >
-> Bốn năm trước, nghĩa quân bị vây giữa núi, ăn rễ rau mà sống.
-> Từ sáng hôm ấy, kẻ bị vây, là giặc.
+> Bốn năm trước, nghĩa quân bị vây giữa núi, ăn rễ rau mà sống. Từ sáng hôm ấy, kẻ bị vây là giặc.
 >
-> Trong số giặc chết hôm ấy, có một kẻ, Nguyễn Trãi không gọi là tướng. Ông gọi hắn, là con mọt. Hắn đã gặm những gì, của nước mình?
+> Trong số giặc chết hôm ấy, có một kẻ Nguyễn Trãi không gọi là tướng. Ông gọi hắn là con mọt. Hắn đã gặm những gì của nước mình?
 
 Móc dẫn sang tập 9, Con mọt.
 
 ## Giọng
 
-ElevenLabs `eleven_v4`, giọng kể Bá Lực `KJmTHSk3TjHp87WObL98`, flow `RnbLAgziOSyHxHtqLyKr`, thu 30/12/2026, mỗi khối hai bản, hết 2.236 credit. Phần xướng (C) là file người dùng gửi, `bndc-5.mp3` (89,4 giây): dùng từ 1,48 ("Đem đại nghĩa") tới sau "ngàn năm" (42,36). Bốn câu sau đó là của tập 9.
+ElevenLabs `eleven_v4`, giọng kể Bá Lực `KJmTHSk3TjHp87WObL98`, flow `RnbLAgziOSyHxHtqLyKr`. **Bản 2, thu 31/12/2026: toàn bộ lời kể một lần đọc, một chỉ dẫn, stability 0,8.** Hai bản, hết 1.910 credit.
 
-| File | Gồm | Bản dùng | Bản còn lại |
-| --- | --- | --- | --- |
-| A | Hook, B1, B2 | `6tlmNFTV7WWir2QMK4fu` | `iOT7UPQqOjXuM9LjlK7e` |
-| B | B3, B4 | `6l5Hlw1WSiY23Vbvx6Bd` | `KqTiZg2iahudoddAOx8V` |
-| D | Bình, chốt, móc | `Jis5T9Bcm90t7UXMJTtS` | `2qTsIfCajMIcXX1RP3Ej` (chữ "Ninh Kiều" nghe thành "Minh Kiều") |
+| File | Bản dùng | Bản còn lại |
+| --- | --- | --- |
+| `ke.mp3` (106,6 giây) | `dXeXScyKuEZeP7ykLwS2` | `bQMjjggMYPgTynylijcq` |
+
+Mốc chữ lấy bằng `cong_cu.py khop`. Bản 1 (ba khối, chín chỉ dẫn) đã bỏ: khối B cao gần gấp đôi cả bài.
+
+Phần xướng (C) là file người dùng gửi, `bndc-5.mp3` (89,4 giây): dùng từ 1,48 ("Đem đại nghĩa") tới sau "ngàn năm" (42,36). Bốn câu sau đó là của tập 9.
 
 ## Hình
 

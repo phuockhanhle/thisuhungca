@@ -17,31 +17,28 @@ Ninh Kiều|máu chảy thành sông,|tanh trôi vạn dặm,
 Tốt Động|thây chất đầy nội,|nhơ để ngàn năm.
 """
 FPS = 24
-B = doc("audio/binh.json"); T = doc("audio/tho.json")[2:96]; P = json.loads(Path("audio/parts.json").read_text())      # thơ: bỏ "Trọn hay:", dừng ở "ngàn năm."
+B = doc("audio/binh.json"); T = doc("audio/tho.json")[2:96]      # thơ: bỏ "Trọn hay:", dừng ở "ngàn năm."
 tron = lambda s: s.lower().strip('.,:;!?…“”"')
 HOOK = next(i for i, q in enumerate(B) if q["text"] == "Mùa")
 
+# Mốc HÌNH: giây cắt cảnh của 50 cảnh 3D đã vẽ (canh3d.py dùng đúng các số này). Đổi số nào là phải vẽ lại khung quanh chỗ đó.
+H2, V1, V_3, V_LT, E1, E_SA, E_XO, E2, E_DU, E_CH, E_LUI = 5.39, 9.28, 16.595, 20.435, 24.445, 27.892, 30.372, 34.514, 39.385, 42.082, 45.208
+D1, D_3, D_DT, D_KH, D_PH, D_KR, D_NG = 48.46, 50.7, 53.77, 56.06, 58.38, 61.06, 64.308
+P1, NO, G1, G_QS, G_TH, G_KN, G_M, G_NG, G_CO = 67.259, 71.093, 76.879, 79.047, 81.007, 84.667, 86.993, 89.293, 93.123
+X_T, X_C, X_D, B0 = 96.143, 97.13, 98.06, 144.7
+S_M, S_VT, S_HT, S_HS, C1, C2, C_KE, M1, KET = 152.99, 157.54, 161.76, 164.68, 169.336, 174.305, 175.563, 179.625, 189.95
 
-def cho_nghi(a, b, dat, cho, B=B):
-    """đoạn [a, b] của file nguồn đặt ở giây `dat`; cho: [(cụm chữ, số giây lặng tối thiểu sau cụm)]. Không kéo giãn giọng, chỉ chèn lặng"""
-    o = []; bd = a; f = dat
-    for cum, s in cho:
-        p = [tron(w) for w in cum.split()]; i = next(i for i in range(len(B)) if [tron(x["text"]) for x in B[i:i + len(p)]] == p and B[i]["start"] >= bd) + len(p) - 1
-        c, n = B[i]["end"], B[i + 1]["start"]; cat = c + min(.22, max(.02, (n - c) / 2)); o.append((round(bd, 3), round(cat, 3), round(f, 3))); f += cat - bd + max(0., s - (n - c)); bd = cat
-    return o + [(round(bd, 3), b, round(f, 3))]
-
-
-SB1 = cho_nghi(P["A"][0], P["A"][1], .04, [("một tiếng pháo", .75), ("của giặc", 1.25), ("hai mươi sáu", .5), ("ra khỏi Đông Quan", .45), ("mấy chục dặm", .8), ("vài nghìn quân", 1.05),
-    ("ruộng lầy", .6), ("xông ra", .75), ("vỡ", 1.1), ("mẹo ấy", .45), ("lên khiên", .75), ("chông sắt", 1.15)])
-SB1 += cho_nghi(P["B"][0], P["B"][1], round(sau(SB1) + .45, 3), [("trong đêm", .75), ("tên do thám", .45), ("cùng đánh", 1.0), ("ai rút", .55), ("truyền xuống", .6), ("nằm im", 1.35), ("Canh năm", .65), ("nổ pháo", 3.9), ("nhúc nhích", 1.2),
-    ("qua sông", .6), ("có phục binh", .5), ("không nghe", .95), ("Trời mưa", .45), ("Đường lầy", .45), ("rối tung", 1.35), ("cỏ động", 1.7), ("Tốt Động", .4), ("Chúc Động", .5)])
-ST = [(1.36, 43.35, round(sau(SB1) + 1.5, 3))]
-SB3 = cho_nghi(P["D"][0], P["D"][1], round(sau(ST) + 1.35, 3), [("chảy được", .5), ("như vậy", .9), ("vạn người", .95), ("cửa thành", .9), ("mà đánh", .6), ("tới cứu", 1.2), ("mà sống", 1.0), ("kẻ bị vây", .55), ("là giặc", 1.9), ("là tướng", .45), ("con mọt", .9)])
-SB = SB1 + SB3
-KET = round(sau(SB3) + .7, 2); DUR = round(KET + 3.1, 2)
+# Mốc LỜI: mỗi câu một mốc. Lặng chỉ nằm giữa hai câu; lời thu một lần, giữ nguyên nhịp trong câu.
+CAU = [.38, 5.35, 9.28, 16.55, 20.4, 24.3, 28.1, 30.5, 34.5, 37.3, 39.75, 45.2,       # hook, mười vạn, voi và chông
+       48.6, 53.7, 56.3, 61.0, 62.95, 67.9,                                          # tên do thám, nổ pháo
+       74.5, 76.88, 81.3, 87.5, 93.1, 96.5,                                          # qua sông, phục binh tràn ra
+       144.95, 148.9, 153.0, 157.5, 161.7, 164.75, 169.3, 174.3, 179.6, 184.0, 186.6]      # bình, chốt, móc
+ST = [(1.36, 43.35, 101.45)]
+SB = dat_cau(B, CAU, "audio/binh.wav")
+DUR = round(KET + 3.1, 2)
 Bw = xep(B, SB); Tw = xep(T, ST); DONG = chia_dong(THO, Tw)
 T0 = [round(Tw[d[0][0]][1] - .12, 3) for d in DONG]
-B0 = Bw[P["D"][2]][1] - .25; TA = sau(ST)
+TA = sau(ST)
 
 
 def cue(cum, sau_=0, cuoi=False):
@@ -52,12 +49,9 @@ def cue(cum, sau_=0, cuoi=False):
     raise ValueError(f"Không tìm thấy '{cum}' sau giây {sau_}")
 
 
-# mốc chung cho hình, chữ, tiếng
-H2 = cue("Tiếng pháo ấy"); V1 = cue("Mùa đông"); V_10 = cue("mười vạn quân"); V_3 = cue("Chia ba đường"); V_LT = cue("Đứng chắn")
-E1 = cue("Trận đầu"); E_SA = cue("Giặc đuổi theo"); E_XO = cue("Voi xông ra"); E_VO = cue("vỡ", E_XO); E2 = cue("Trận sau"); E_DU = cue("Voi ta đuổi"); E_CH = cue("Trong khiên"); E_CS = cue("chông sắt"); E_LUI = cue("Lý Triện phải lui")
-D1 = cue("Đinh Lễ"); D_3 = cue("Ba nghìn quân"); D_DT = cue("Vừa tới nơi"); D_KH = cue("Hắn khai"); D_PH = cue("Hễ pháo nổ"); D_KR = cue("Không ai rút"); D_NG = cue("Nghe pháo")
-P1 = cue("Canh năm", D_NG); NO = round(cue("nổ pháo", P1, True) + .45, 3); P_IM = cue("Không một ai"); G1 = cue("Vương Thông nghe"); G_QS = cue("thúc cả"); G_TH = cue("Thượng thư"); G_KN = cue("Vương Thông không nghe"); G_M = cue("Trời mưa"); G_NG = cue("Người ngựa"); G_CO = cue("Rồi cỏ động")
-X_T = cue("Tốt Động"); X_C = cue("Chúc Động"); X_B = cue("Bốn phía"); X_D = cue("phục binh đứng dậy")
-S1 = B0 + .25; S_TT = cue("Đó không phải"); S_M = cue("Sử nhà Minh"); S_VT = cue("Vương Thông bị thương"); S_HT = cue("Hôm trước"); S_HS = cue("Hôm sau"); C1 = cue("Bốn năm trước"); C2 = cue("Từ sáng"); C_KE = cue("kẻ bị vây"); C_G = cue("là giặc", C_KE); M1 = cue("Trong số giặc"); M_M = cue("là con mọt"); M_Q = cue("Hắn đã gặm")
+# chỗ rung, chỗ đập chữ: theo lời
+E_VO = cue("vỡ trận"); E_CS = cue("chông sắt"); C_G = cue("là giặc", C_KE - .5); M_M = cue("là con mọt"); M_Q = cue("Hắn đã gặm"); P_IM = cue("Không một ai", NO); S_TT = cue("Đó không phải"); V_10 = cue("mười vạn quân"); S1 = B0 + .25
+X_TR = cue("tràn ra")
+assert cue("nổ pháo", P1, True) < NO - .3 and SB[-1][2] + SB[-1][1] - SB[-1][0] < KET - .3 and SB[23][2] + SB[23][1] - SB[23][0] < T0[0] - .3
 
 if __name__ == "__main__": in_ra(Bw, Tw); print("T0", T0); print(f"NO={NO} B0={B0:.2f} KET={KET} DUR={DUR}")

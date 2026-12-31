@@ -5,6 +5,8 @@
   dung.py giong KET_QUA.json          lấy mp3 và mốc từng chữ từ kết quả ElevenLabs đã lưu
   dung.py nghe audio/binh.mp3 ...     nhận dạng tiếng Việt độc lập, để bắt lỗi đọc
   dung.py khop giong.mp3 "lời" --ra audio/tho.json   mốc từng chữ cho giọng tự thu
+  dung.py deu audio/binh.mp3          giọng có đều không: câu lệch giọng, thì thầm, ngắt giữa câu. Bắt buộc trước khi dựng
+  dung.py nhac audio/nhac.mp3         nhạc giọng trưởng hay thứ, nhịp, độ sáng
   dung.py lang audio/binh.mp3         in khoảng lặng, để cắt đoạn trong tl.py
   dung.py nhan THU_MUC_ANH            nhận ảnh mới: cắt 9:16, phóng nét, tính độ sâu
   dung.py moc                         in mốc giờ từng chữ trên trục phim
