@@ -17,4 +17,6 @@ Nguyên tắc cân bằng và nhạc nền: [shared/am-thanh.md](../../shared/am
 | `put(fx, âm, giây, g, pan)` | Đặt âm bất kỳ: `gong()`, `keng()`, `lap_lanh()` trong `nhac_cu.py`, hoặc `load(file)` |
 | `xuat(v, {phần:(từ,tới)}, ha=, nen=, dong=)` | Trộn, đưa về −14 LUFS, in chênh lệch giọng và nền |
 
+Trước khi trộn, `tieng.py` tự chặn nếu `SB` có đoạn chèn lặng vào giữa câu.
+
 Nền to quá thì hạ `nen` (0,95 xuống 0,78) hoặc tăng mức hạ trong `ha`.

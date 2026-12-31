@@ -13,6 +13,7 @@ Cỗ xe cầu hiền,|thường chăm chắm|còn dành phía tả.
 """
 
 FPS = 30
+GIAT_CU = True      # tập đã duyệt, có một chỗ thêm lặng ở dấu phẩy
 T = doc("audio/tho.json"); B = doc("audio/binh.json")
 HOOK = 34                          # số chữ của phần hook trong file bình
 

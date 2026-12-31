@@ -50,6 +50,12 @@ Máy không thấy những điều này. Mở từng cảnh, tắt tiếng, tr�
 - [ ] Lời thơ trên phim khớp `kich-ban.md` từng chữ. Bài có dị bản thì cả tập theo **một** bản, và con số trong lời bình không cãi với bản đó.
 - [ ] Độ dài đúng dự kiến trong kịch bản, lệch không quá 5 giây.
 
+**Tiếng** (người xem nghe ra trước khi thấy lỗi hình)
+- [ ] `python3 $D deu` trên file lời bình báo ĐỀU.
+- [ ] Không câu nào bị chèn lặng ở giữa. Nghe riêng câu chốt và câu móc.
+- [ ] Nhạc mỗi đoạn đúng tình của đoạn. Phần xướng thắng trận nghe phải vui, sáng.
+- [ ] Không có vệt cao đều (dế, rè) dưới lời; không tiếng động nào lặp hai lần trong một cảnh.
+
 ## Viết review cho người dùng
 
 Nói theo thứ tự ảnh hưởng tới người xem, không theo thứ tự giây. Mỗi lỗi: ở giây nào, người xem thấy gì, sửa thế nào. Nêu trước ba lỗi đáng sửa nhất. Điều gì máy không đánh giá được (giọng có cảm xúc không, nhạc có hợp không) thì nói rõ là chưa đánh giá.

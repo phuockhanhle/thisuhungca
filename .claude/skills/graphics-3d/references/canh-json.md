@@ -22,6 +22,8 @@ Có sẵn: `BrushWipe` cọ quét, `InkBleed` mực nở, `WatercolorDissolve` m
 
 Tham số ghi ngay trong `vao`, tên lấy ở đầu file `.glsl`: `{"kieu": "BrushWipe", "dai": 1.2, "strokes": 5, "angle": 12}`. Màu viết mã hex. Muốn kiểu khác: chép file từ [gl-transitions](https://github.com/gl-transitions/gl-transitions) vào `DU_AN/transitions/`. Loại này cần `dai` từ 1,0 trở lên mới kịp nhìn.
 
+`WatercolorDissolve` và `PaperTear` mặc định dùng giấy trắng lạnh, `BurnThrough` cháy màu cam gắt. Phim tranh giấy cũ thì đặt `"paper": "#CDB190"` và `"burnColor": "#B4602C"`.
+
 ## `dia-hinh`: thế giới dựng bằng code
 
 Chỉ dùng cho phim không có tranh. Xem luật số một trong SKILL.md.
