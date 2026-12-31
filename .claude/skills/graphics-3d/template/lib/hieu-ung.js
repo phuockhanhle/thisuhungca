@@ -1,7 +1,7 @@
 // Hiệu ứng ghép được vào mọi cảnh: lửa, khói, thứ rơi và bay, sét. Mỗi hiệu ứng là hàm của t, không có trạng thái giữa hai khung.
 import * as THREE from "./three.module.js";
 const V2=THREE.Vector2,V3=THREE.Vector3;
-const gieo=s=>{let a=(s*2654435761>>>0)||1;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+export const gieo=s=>{let a=(s*2654435761>>>0)||1;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 
 // Lửa: dải màu theo chiều cao, bị nhiễu đẩy lên theo căn bậc hai của độ cao (cách của Fuller và cộng sự 2007, qua mattatz/THREE.Fire). Khói: cột nhiễu cuộn lên, loe dần.
 const TB=`float tb(vec2 p){return abs(n4(p).r-.5)*2.+abs(n4(p*2.03+.37).g-.5)+abs(n4(p*4.1+.71).b-.5)*.5;}`;
@@ -27,7 +27,7 @@ export function thuRoi(q,B){const{G,U,SN,mau}=B,L=LOAI[q.kieu];if(!L)throw Error
   vertexShader:`attribute vec4 a,b;uniform float t,co,roi,dao,gio,mu,k;varying float al,g,v,mo;varying vec2 L;
 void main(){float gan=pow(b.x,2.2);float s=mix(.45,1.,b.x)+gan*1.3;float y=fract(a.y-t*roi*(.6+.8*b.y)*(.5+s*.5)),x=fract(a.x+t*gio*.05*(.5+s*.6)+sin(t*(.6+b.z)*1.3+b.w*40.)*.022*dao+sin(t*.37+a.z*30.)*.03*dao);
  if(k>3.5){x=fract(a.x+sin(t*(.17+.2*b.y)+a.z*30.)*.09+sin(t*.53+b.w*20.)*.03);y=.10+.50*a.y+cos(t*(.21+.2*b.z)+a.w*30.)*.045;}
- gl_Position=vec4(x*2.3-1.15,y*2.3-1.15,0.,1.);g=t*(1.+2.*b.y)*(b.z<.5?-1.:1.)+b.w*6.283;L=vec2(cos(t*(1.4+1.6*b.w)+b.z*6.283),b.w);v=b.y;mo=smoothstep(.72,1.,b.x);al=step(a.w,clamp(mu,0.,1.))*(k>3.5?pow(max(sin(t*(.8+.7*b.y)+b.w*40.),0.),3.):1.)*mix(1.,.62,mo);gl_PointSize=max(1.6,co*s*(k>3.5?1.6:1.));}`,
+ gl_Position=vec4(x*2.3-1.15,y*2.3-1.15,0.,1.);g=t*(1.+2.*b.y)*(b.z<.5?-1.:1.)+b.w*6.283;L=vec2(cos(t*(1.4+1.6*b.w)+b.z*6.283),b.w);v=b.y;mo=smoothstep(.72,1.,b.x);al=step(a.w,clamp(mu,0.,1.))*(k>3.5?pow(max(sin(t*(.8+.7*b.y)+b.w*40.),0.),3.):1.)*mix(1.,.62,mo);gl_PointSize=max(1.6,co*s*(k>3.5?1.6:1.))*${B.PX};}`,
   fragmentShader:`uniform vec3 c;uniform float k;varying float al,g,v,mo;varying vec2 L;void main(){vec2 p=(gl_PointCoord-.5)*2.;float r=length(p),a;vec3 C=c;
  if(k<.5)a=smoothstep(1.,.25,r)*.92;else if(k>3.5){a=exp(-r*r*3.2)*.55+exp(-r*r*40.);C=mix(c,vec3(1.),exp(-r*r*60.)*.7);}
  else{float cs=cos(g),sn=sin(g);p=mat2(cs,-sn,sn,cs)*p;float day=.22+.78*abs(L.x);p.y/=day;float w=k<1.5?.46*(1.-p.x*p.x)*(1.+.25*p.x):k<2.5?.60*sqrt(max(1.-p.x*p.x,0.))*(1.-.25*p.x):.5*sqrt(max(1.-p.x*p.x,0.))*(.7+.3*sin(p.x*9.+v*20.));float s=mix(.05,.32,mo);

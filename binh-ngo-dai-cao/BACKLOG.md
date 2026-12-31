@@ -51,9 +51,9 @@ Nguyễn Trãi không viết cả bài bằng một giọng: lúc lập luận, 
 
 | Tập | Mã | Dạng | Tên tập | Điều người xem mang về | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
-| 6 | BN10 | Chữ | Nếm mật nằm gai | Người nếm mật năm xưa là vua Việt, và ông diệt nước Ngô | **Làm tiếp tập này.** Có [kịch bản](ep-06-bitter-gall/kich-ban.md) và [tranh](ep-06-bitter-gall/prompt-anh.md), chờ thu giọng |
-| 7 | BN29 | Người | Con ngựa của Lê Lợi | Hết lương hai tháng, ông giết cả ngựa mình cưỡi | Đủ nguồn chính |
-| 8 | BN30 | Trận | Tốt Động: chờ tiếng pháo | Dùng chính ám hiệu của giặc để đánh giặc | Có [lời thử](kich-ban-thu-dang-moi.md) |
+| 6 | BN10 | Chữ | Nếm mật nằm gai | Người nếm mật năm xưa là vua Việt, và ông diệt nước Ngô | **Đã dựng bản 2 (3D)**, chờ duyệt · [thư mục](ep-06-bitter-gall/kich-ban.md) |
+| 7 | BN29 | Người | Con ngựa của Lê Lợi | Hết lương hai tháng, ông giết cả ngựa mình cưỡi | **Đã dựng, chờ duyệt** · [thư mục](ep-07-horse/kich-ban.md) |
+| 8 | BN30 | Trận | Tốt Động: chờ tiếng pháo | Dùng chính ám hiệu của giặc để đánh giặc | **Đã dựng bản 2, chờ duyệt** · [thư mục](ep-08-tot-dong/kich-ban.md) |
 | 9 | BN31 | Kẻ thù | Con mọt | Lý Lượng gặm từ gốc hồ tiêu tới cả nhà anh học trò | Có [lời thử](kich-ban-thu-dang-moi.md) |
 | 10 | BN20 | Trận | Liễu Thăng: hai ngày | Mười vạn quân, viên tướng sống được hai ngày | Đủ nguồn chính |
 | 11 | BN21 | Xướng | Voi uống cạn sông | Hình lớn nhất của cả bài, để nghe | Chỉ cần nguyên văn |
@@ -67,7 +67,7 @@ Nguyễn Trãi không viết cả bài bằng một giọng: lúc lập luận, 
 
 | Cuối tập | Câu móc hỏi | Tập sau trả lời |
 | --- | --- | --- |
-| 6 | Hết sạch lương, Lê Lợi cho quân ăn gì? | 7: voi, và con ngựa của ông |
+| 6 | Mùa đông hết lương hơn hai tháng, Lê Lợi đã làm gì với con ngựa của mình? | 7: Con ngựa của Lê Lợi |
 | 7 | Đạo quân đói ấy, mấy năm sau, chờ một tiếng pháo. Để làm gì? | 8: Tốt Động |
 | 8 | Có kẻ chết trong trận, bị gọi là con mọt. Hắn đã gặm những gì? | 9: Lý Lượng |
 | 9 | Vua Minh gửi thêm mười vạn quân. Viên tướng dẫn đầu sống được mấy ngày? | 10: Liễu Thăng |
@@ -202,7 +202,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 - **Hook:** Nếm mật nằm gai. Bốn chữ ai cũng thuộc. Nhưng người nếm mật ngày xưa, là vua nước nào?
 - **Lời giải:** ✅ Câu Tiễn, vua nước **Việt** thời Xuân Thu. Thua ở Cối Kê, được tha về, ông để túi mật cạnh chỗ ngồi, ăn uống đều nếm, tự hỏi: ngươi quên nỗi nhục Cối Kê rồi sao? ✅ Khoảng hai mươi năm sau, năm 473 TCN, ông diệt nước **Ngô**.
 - **Chốt:** Vua Việt nếm mật, để diệt nước Ngô. Giờ đọc lại tên bài: Bình **Ngô** đại cáo.
-- **Móc sang tập 7:** hết sạch lương, Lê Lợi cho quân ăn gì?
+- **Móc (thu lại 30/12/2026):** vua Việt nếm mật; còn Lê Lợi, có mùa đông hết lương hơn hai tháng, ông đã làm gì với con ngựa của mình? Dẫn sang tập 7. Câu cũ về "giảo đồng" để dành cho BN18.
 - **Hình:** túi mật treo trên xà (`tui-mat`, vẽ cùng bộ tập 5); củi gai; lán Lam Sơn (`lan-vang`); ngòi bút (`trai`); núi rừng.
 - **Cẩn thận:** 💭 trùng hợp hay cố ý, không ai chắc: nói "không ai dám chắc". Nước Việt của Câu Tiễn không phải Đại Việt, chỉ nói "cùng một chữ Việt". Sử ký chỉ chép chuyện **nếm mật**, không chép chuyện nằm gai; phần "nằm gai" ghép vào sau. Để ý này ở bình luận ghim.
 - **Nguồn:** Sử ký, Việt vương Câu Tiễn thế gia, [trích ở từ điển thành ngữ Bộ Giáo dục Đài Loan](https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=198&webMd=2&la=1); [nằm gai không có trong Sử ký](https://read01.com/zh-hk/QAg0MkE.html); [nguyên văn bài cáo](https://zh.wikisource.org/wiki/平吳大誥).
@@ -383,7 +383,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
   3. Đêm: Đinh Lễ, Nguyễn Xí đem hơn 3.000 quân và hai con voi tới Cao Bộ. Bắt được do thám, biết giặc định vòng ra sau lưng, nổ pháo làm hiệu.
   4. Lệnh: nghe pháo thì nằm im. Pháo nổ, giặc tưởng hiệu của mình, kéo cả vào sâu. Ba mặt phục binh nổi dậy.
 - **Ý nghĩa:** ✅ Vương Thông chạy về Đông Quan, đắp thêm lũy, chờ viện binh. Thế trận đổi vai: bên đi vây thành bên bị vây.
-- **Chốt:** hai tướng thắng trận không sống tới ngày bài cáo được đọc.
+- **Chốt:** bốn năm trước nghĩa quân bị vây giữa núi; từ sáng hôm ấy, kẻ bị vây là giặc. (Chuyện hai tướng không về để dành cho BN34.)
 - **Cẩn thận:** *Toàn thư* chép giết 5 vạn, bắt hơn 1 vạn; nguồn khác chép 2–3 vạn. Nói "theo Toàn thư" hoặc bỏ số. Tiếng pháo do bên nào nổ, câu chữ Hán không nói rõ; chỉ nói "pháo nổ".
 
 ### BN31 · Con mọt — tập 9
@@ -440,7 +440,7 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 
 ## Kho ảnh dùng chung
 
-[images/](images/) có 35 ảnh 1152×2048. 28 ảnh có độ sâu, dùng ngay; 7 ảnh tập 6 chưa có.
+[images/](images/) có 53 ảnh 1152×2048 kèm độ sâu, và một khuôn hạt, dùng ngay khi dựng.
 
 | Ảnh | Cảnh |
 | --- | --- |
@@ -468,7 +468,17 @@ Theo thứ tự trong bài cáo. Nguyên văn lấy ở Wikisource; dị bản x
 | sao-va-la | Trời gần sáng, vài ngôi sao, cây còn vài chiếc lá. Ảnh tối, nâng sáng khi dựng |
 | tui-mat | Túi mật treo trên giường củi gai (dùng cho tập 6). Ảnh tối, nâng sáng khi dựng |
 | cau-tien, coi-ke, nem-mat, vua-cay-ruong, vuong-hau-det-vai, ngo-mat-nuoc | Chuyện Câu Tiễn, vẽ cho tập 6 |
+| dung-co, loi-rung, duoi-troi, hoi-the | Dựng cờ trên núi; đoàn người lội suối; một người dưới trời giông, làng cháy; hội thề quanh lửa đêm |
+| ruong-nut, cong-do, thao-thuc, rang-dong | Người ngồi bên ruộng nứt; cổng thành đổ, rễ cây; nằm thức dưới ánh trăng; thủ lĩnh trên đèo lúc mặt trời mọc |
 | com-nguoi | Bát cơm chưa động, bản đồ không chữ, đèn; hợp tập 6 và 7 |
+| ngua-ben-lua, dat-ngua, yen-trong | Lê Lợi ngồi bên lửa với con ngựa; dắt ngựa lên dốc; chiếc yên trống treo cành (tập 7) |
+| bi-vay, noi-voi-quan, nam-co | Trại nhỏ giữa thung lũng đêm, hai con đường; thủ lĩnh nói với quân, cận mặt; quân nằm trong cỏ lau (hợp cả tập 8) |
+| linh-son, dao-mang, voi-trong-suong, dau-chan | Núi sương năm lớp, lán nhỏ; ba người đào rễ, măng; bốn con voi đi vào sương; giáo bỏ lại và dấu chân |
+| ba-duong, muoi-van, vuong-thong, tran-hiep | Bản đồ trận nhìn từ trên cao; đoàn quân Minh ra khỏi thành; Vương Thông; Trần Hiệp can (tập 8) |
+| voi-xong, khien-chong, phao-lenh, bun-lay, dung-day | Voi xông qua ruộng lầy; khiên vứt lại; đặt pháo hiệu; quân Minh sa bùn; phục binh đứng dậy (tập 8) |
+| haokiet, rong, bo-dang, tra-lan, xuat-quan, ninh-kieu, tot-dong | Ảnh video xướng cũ của người dùng, đã xoá chữ in sẵn (tập 8) |
+| vay-thanh, ngua-khong-chu | Đông Quan bị vây trong vòng lửa trại; con ngựa đứng cạnh cờ rách (tập 8) |
+| ngua-hat | Con ngựa nét trắng trên nền đen, khuôn cho hiệu ứng `hat_khoi`, không dùng làm cảnh |
 | thuyen-dem, khong-dam-len | Thuyền bị đục trong đêm; lính Minh đứng trước thuyền trống |
 
 ## Xong một tập khi

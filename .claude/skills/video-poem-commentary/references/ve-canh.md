@@ -83,3 +83,12 @@ Muốn một cảnh 3D sâu hơn (máy quay đi xuyên qua các lớp, bay qua v
 | Chữ đỏ chìm vào lửa hoặc nền xanh đen | Chọn màu theo nghĩa, không nhìn nền | `soat` báo; dùng `KEM`, chỉ tô đỏ chữ nhấn, thêm `band` |
 | Câu thơ vỡ thành 4 dòng, cắt giữa cụm | Chữ quá to so với bề ngang | Ngắt theo cụm bằng dấu gạch đứng trong `THO`, để `lines` tự co chữ |
 | Chữ Hán hiện ô vuông | Phông Việt không có chữ Hán | Dùng phông `HAN` |
+
+## Hình là cảnh 3D (từ tập 6)
+
+Cả phim vẽ bằng `graphics-3d`, engine này chỉ phủ chữ. Mẫu: `binh-ngo-dai-cao/ep-06-bitter-gall/` (`canh3d.py`, `canh.py`).
+
+1. `canh3d.py` của tập sinh `out/3d/canh.json`, mọi mốc lấy bằng `cue("lời đọc")`.
+2. `graphics-3d/scripts/dung.py xay out/3d`, rồi `so out/3d`.
+3. `scripts/ve3d.py chup 1,2,3` để xem thử, `ve3d.py het` để vẽ cả phim (đứt thì chạy lại, đoạn xong được giữ), `ve3d.py xoa A B` để vẽ lại một đoạn.
+4. `canh.py` đọc `out/3d/khung/%05d.jpg` bằng hàm `p3(t)`, phủ thơ, phụ đề, logo.

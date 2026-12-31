@@ -202,10 +202,11 @@ def S(n,f):
     if n not in SRC: SRC[n]=f()
     return SRC[n]
 def shake(t,t0,a): 
-    u=t-t0; return (0,0) if u<0 or u>.7 else (a*math.exp(-u*7)*math.sin(u*70),a*math.exp(-u*7)*math.cos(u*61))
+    u=t-t0; return (0,0) if u<0 or u>.7 else (a*math.exp(-u*7)*math.sin(u*70),a*math.exp(-u*7)*math.cos(u*61),.02*min(1,math.exp(-u*7)/.3))   # số thứ ba: độ phóng che mép, thu êm về 0 cùng cú rung
 def shift(o,s): 
-    if abs(s[0])+abs(s[1])<.3: return o
-    return cv2.warpAffine(o,np.float32([[1.02,0,s[0]-W*.01],[0,1.02,s[1]-H*.01]]),(W,H),borderMode=cv2.BORDER_REFLECT_101)
+    if abs(s[0])+abs(s[1])<.3 and len(s)<3: return o
+    z=s[2] if len(s)>2 else .02
+    return cv2.warpAffine(o,np.float32([[1+z,0,s[0]-W*z/2],[0,1+z,s[1]-H*z/2]]),(W,H),borderMode=cv2.BORDER_REFLECT_101)
 def lines(o,t,rows,y,size,col,t0,t1,gap=1.22,mw=800,dim=.2,**k):
     size=min(fit(' '.join(w[0] for w in r),SC,size,mw) for r in rows)
     for i,r in enumerate(rows): words(o,r,CX,y+i*size*gap,SC,size,col,t,t0,t1,dim=dim,**k)

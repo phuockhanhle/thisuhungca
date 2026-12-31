@@ -1,55 +1,54 @@
-# Tiến độ dựng tập 6 — 28/12/2026
+# Dựng tập 6
 
-**Đã xuất bản dựng 1 đầy đủ, chờ người dùng duyệt giọng và hình.** Bản xem thử lời bình trước đó dài 18,23 giây; bản mới gồm toàn bộ 10 câu xướng và toàn bộ lời bình.
+**Bản 2 (29/12/2026):** cả phim là cảnh 3D three.js (skill `graphics-3d`), chữ và phụ đề phủ lên bằng engine bình thơ. Bản 1 (28/12) dùng 2.5D và lặp ảnh ở phần xướng.
 
-## Giọng đã nhận (ElevenLabs, người dùng tự thu)
+## Bốn file
 
-| Đoạn | Tệp nguồn | Thời lượng |
-| --- | --- | ---: |
-| Hook | ElevenLabs_2026-12-28T22_24_44_giong-ke-chuyen-hao-hung_ivc_s50_sim75_v4.mp3 | 7,236 s |
-| Bình | ElevenLabs_2026-12-28T22_25_07_giong-ke-chuyen-hao-hung_ivc_s50_sim75_v4.mp3 | 32,209 s |
-| Chốt và móc | ElevenLabs_2026-12-28T22_26_09_giong-ke-chuyen-hao-hung_ivc_s50_sim75_v4.mp3 | 24,189 s |
-| Xướng | bndc-3.mp3 (cắt ở 36,65 s, sau “đồ hồi”) | 36,650 s |
+| File | Việc |
+| --- | --- |
+| `tl.py` | Dòng thời gian theo giọng. 24 khung mỗi giây |
+| `canh3d.py` | Danh sách 28 cảnh, máy quay, sét, lửa, mưa, hạt, chữ khắc. Mọi mốc gọi `cue("lời đọc")`, không gõ số giây. Sinh `out/3d/canh.json` |
+| `ve3d.py`, `ve3d.sh` | Vẽ khung 3D ra `out/3d/khung`, từng đoạn 8 giây. Hỏng giữa chừng thì chạy lại, đoạn xong được bỏ qua |
+| `canh.py` | Đọc khung 3D, phủ câu thơ, tiêu đề, phụ đề, logo |
 
-- Đã căn 178 âm tiết lời bình thật, giữ khoảng ngắt trong bản thu.
-- Tệp `bndc-voice-2.mp3` là đoạn khác (mở đầu "Vừa rồi, nhân họ Hồ"), không dùng thay bản xướng.
-- Bản xướng mới chứa đủ đoạn cần dùng và thêm câu tiếp theo sau khoảng lặng 36,22–37,32 s. Đã cắt ở 36,65 s, giữ nguyên tốc độ. Dùng ASR độc lập (Whisper tách cụm và Sherpa) cùng các khoảng ngừng để chỉnh mốc 82 âm tiết. Vài âm tiết không chắc là nội suy; chữ “trời”, “chốc đà”, “sách lược thao” cần nghe lại bằng tai. Giữ lời phụ đề đúng kịch bản.
-- ASR có vài chữ chưa chắc, ghi trong `audio/parts.json`; cần nghe lại tên Câu Tiễn, Cối Kê, Nguyễn Trãi và chữ Ngô. ASR không phải bằng chứng giọng đọc sai.
-
-## Dựng
-
-- `prepare_audio.py`: chuyển bản thu, căn từ bằng faster-whisper, đối chiếu kịch bản.
-- `tl.py`: timeline từ bản thu, tự tính lại thời lượng khi có xướng.
-- `canh.py`: chuyển động 2.5D, phụ đề, tiêu đề, điểm nhấn; bảy depth map trong `../images` tạo từ tranh đã duyệt.
-- `am.py`: phối giọng, nhạc nền và hiệu ứng theo engine của kênh. OpenMontage bridge đã setup/preflight; render bằng engine 2.5D hiện có, không đổi phong cách.
-- Cấm xuất bản đầy đủ khi thiếu xướng; chế độ THISU_PREVIEW chỉ để soát hình, THISU_SAMPLE chỉ xuất khoảng có lời bình thật không cắt qua xướng chưa thu.
-- Timeline thật: 105,91 s (8,0 s mở; 8,0–44,65 s xướng; 45,31 s bắt đầu bình; 78,07 s vào chốt; 96,17 s vào móc; 102,81 s chữ ký). Dài hơn chuẩn 85–95 s vì giữ đầy đủ đoạn thơ dài đã chọn và nguyên tốc độ bản thu.
-- Sửa title khung người viết thành “Lam Sơn”, tránh nhầm tranh người viết với chân dung Lê Lợi.
-
-## Soát
-
-- Đã soát frame và sửa các vị trí chữ khó đọc; kiểm thử tự động không báo cảnh báo.
-- Đoạn xem thử: −14,0 LUFS, true peak −4,3 dBFS; không lỗi giải mã khung hình. Chưa phải bản duyệt cuối.
-- Bản đủ xướng: đã xem 25 khung đại diện, máy soát lại không báo cảnh báo. Giọng cao hơn nền 16,1 dB (hook), 14,2 dB (xướng), 18 dB (bình). Cần duyệt bằng tai các chỗ ASR chưa chắc; chưa xác nhận bản dịch từ bản in.
-
-### Kết quả MP4
-
-- Tên file giao: `Thi-Su-Hung-Ca-Tap-6-Nem-Mat-Nam-Gai.mp4`, 105,91 s, 1080×1920, 30 fps, 3177 khung, H.264 + AAC, 54.021.685 byte.
-- −14,0 LUFS, đỉnh thật −2,0 dBFS, không báo khung đen; ffmpeg giải mã đủ không lỗi. Mốc biến đổi hình là các lần cắt cảnh đã định; đã xem ảnh ghép của bản MP4 thật.
-- Nhận dạng độc lập trên MP4 xác nhận đủ phần mở, xướng, bình, chốt và câu móc “hai chữ gì”; không có câu thơ tiếp theo thừa sau “đồ hồi”. Vẫn cần người dùng nghe chính tả/phát âm và cảm xúc. Lưu ý phụ đề giữ lời kịch bản trong các âm tiết chưa chắc.
-- File MP4 riêng tư đã giao qua thư viện, không đưa audio hoặc video lên repo.
-
-## Tiếp tục từ thư mục này
-
-Đảm bảo đã cài phụ thuộc engine của kênh, ffmpeg, faster-whisper. Các MP3/WAV nguồn và video xuất không lưu vào git.
+## Chạy lại từ đầu
 
 ```bash
-python prepare_audio.py --hook /path/hook.mp3 --binh /path/binh.mp3 --chot /path/chot.mp3 --tho /path/bndc-3.mp3 --reuse-tho-timing
-D=../../.claude/skills/video-poem-commentary/scripts/dung.py
-python "$D" moc
-python "$D" soat
-python "$D" tieng
-python "$D" xuat Binh-Ngo-dai-cao-tap-6.mp4
+S=../../.claude/skills
+export PYTHONPATH=$PWD/$S/shared/scripts:$PWD/$S/video-poem-commentary/scripts
+python3 canh3d.py
+python3 $S/graphics-3d/scripts/dung.py xay out/3d
+python3 $S/graphics-3d/scripts/dung.py so out/3d        # mọi cảnh phải ĐẠT
+bash ve3d.sh                                            # máy 2 nhân không GPU: khoảng 1 giờ
+D=$S/video-poem-commentary/scripts/dung.py
+python3 $D soi 1,9,15.5,62,89.3,94
+python3 $D tieng && python3 $D xuat Binh-Ngo-dai-cao-tap-6-ban-2.mp4
 ```
 
-Nếu đã có `audio/binh.wav`, không cần chạy lại ba bản bình: chỉ `python prepare_audio.py --tho /path/bndc-3.mp3 --reuse-tho-timing`. Cờ này giữ mốc đã soát và tự cắt file thu gốc ở 36,65 giây. Nếu dùng một bản đọc khác thì bỏ cờ, căn lại và soát lại trước khi xuất. Có thể chỉ định model ASR cục bộ với `--model`.
+Xem thử vài khung cho nhanh: `python3 ve3d.py chup 9,15.5,40`, rồi `soi` cùng các giây đó. Sửa một cảnh thì xoá khung của đoạn 8 giây chứa cảnh đó trong `out/3d/khung` rồi chạy lại `ve3d.sh`.
+
+## Giọng (người dùng tự thu bằng ElevenLabs)
+
+| Đoạn | Tệp nguồn | Dài |
+| --- | --- | ---: |
+| Hook | ElevenLabs_2026-12-28T22_24_44_… | 7,236 s |
+| Bình | ElevenLabs_2026-12-28T22_25_07_… | 32,209 s |
+| Chốt | ElevenLabs_2026-12-28T22_26_09_…, chỉ dùng tới hết "Bình Ngô đại cáo." (`CHOT_HET` trong `tl.py`) | 17,055 s |
+| Móc | `audio/ket.mp3`, ElevenLabs `eleven_v4`, giọng giong-ke-chuyen-hao-hung, bản `kQfMBLfAAlvkYu5BJmRg` (bản kia: `FCItDSettaM5ffEZIdQ7`), flow `g1uFg0XfArxILfhP9aia` | 8,64 s |
+| Xướng | bndc-3.mp3, cắt ở 36,65 s sau chữ "đồ hồi" | 36,650 s |
+
+Mốc từng chữ đã soát nằm trong `audio/*.json`, không cần căn lại. Ghép lại `binh.wav` và `tho.wav`:
+
+```bash
+python3 prepare_audio.py --hook HOOK.mp3 --binh BINH.mp3 --chot CHOT.mp3 --tho bndc-3.mp3 --reuse-tho-timing
+```
+
+Vài chữ máy nhận dạng không chắc (ghi trong `audio/parts.json`): "trời", "chốc đà", "sách lược thao". Phải nghe bằng tai.
+
+## Điều học được
+
+- `van_giay` để 0,05. Đặt 0,5 là tranh lốm đốm.
+- Độ tiến của cảnh `lop` quá 1,1 thì vật ở gần rách khỏi nền. Muốn cận hơn thì cắt ảnh trước, như `tui-mat-gan`.
+- `den_sang` trên 0,5 làm ảnh đêm ngả cam, `so` sẽ báo lệch.
+- Câu thơ dài thì lật trang: vế đầu hiện trước, vế sau thay vào. Chữ to gần gấp rưỡi so với nhồi hai vế một lúc.
+- Chữ hạt (`hat`) cần nền tối phía sau bằng khoá `nen`, đừng phủ dải tối ở `canh.py` lên trên nó.

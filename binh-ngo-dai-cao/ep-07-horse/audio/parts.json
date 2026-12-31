@@ -1,0 +1,21 @@
+{
+ "nhap": false,
+ "hook": [
+  0,
+  7.68,
+  18
+ ],
+ "binh": [
+  7.93,
+  57.21
+ ],
+ "tho": [
+  0,
+  15.36
+ ],
+ "nguon": [
+  "audio/A.mp3",
+  "audio/B.mp3",
+  "audio/C.mp3"
+ ]
+}

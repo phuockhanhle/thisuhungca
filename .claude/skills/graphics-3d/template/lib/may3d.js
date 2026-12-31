@@ -4,7 +4,8 @@ import * as THREE from "./three.module.js";
 import K from "./data.js";
 import {canhDiaHinh} from "./dia-hinh.js";
 import {luaKhoi,thuRoi,tiaSet} from "./hieu-ung.js";
-const W=1080,H=1920,V2=THREE.Vector2,V3=THREE.Vector3,C3=THREE.Color,RAD=Math.PI/180;
+import {maDen,denKhoi,doanDuoc,hatKhoi} from "./khoi.js";
+const CO=+new URLSearchParams(location.search).get("co")||K.co||1,W=Math.round(1080*CO),H=Math.round(1920*CO),PX=CO.toFixed(4),V2=THREE.Vector2,V3=THREE.Vector3,C3=THREE.Color,RAD=Math.PI/180;
 const R=new THREE.WebGLRenderer({canvas:document.getElementById("c"),preserveDrawingBuffer:true,antialias:false});
 R.setSize(W,H,false);R.outputColorSpace=THREE.LinearSRGBColorSpace;R.autoClear=false;R.setClearColor(0,1);
 let seed=K.hat_giong||7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -36,26 +37,37 @@ const anh=u=>new Promise((o,k)=>{const i=new Image;i.onload=()=>o(i);i.onerror=k
 const RUNG=(K.vfx.rung||[]);const rung=(t,n=7,w=55)=>{let s=0;for(const[d,g=1]of RUNG)if(t>=d&&t<d+1.2)s+=g*Math.exp(-(t-d)*n)*Math.sin((t-d)*w);return s};
 const den3=ds=>{const o=(ds||[]).slice(0,4).map(q=>new THREE.Vector4(q[0],q[1],q[2],q[3]));while(o.length<4)o.push(new THREE.Vector4(0,0,1,0));return o};
 
-const B3={THREE,V3,R,G,U,SN,M,mau,track,cl,ss,mix,tai:(...a)=>tai(...a),rung,W,H,RAD};      // đồ nghề đưa cho dia-hinh.js và hieu-ung.js
+const B3={THREE,V3,R,G,U,SN,M,mau,track,cl,ss,mix,tai:(...a)=>tai(...a),rung,W,H,PX,RAD};      // đồ nghề đưa cho dia-hinh.js và hieu-ung.js
+
+// lưới của một lớp chỉ giữ những ô có hình. Lớp trên phần lớn trong suốt, vẽ cả tấm là tính thừa; bỏ ô rỗng thì hình không đổi mà nhanh hơn hẳn
+function luoiCoHinh(g,im,lan,nx=96,ny=170){
+ const w=im.width,h=im.height,v=document.createElement("canvas");v.width=w;v.height=h;const x=v.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0);const dd=x.getImageData(0,0,w,h).data,B=16,bw=Math.ceil(w/B),bh=Math.ceil(h/B),o=new Uint8Array(bw*bh);
+ for(let j=0,i=3;j<h;j++)for(let k=0;k<w;k++,i+=4)if(dd[i])o[(j/B|0)*bw+(k/B|0)]=1;
+ const guong=a=>{a=Math.abs((a+1)%2+(a+1<0?2:0)-1)||0;return a},co=(x0,x1,y0,y1)=>{for(let y=y0;y<=y1+.5/bh;y+=.5/bh)for(let a=x0;a<=x1+.5/bw;a+=.5/bw)if(o[Math.min(bh-1,(1-guong(y))*bh|0)*bw+Math.min(bw-1,guong(a)*bw|0)])return true;return false};
+ const cu=g.index.array,moi=[],q=u=>(u-.5)*1.5+.5;for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)if(co(q(i/nx)-lan,q((i+1)/nx)+lan,q(1-(j+1)/ny)-lan,q(1-j/ny)+lan)){const k=(j*nx+i)*6;for(let e=0;e<6;e++)moi.push(cu[k+e])}
+ const n=new THREE.BufferGeometry();for(const k in g.attributes)n.setAttribute(k,g.attributes[k]);n.setIndex(moi);return n}
 
 // ================= CẢNH "lop": một ảnh phẳng tách lớp, máy quay đi thật giữa các lớp
 function canhLop(c){
  const zg=c.gan||3,zx=c.xa||13,tan=Math.tan((c.goc||52)*RAD/2),cam=new THREE.PerspectiveCamera(c.goc||52,W/H,.05,300),S=new THREE.Scene();cam.rotation.order="YXZ";const lop=[];
- const u0={...G,...U({cS:mau(c.mau_suong||M.suong),suong:c.suong??.35,vai:c.vai??1,den:den3(c.den_sang),cD:mau(M.sang),toi:c.toi||0,net:.5,mo:0})},them=[];
- return{cam,async tai(){const n=c.so_lop,sau=await tai(c.anh+"_sau.png",0);const g=new THREE.PlaneGeometry(1,1,96,170);
-   for(let i=0;i<n;i++){const map=await tai(`${c.anh}_${i}.${i?"png":"jpg"}`,1,1);const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{...u0,map:{value:map},sau:{value:sau}},transparent:i>0,depthTest:false,depthWrite:false,
+ const u0={...G,...U({cS:mau(c.mau_suong||M.suong),suong:c.suong??.35,vai:c.vai??1,den:den3(c.den_sang),cD:mau(M.sang),toi:c.toi||0,net:.5,mo:0})},them=[],DK=c.den_khoi||c.nen_toi!==undefined?denKhoi(c.den_khoi,B3,c.nen_toi):null;if(DK)Object.assign(u0,DK.u);
+ return{cam,async tai(){const n=c.so_lop,sau=await tai(c.anh+"_sau.png",0),soDen=Math.min(4,(c.den_sang||[]).length),moMax=Array.isArray(c.mo)?Math.max(...c.mo.map(q=>q[1])):c.mo||0,lan=.008+(moMax>.01?.0145*moMax+2**(2.14*moMax)/1152:0);const g=new THREE.PlaneGeometry(1,1,96,170);
+   for(let i=0;i<n;i++){const map=await tai(`${c.anh}_${i}.${i?"png":"jpg"}`,1,1);const m=new THREE.Mesh(i?luoiCoHinh(g,map.image,lan):g,new THREE.ShaderMaterial({uniforms:{...u0,map:{value:map},sau:{value:sau}},transparent:i>0,depthTest:false,depthWrite:false,
 vertexShader:`varying vec2 q;varying float d;uniform sampler2D sau;void main(){q=(uv-.5)*1.5+.5;vec2 s=abs(mod(q+1.,2.)-1.);s=vec2(s.x,s.y);s=mix(vec2(.012),vec2(.988),s);
  d=texture2D(sau,vec2((s.x+${i}.)/${n}.,s.y)).r;float Z=1./mix(1./${zx.toFixed(3)},1./${zg.toFixed(3)},d);vec2 p=(q-.5)*2.*vec2(${(tan*9/16).toFixed(6)},${tan.toFixed(6)})*Z;gl_Position=projectionMatrix*viewMatrix*vec4(p,-Z,1.);}`,
-fragmentShader:`varying vec2 q;varying float d;uniform sampler2D map;uniform vec3 cS,cD;uniform float suong,vai,toi,net,mo;uniform vec4 den[4];${SN}
-vec4 moNet(vec2 p,float r){vec4 s=texture2D(map,p,r*1.2)*.0001;float w=.0001;for(int i=0;i<16;i++){float a=float(i)*2.39996,k=sqrt((float(i)+.5)/16.)*r*.0075;vec4 c=texture2D(map,p+vec2(cos(a),sin(a)*.5625)*k,r*1.1);s+=c;w+=1.;}return s/w;}
+fragmentShader:`varying vec2 q;varying float d;uniform sampler2D map;uniform vec3 cS,cD;uniform float suong,vai,toi,net,mo;uniform vec4 den[4];${DK?maDen.khai:""}${SN}
+vec4 moNet(vec2 p,float r){vec2 z=vec2(textureSize(map,0));float L=max(0.,.5*log2(max(dot(dFdx(p)*z,dFdx(p)*z),dot(dFdy(p)*z,dFdy(p)*z))));if(r<.03)return textureLod(map,p,L);vec4 s=vec4(0.);for(int i=0;i<16;i++){float a=float(i)*2.39996,k=sqrt((float(i)+.5)/16.)*r*.0075;s+=textureLod(map,p+vec2(cos(a),sin(a)*.5625)*k,L+r*1.1);}return s/16.;}
 void main(){vec2 p=q;vec3 b=texture2D(map,p,3.2).rgb;float m=smoothstep(.13,.26,b.r-max(b.g,b.b))*smoothstep(.62,.45,b.g)*vai; // vải đỏ: gợn
  float ph=p.x*24.+p.y*14.-t*4.6;p+=vec2(sin(ph)*.0030+sin(ph*1.7+1.)*.0014,sin(ph*.9+.6)*.0036)*m;
  vec4 a=mo>.01?moNet(p,mo*max(abs(d-net)-.12,0.)*2.2):texture2D(map,p);vec3 c=a.rgb*(1.-toi*.6);
- for(int i=0;i<4;i++){vec2 v=(vec2(q.x,1.-q.y)-den[i].xy)*vec2(.5625,1.);float n=.86+.14*sin(t*9.+float(i)*2.)*sin(t*13.7+float(i));c+=(c*1.6+.05)*cD*exp(-dot(v,v)/(den[i].z*den[i].z))*den[i].w*n;}
- float f=n4(vec2(q.x*.42-t*.010*(1.+d),q.y*.60+d*.7)).r*.65+n4(vec2(q.x*1.1+t*.014,q.y*1.7-d)).g*.35;f=smoothstep(.36,.74,f)*suong*(1.15-d)*smoothstep(1.05,.55,q.y);
- c=mix(c,cS*(1.-toi*.55),clamp(f,0.,.92));gl_FragColor=vec4(c,a.a);}`}));m.frustumCulled=false;m.renderOrder=i;S.add(m);lop.push(m)}
-   for(const loai of["khoi","lua"])for(const q of c[loai]||[]){const d=q.sau??.7,Z=1/mix(1/zx,1/zg,d),m=luaKhoi(loai,{...(loai==="lua"?{mau:"#D9691F",mau_sang:"#F6CF86",dam:.95}:{}),...q},B3,q.x*9+q.y*5),h=q.co*2*tan*Z;m.position.set((q.x-.5)*2*tan*9/16*Z,(.5-q.y)*2*tan*Z,-Z);m.scale.set(h*(q.rong||.8),h,1);m.material.depthTest=false;m.renderOrder=q.sau_lop!==undefined?q.sau_lop+.5:n+d;S.add(m)}},
- ve(t,rt){u0.mo.value=c.mo||0;u0.net.value=Array.isArray(c.net)?track(c.net,t-c.tu)[0]:c.net??c.tieu??.6;const u=t-c.tu,[x,y,z,ng=0,le=0]=track(c.may,u),zc=1/mix(1/zx,1/zg,c.tieu??.6),s=rung(t);
+ for(int i=0;i<${soDen};i++){vec2 v=(vec2(q.x,1.-q.y)-den[i].xy)*vec2(.5625,1.);float n=.86+.14*sin(t*9.+float(i)*2.)*sin(t*13.7+float(i));c+=(c*1.6+.05)*cD*exp(-dot(v,v)/(den[i].z*den[i].z))*den[i].w*n;}
+ ${DK?maDen.than:""}float f=n4(vec2(q.x*.42-t*.010*(1.+d),q.y*.60+d*.7)).r*.65+n4(vec2(q.x*1.1+t*.014,q.y*1.7-d)).g*.35;f=smoothstep(.36,.74,f)*suong*(1.15-d)*smoothstep(1.05,.55,q.y);
+ c=mix(c,cS*(1.-toi*.55)${DK?"*mix(.30,1.,min(dn.x,1.))":""},clamp(f,0.,.92));gl_FragColor=vec4(c,a.a);}`}));m.frustumCulled=false;m.renderOrder=i;S.add(m);lop.push(m)}
+   for(const loai of["khoi","lua"])for(const q of c[loai]||[]){const d=q.sau??.7,Z=1/mix(1/zx,1/zg,d),m=luaKhoi(loai,{...(loai==="lua"?{mau:"#D9691F",mau_sang:"#F6CF86",dam:.95}:{}),...q},B3,q.x*9+q.y*5),h=q.co*2*tan*Z;m.position.set((q.x-.5)*2*tan*9/16*Z,(.5-q.y)*2*tan*Z,-Z);m.scale.set(h*(q.rong||.8),h,1);m.material.depthTest=false;m.renderOrder=q.sau_lop!==undefined?q.sau_lop+.5:n+d;S.add(m)}
+   if(DK)u0.kh.value=await tai(c.anh+"_khoi.png",0);
+   if(c.duoc){const im=await anh(c.anh+"_khoi.png"),v=document.createElement("canvas");v.width=im.width;v.height=im.height;const x=v.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0);const dd=x.getImageData(0,0,v.width,v.height).data,st=(a,b)=>dd[((cl(b)*(v.height-1)|0)*v.width+(cl(a)*(v.width-1)|0))*4+2]/255,gn=(a,b,d)=>{const Z=1/mix(1/zx,1/zg,d);return[(a-.5)*2*tan*9/16*Z,(.5-b)*2*tan*Z,-Z]};
+    for(const q of c.duoc){const o=doanDuoc(q,B3,st,gn);o.p.renderOrder=n+2;S.add(o.p);them.push(o)}}},
+ ve(t,rt){if(DK)DK.dat(t);for(const o of them)o.dat(t);u0.mo.value=Array.isArray(c.mo)?track(c.mo,t-c.tu)[0]:c.mo||0;u0.net.value=Array.isArray(c.net)?track(c.net,t-c.tu)[0]:c.net??c.tieu??.6;const u=t-c.tu,[x,y,z,ng=0,le=0]=track(c.may,u),zc=1/mix(1/zx,1/zg,c.tieu??.6),s=rung(t);
   cam.position.set(x+Math.sin(t*.7)*.012,y+Math.sin(t*.9+1)*.009,-z);cam.rotation.set(le*RAD-Math.atan2(y,zc-z)*(c.bam??1)+s*.006,-ng*RAD+Math.atan2(x,zc-z)*(c.bam??1),Math.sin(t*.4)*.004+s*.004);cam.updateMatrixWorld();
   R.setRenderTarget(rt);R.clear();R.render(S,cam)}}}
 
@@ -123,7 +135,7 @@ void main(){vec2 q=(vu-.5)/z+c;float d=texture2D(sau,q).r;vec2 p=q-vec2(may,0.)*
  for(let i=0;i<nm;i++){const q=c.chu[i/90|0],an=rnd()*6.283,sp=Math.pow(rnd(),1.5),rw=q.co/IW*.45,rh=q.co/IH*.45;P.set([q.x+(rnd()-.5)*2*rw,1-q.y-(rnd()-.5)*2*rh,0],i*3);A.set([q.luc+rnd()*.24,Math.cos(an)*sp*.30+.05,Math.abs(Math.sin(an))*sp*.24+.03,.35+rnd()*.85],i*4);B.set([rnd(),rnd()],i*2)}
  g.setAttribute("position",new THREE.BufferAttribute(P,3));g.setAttribute("a",new THREE.BufferAttribute(A,4));g.setAttribute("b",new THREE.BufferAttribute(B,2));
  const mat=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:V,transparent:true,depthTest:false,blending:THREE.AdditiveBlending,
-vertexShader:`attribute vec4 a;attribute vec2 b;uniform float t,z;uniform vec2 c;varying float v,h;void main(){float s=t-a.x,u=s/a.w;vec2 p=position.xy+a.yz*s*(1.-.35*u)+vec2(0.,-.30*s*s);vec2 q=(p-c)*z*2.;h=b.y;v=(s<0.||u>1.)?0.:(1.-u)*(1.-u*.3);gl_Position=vec4(v>0.?q:vec2(9.),0.,1.);gl_PointSize=(3.4+b.x*b.x*11.)*(1.-u*.5);}`,
+vertexShader:`attribute vec4 a;attribute vec2 b;uniform float t,z;uniform vec2 c;varying float v,h;void main(){float s=t-a.x,u=s/a.w;vec2 p=position.xy+a.yz*s*(1.-.35*u)+vec2(0.,-.30*s*s);vec2 q=(p-c)*z*2.;h=b.y;v=(s<0.||u>1.)?0.:(1.-u)*(1.-u*.3);gl_Position=vec4(v>0.?q:vec2(9.),0.,1.);gl_PointSize=(3.4+b.x*b.x*11.)*(1.-u*.5)*${PX};}`,
 fragmentShader:`varying float v,h;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(mix(vec3(1.,.60,.20),vec3(1.,.9,.65),h)*exp(-d*d*4.)*v*2.2,1.);}`}));mat.frustumCulled=false;S.add(mat);
  return{async tai(){V.hinh.value=await tai(c.anh+".jpg");V.sau.value=await tai(c.anh+"_phang.png",0);const F=q=>`700 ${q.co}px ${q.phong||(/[\u3400-\u9fff]/.test(q.c)?"Han":"SC")}`;await Promise.all(c.chu.map(q=>document.fonts.load(F(q),q.c)));
    const mk=f=>{const v=document.createElement("canvas");v.width=IW;v.height=IH;const x=v.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,IW,IH);f(x);const q=new THREE.CanvasTexture(v);q.colorSpace=THREE.NoColorSpace;q.generateMipmaps=false;return q};
@@ -145,7 +157,7 @@ vertexShader:`attribute vec3 b;attribute vec4 r;uniform float t,u,on,vo;uniform 
 void main(){float w=e(u*1.55-(r.x*.40+(.5-position.y*.5)*.15));vec2 n=texture2D(nz,position.xy*.25+r.zw*.06+t*.018).rg-.5;float g=sin(w*3.1416);
  vec2 p=mix(position.xy,b.xy,w)+g*(n*vec2(1.4,.8)+vec2(sin(w*6.+r.y*6.28)*.16,.08))+vec2(sin(t*1.1+position.y*3.),cos(t*.9+position.x*3.))*.0035;
  float an=r.y*6.2832,sp=.25+1.5*r.z*r.z,q=1.-exp(-vo*1.6);p+=(vec2(cos(an)*sp,sin(an)*sp*.55+.30)*q+vec2(sin(t+r.w*20.)*.03,-.10*vo*vo*(1.-r.w)))*step(.0001,vo);
- float z=mix(position.z,b.z,w);m=g;v=on*(.40+.60*z*z)*(1.-.45*m)*exp(-vo*(1.2+r.w*1.6))*(.80+.20*sin(t*8.+r.w*60.))*(.55+.9*r.z*r.z);gl_Position=vec4(p,0.,1.);gl_PointSize=(1.7+pow(r.w,5.)*6.5)*(1.+m*.35+min(vo,1.)*.9);}`,
+ float z=mix(position.z,b.z,w);m=g;v=on*(.40+.60*z*z)*(1.-.45*m)*exp(-vo*(1.2+r.w*1.6))*(.80+.20*sin(t*8.+r.w*60.))*(.55+.9*r.z*r.z);gl_Position=vec4(p,0.,1.);gl_PointSize=(1.7+pow(r.w,5.)*6.5)*(1.+m*.35+min(vo,1.)*.9)*${PX};}`,
 fragmentShader:`varying float v,m;uniform vec3 cD;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(mix(mix(cD,vec3(1.),.25),cD*vec3(1.,.72,.5),m*.6)*exp(-d*d*2.6)*v*.72,1.);}`}));pts.frustumCulled=false;
    const n=new THREE.Mesh(quadG,new THREE.ShaderMaterial({uniforms:V,transparent:true,depthTest:false,vertexShader:FS,fragmentShader:`varying vec2 vu;uniform float on,vo,nen;void main(){vec2 q=(vu-vec2(.5,.55))*vec2(1.,.80);gl_FragColor=vec4(.02,.018,.016,exp(-dot(q,q)*6.)*nen*on*exp(-vo*4.));}`}));n.frustumCulled=false;S.add(n);S.add(pts)},
  ve(t,rt){if(t<c.tu||t>c.den)return;const n=D.length;let i=0;while(i<n-1&&t>=c.moc[i]+(c.doi||1.8))i++;if(i>n-2)i=Math.max(0,n-2);
@@ -156,7 +168,7 @@ fragmentShader:`varying float v,m;uniform vec3 cD;void main(){float d=length(gl_
 const X=K.vfx,buiS=new THREE.Scene();
 const bui=(n,mau_,cao,co,sang)=>{const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute("sd",new THREE.BufferAttribute(new Float32Array(n*4).map(rnd),4));const u={...G,...U({cD:mau(mau_),mu:0,cao,co})};
  const p=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:u,transparent:true,depthTest:false,blending:THREE.AdditiveBlending,
-vertexShader:`attribute vec4 sd;uniform float t,cao,co;varying float a;void main(){float y=fract(sd.y+t*cao*(.35+sd.z)),x=fract(sd.x+t*(.010+.02*sd.w)+sin(t*(.6+cao*4.)+sd.w*40.)*(.012+cao*.08));gl_Position=vec4(x*2.2-1.1,y*2.2-1.1,0.,1.);float l=pow(max(sin(t*(1.2+sd.z*2.)+sd.x*50.),0.),4.);gl_PointSize=(2.5+sd.w*sd.w*8.)*co;a=(.16+.84*l)*smoothstep(0.,.12,y)*smoothstep(1.,.7,y);}`,
+vertexShader:`attribute vec4 sd;uniform float t,cao,co;varying float a;void main(){float y=fract(sd.y+t*cao*(.35+sd.z)),x=fract(sd.x+t*(.010+.02*sd.w)+sin(t*(.6+cao*4.)+sd.w*40.)*(.012+cao*.08));gl_Position=vec4(x*2.2-1.1,y*2.2-1.1,0.,1.);float l=pow(max(sin(t*(1.2+sd.z*2.)+sd.x*50.),0.),4.);gl_PointSize=(2.5+sd.w*sd.w*8.)*co*${PX};a=(.16+.84*l)*smoothstep(0.,.12,y)*smoothstep(1.,.7,y);}`,
 fragmentShader:`varying float a;uniform vec3 cD;uniform float mu;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(cD*exp(-d*d*4.)*a*mu,1.);}`}));p.frustumCulled=false;p.userData=u;buiS.add(p);return u};
 const uB=bui(170,M.sang,.030,1,1),uL=bui(150,"#FF7A2E",.16,1.15,1);
 const muc_=(k,t)=>{const v=X[k];return v===undefined?0:Array.isArray(v)?track(v,t)[0]:v};       // số cố định, hoặc mốc [[giây, mức], ...]
@@ -191,7 +203,7 @@ void main(){vec3 c=texture2D(a,vu).rgb;c+=(texture2D(g1,vu).rgb*.42+texture2D(g2
  c*=1.-giay+2.*giay*(n4(vu*vec2(1.7,3.1)).b*.5+n4(vu*vec2(7.3,12.7)+.3).g*.5);c+=(h(vu*vec2(1080.,1920.)+floor(t*24.)*7.13)-.5)*.030;gl_FragColor=vec4(c*toi,1.);}`);
 
 const KIEU={lop:canhLop,bay:canhBay,khac:canhKhac,"dia-hinh":c=>canhDiaHinh(c,B3)},CHUYEN={mo:0,muc:1,vang:2};
-const DS=K.canh.map(c=>({c,may:KIEU[c.kieu](c)})),HAT=(K.hat||[]).map(lopHat);
+const DS=K.canh.map(c=>({c,may:KIEU[c.kieu](c)})),HAT=[...(K.hat||[]).map(lopHat),...(K.hat_khoi||[]).map(q=>{const h=hatKhoi(q,B3);return{tai:h.tai,ve:(t,rt)=>h.ve(t,rt,fsCam)}})];
 let cuoi=0,xong=false;
 function ve(t){cuoi=t;if(!xong)return;t=cl(t,0,K.thoi_luong-1e-3);G.t.value=t;
  let i=0;while(i<DS.length-1&&t>=DS[i+1].c.tu)i++;let A=DS[i],B=null,k=0,kieu=0;

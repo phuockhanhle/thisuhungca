@@ -1,6 +1,6 @@
 # Tập 6: Nếm mật nằm gai
 
-Mã BN10 · 膽 (mật) trong [backlog](../BACKLOG.md). **Đã dựng xong bản 1 (105,91 giây, 1080×1920), chờ duyệt giọng và bản dịch.** Xem [tiến độ dựng](dung-phim.md).
+Mã BN10 · 膽 (mật) trong [backlog](../BACKLOG.md). **Đã dựng bản 3 bằng cảnh 3D (108,16 giây, đổi câu móc sang tập 7, 1080×1920, 24 fps), chờ duyệt.** Cách dựng: [dung-phim.md](dung-phim.md).
 
 **Ý chính:** Người nếm mật trong điển tích là vua nước Việt cổ. Ông thắng nước Ngô sau nhiều năm. Liên tưởng tới tên bài *Bình Ngô đại cáo* không phải bằng chứng về dụng ý đặt tên của Nguyễn Trãi.
 
@@ -39,29 +39,37 @@ Mã BN10 · 膽 (mật) trong [backlog](../BACKLOG.md). **Đã dựng xong bản
 > Nhưng để ý mà xem. Vua Việt nếm mật, để diệt nước Ngô.
 > Còn bài cáo này, tên là… Bình Ngô đại cáo.
 
-### Móc tập 7
+### Móc (thu lại 30/12/2026, dẫn sang [tập 7](../ep-07-horse/kich-ban.md))
 
-> Vua Việt xưa, nếm mật để nhớ. Còn Lê Lợi, có lúc, hết sạch lương.
-> Tập tới: ông cho quân ăn gì?
+> Vua Việt nếm mật. Còn Lê Lợi, có mùa đông hết lương hơn hai tháng. Ông đã làm gì, với con ngựa của mình?
 
-## Bảng cảnh (mốc giây sẽ tính lại theo bản thu)
+Câu móc cũ hỏi hai chữ gọi hoàng đế nhà Minh ("giảo đồng", BN18). Bỏ vì tập 7 không trả lời câu đó; để dành cho tập BN18.
 
-| Phần | Lời hoặc ý | Hình / chuyển động | Ảnh | Chữ (code) |
-| --- | --- | --- | --- | --- |
-| Hook | Nếm mật nằm gai | Từ tối, hạ tới túi mật treo; củi gai hiện dần | tui-mat | NẾM MẬT NẰM GAI |
-| Xướng 1–2 | Lam Sơn dấy nghĩa, hoang dã | Bay qua núi sông, hạ tới dãy núi | nuisong | Câu thơ |
-| Xướng 3–4 | Căm thù giặc nước | Mực đậm, khung xa tiến tới người thủ lĩnh | haokiet | Câu thơ |
-| Xướng 5–6 | Mười mấy năm, nếm mật nằm gai | Lán tối rồi chuyển sang túi mật, củi gai (biểu tượng điển tích) | lan-vang, tui-mat | Câu thơ |
-| Xướng 7–8 | Quên ăn, xét sách lược | Cơm nguội chưa động, bản đồ không chữ, ngọn đèn; áp sát bàn | **com-nguoi** | Câu thơ |
-| Xướng 9–10 | Trằn trọc, đồ hồi | Khung người ở lán trống, đèn lay nhẹ | lan-vang | Câu thơ |
-| Bình 1 | Câu Tiễn, vua Việt | Toàn thân vua, phông núi | **cau-tien** | CÂU TIỄN · NƯỚC VIỆT |
-| Bình 2 | Thua Ngô, xin hàng | Vua cúi đầu, đồn lũy ngoài xa | **coi-ke** | CỐI KÊ · 494 TCN |
-| Bình 3 | Túi mật cạnh chỗ ngồi, nếm để nhớ nhục | Người vua trước túi mật; không đặt trên giường gai | **nem-mat** | Sử ký |
-| Bình 4 | Vua cày, vợ dệt | Cánh đồng, rồi khung dệt trong nhà giản dị | **vua-cay-ruong**, **vuong-hau-det-vai** | |
-| Bình 5 | 21 năm sau | Trở lại Câu Tiễn, người đứng trước núi | **cau-tien**, khung gần | 473 TCN |
-| Bình 6 | Nguyễn Trãi mượn chuyện | Ngòi bút trên giấy tại Lam Sơn | trai | |
-| Chốt | Nước Việt ấy không phải Đại Việt. Vua Việt diệt Ngô. Bình Ngô đại cáo | Cổng thành và cờ hạ, từ vật thể tới toàn cảnh; tên bài nổi lên ở vùng trời | **ngo-mat-nuoc** | VIỆT → NGÔ · BÌNH NGÔ ĐẠI CÁO |
-| Móc | Hết sạch lương, ông cho quân ăn gì? | Áp sát bát cơm, đèn tắt, cắt sang đen | com-nguoi, khung gần | Tập 7 · Hết lương |
+## Bảng cảnh (bản 2, mốc lấy từ giọng)
+
+Hình sinh từ `canh3d.py`, chữ từ `canh.py`. Ảnh **đậm** vẽ thêm cho bản 2.
+
+| Giây | Lời | Hình và hiệu ứng | Ảnh |
+| --- | --- | --- | --- |
+| 0–4 | Nếm mật nằm gai | Máy tiến vào túi mật, bụi trong luồng sáng | tui-mat |
+| 4–7,6 | Vua nước nào? | Lùi ra khỏi gương mặt | nem-mat |
+| 7,6–11 | Núi Lam Sơn dấy nghĩa | Cọ quét; cờ bay, sương giữa ba lớp núi | **dung-co** |
+| 11–14 | Chốn hoang dã | Đi xuyên qua cành lá, lá rơi | **loi-rung** |
+| 14–17 | há đội trời chung | Sét đánh đúng chữ "trời", mưa, lửa dưới làng | **duoi-troi** |
+| 17–20,5 | thề không cùng sống | Lửa trại động, tàn lửa bay | **hoi-the** |
+| 20,5–24 | mười mấy năm trời | Kéo nét từ ruộng nứt về người ngồi | **ruong-nut** |
+| 24–28,7 | Nếm mật nằm gai | Tiến vào túi mật, câu tô vàng | tui-mat |
+| 28,7–33,8 | Quên ăn vì giận | Lướt trên bàn, đèn lay | com-nguoi |
+| 33,8–39 | lẽ hưng phế | Bay vào vòm cổng, lá rơi | **cong-do** |
+| 39–42 | trằn trọc | Hạ từ giấc mơ xuống gương mặt | **thao-thuc** |
+| 42–45 | một nỗi đồ hồi | Cọ quét; áo choàng bay, lùi ra thấy thành xa | **rang-dong** |
+| 45–78 | Chuyện Câu Tiễn, rồi Lam Sơn | Mỗi cảnh một chuyển động máy | cau-tien, coi-ke, nem-mat, tui-mat (cận), vua-cay-ruong, vuong-hau-det-vai, trai, lan-vang, haokiet |
+| 78–85 | không phải Đại Việt ta | Lùi lên cao khỏi núi sông | nuisong |
+| 85–90,7 | để diệt nước Ngô | Chữ "Ngô" bằng hạt vàng, vỡ tan ở chữ cuối | ngo-mat-nuoc |
+| 90,7–96 | Bình Ngô đại cáo | Xé giấy; tên bài khắc lên bia đúng lúc đọc | bia |
+| 96–98 | Vua Việt nếm mật | Câu Tiễn nhìn túi mật | nem-mat |
+| 98–102 | Hết lương · hơn hai tháng | Mực loang sang Lê Lợi bên đống lửa, con ngựa đứng cạnh | ngua-ben-lua (ảnh của tập 7) |
+| 102–105 | Ông đã làm gì với con ngựa của mình? · Xem tiếp ở tập 7 | Cận cảnh người và ngựa nhìn nhau | ngua-gan (cắt từ ngua-ben-lua) |
 
 Ảnh chung lấy từ `../images`. Ảnh in đậm đặt mới, phỏng dựng, không phải chân dung/tư liệu khảo cổ. Không dùng lật ngang. Chữ do code ghép. Tập này không miêu tả việc Câu Tiễn thật sự ngủ trên củi gai: Sử ký chỉ chép nếm mật, còn thành ngữ ghép hai việc vào về sau. Cảnh túi mật và củi gai ở hook/xướng là hình tượng của câu thơ.
 

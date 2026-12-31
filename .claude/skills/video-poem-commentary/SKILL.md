@@ -63,6 +63,8 @@ Thơ một file, **toàn bộ lời bình một file, một lần đọc, một 
 
 Cần chờ hình thì dùng `dat_cau` (lặng nằm giữa hai câu), không cắt trong câu.
 
+Cần chờ hình thì dùng `dat_cau` (lặng nằm giữa hai câu), không cắt trong câu.
+
 Cả phim 85–95 giây. Dài quá thì cắt lời, đừng tua nhanh giọng.
 
 ### 4. Ảnh
@@ -85,7 +87,7 @@ Viết `am.py`, chạy `python3 $D tieng`. Lệnh in độ chênh giữa giọng
 
 ### 7. Xuất và kiểm
 
-`python3 $D xuat binh-tho-tap-3-xich-tu.mp4`. Một phim 90 giây mất chừng 4–5 phút trên máy 2 nhân, nhanh hơn nhiều trên Mac nhiều nhân.
+Đủ thành phần thì chỉ cần `python3 <gốc repo>/render.py .` (thêm `--nhap` để xem nháp): tự vẽ khung 3D, trộn tiếng, xuất. Làm từng bước thì `python3 $D xuat binh-tho-tap-3-xich-tu.mp4`. Một phim 90 giây mất chừng 4–5 phút trên máy 2 nhân, nhanh hơn nhiều trên Mac nhiều nhân.
 
 Kiểm theo [shared/khung-hinh.md](../shared/khung-hinh.md), thêm ba điều riêng của loại này:
 

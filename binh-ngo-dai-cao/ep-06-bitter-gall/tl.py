@@ -13,15 +13,16 @@ Ta đây:|Núi Lam Sơn dấy nghĩa,
 Chốn hoang dã|nương mình.
 Ngẫm thù lớn|há đội trời chung,
 Căm giặc nước|thề không cùng sống.
-Đau lòng nhức óc,|chốc đà mười mấy năm trời,
-Nếm mật nằm gai,|há phải một hai sớm tối.
-Quên ăn vì giận,|sách lược thao suy xét đã tinh,
-Ngẫm trước đến nay,|lẽ hưng phế đắn đo càng kỹ.
+Đau lòng nhức óc,|chốc đà|mười mấy năm trời,
+Nếm mật nằm gai,|há phải một hai|sớm tối.
+Quên ăn vì giận,|sách lược thao|suy xét đã tinh,
+Ngẫm trước đến nay,|lẽ hưng phế|đắn đo càng kỹ.
 Những trằn trọc|trong cơn mộng mị,
 Chỉ băn khoăn|một nỗi đồ hồi.
 """
-FPS=30
-B=doc("audio/binh.json")
+FPS=24
+CHOT_HET=57.0        # giây nguồn: hết "Bình Ngô đại cáo."; phần sau là móc cũ (hai chữ gọi vua Minh), đã bỏ
+B=doc("audio/binh.json",den=CHOT_HET)
 PARTS=json.loads(Path("audio/parts.json").read_text())
 P=PARTS["binh"]
 HOOK=P["hook"]["word_end"]
@@ -50,11 +51,13 @@ if PREVIEW and "xuat" in sys.argv:
     if a/FPS<sau(ST) and b/FPS>ST[0][2]:
         raise RuntimeError("Đoạn sample không được chứa vùng xướng chưa thu.")
 SB2=[(L["start"],L["end"],round(sau(ST)+.66,3))]
-SB2.append((C["start"],C["end"],round(sau(SB2)+.55,3)))
+SB2.append((C["start"],CHOT_HET,round(sau(SB2)+.55,3)))
 SB=SB1+SB2
-KET=round(sau(SB2)+.55,2)
+SK=[(.08,8.52,96.12)]   # móc thu riêng, dẫn sang tập 7; đặt đúng chỗ móc cũ bắt đầu
+assert SK[0][2]>sau(SB2)+.6
+KET=round(sau(SK)+.5,2)
 DUR=round(KET+3.1,2)
-Bw=xep(B,SB);Tw=xep(T,ST); DONG=chia_dong(THO,Tw)
+Bw=xep(B,SB)+xep(doc("audio/ket.json"),SK);Tw=xep(T,ST); DONG=chia_dong(THO,Tw)
 G=lambda i:Bw[i][1]
 T0=[ST[0][2]]+[round(Tw[d[0][0]][1]-.12,3) for d in DONG[1:]]
 B0=G(HOOK)-.25

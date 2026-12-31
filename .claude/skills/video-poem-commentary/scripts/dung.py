@@ -37,6 +37,7 @@ def tao(ten):
 
 
 def xuat(ten):
+    if Path("out/3d/khung/NHAP").exists(): print("CHÚ Ý: khung 3D đang là bản NHÁP, phim này chỉ để duyệt. Vẽ thật: ve3d.py het")
     Path("out").mkdir(exist_ok=True); assert Path("audio/mix.wav").exists(), "chạy `dung.py tieng` trước"
     n = int(py("canh.py", "so", check=True, capture_output=True, text=True).stdout.split()[-1]); k = max(1, min(8, os.cpu_count() or 2)); m = [n * i // k for i in range(k + 1)]
     print(f"{n} khung, {k} tiến trình")

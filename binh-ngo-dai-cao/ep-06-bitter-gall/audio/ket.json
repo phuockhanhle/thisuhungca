@@ -1,0 +1,146 @@
+[
+{
+"text": "Vua",
+"type": "word",
+"start": 0.13,
+"end": 0.4
+},
+{
+"text": "Việt",
+"type": "word",
+"start": 0.48,
+"end": 0.72
+},
+{
+"text": "nếm",
+"type": "word",
+"start": 0.8,
+"end": 1.04
+},
+{
+"text": "mật.",
+"type": "word",
+"start": 1.12,
+"end": 1.28
+},
+{
+"text": "Còn",
+"type": "word",
+"start": 2.0,
+"end": 2.16
+},
+{
+"text": "Lê",
+"type": "word",
+"start": 2.24,
+"end": 2.32
+},
+{
+"text": "Lợi,",
+"type": "word",
+"start": 2.4,
+"end": 2.72
+},
+{
+"text": "có",
+"type": "word",
+"start": 3.2,
+"end": 3.28
+},
+{
+"text": "mùa",
+"type": "word",
+"start": 3.36,
+"end": 3.52
+},
+{
+"text": "đông",
+"type": "word",
+"start": 3.6,
+"end": 3.76
+},
+{
+"text": "hết",
+"type": "word",
+"start": 3.84,
+"end": 4.08
+},
+{
+"text": "lương",
+"type": "word",
+"start": 4.16,
+"end": 4.32
+},
+{
+"text": "hơn",
+"type": "word",
+"start": 4.4,
+"end": 4.56
+},
+{
+"text": "hai",
+"type": "word",
+"start": 4.64,
+"end": 4.8
+},
+{
+"text": "tháng.",
+"type": "word",
+"start": 4.88,
+"end": 5.24
+},
+{
+"text": "Ông",
+"type": "word",
+"start": 6.24,
+"end": 6.32
+},
+{
+"text": "đã",
+"type": "word",
+"start": 6.4,
+"end": 6.48
+},
+{
+"text": "làm",
+"type": "word",
+"start": 6.56,
+"end": 6.72
+},
+{
+"text": "gì,",
+"type": "word",
+"start": 6.8,
+"end": 7.1
+},
+{
+"text": "với",
+"type": "word",
+"start": 7.52,
+"end": 7.6
+},
+{
+"text": "con",
+"type": "word",
+"start": 7.68,
+"end": 7.84
+},
+{
+"text": "ngựa",
+"type": "word",
+"start": 7.88,
+"end": 8.08
+},
+{
+"text": "của",
+"type": "word",
+"start": 8.16,
+"end": 8.24
+},
+{
+"text": "mình?",
+"type": "word",
+"start": 8.28,
+"end": 8.44
+}
+]
