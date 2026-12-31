@@ -1,6 +1,6 @@
 # Xuất phim bằng GitHub
 
-Dùng khi máy đang làm không có GPU (phiên Claude trên web, iPad). Một phim 66 giây ở 1080×1920 mất 3–6 giờ trên máy 2 nhân; GitHub chia thành 20 đoạn, dựng cùng lúc.
+Dùng khi máy đang làm không có GPU (phiên Claude trên web, iPad). Một phim 66 giây ở 1080×1920 mất 3–6 giờ trên máy 2 nhân; GitHub chia thành 20 đoạn, dựng cùng lúc. Lần chạy thật đầu tiên (tập 4, 66,5 giây, 30 hình/giây) hết 27 phút, trong đó 13 phút là một máy tải trình duyệt chậm; nay đã lưu sẵn. Đoạn có kéo nét chậm nhất, khoảng 10 phút.
 
 Có Mac hay PC với GPU ngay cạnh thì `CO_GPU=1 dung.py xuat` đơn giản hơn.
 

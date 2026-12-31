@@ -29,6 +29,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - uses: actions/cache@v4       # tải trình duyệt một lần, 20 máy dùng chung; từng có máy mất 13 phút chỉ để tải
+        with: { path: ~/.cache/hyperframes, key: 'trinh-duyet-${{ env.HF }}-${{ runner.os }}' }
+      - run: npx --yes "$HF" browser ensure
       - run: pip install --quiet numpy opencv-python-headless pillow fonttools scipy cairocffi
       - name: Dựng dự án và chia đoạn
         id: chia
@@ -54,6 +57,8 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/download-artifact@v4
         with: { name: du-an, path: phim }
+      - uses: actions/cache/restore@v4
+        with: { path: ~/.cache/hyperframes, key: 'trinh-duyet-${{ env.HF }}-${{ runner.os }}' }
       - name: Cài ffmpeg và trình duyệt
         run: |
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
