@@ -70,7 +70,7 @@ Viết **lời giải trước, hook sau cùng**. Hook chỉ được hứa đi�
 ## Giọng viết
 
 - Như người mê thơ kể cho bạn nghe. Không như bài văn mẫu.
-- Câu ngắn, từ quen. Thuật ngữ như biền ngẫu, điển cố, tiểu đối thì tả bằng hình, đừng gọi tên.
+- Câu gọn nhưng **trọn ý, đọc liền một hơi**; từ quen. Không chẻ thành mẩu hai, ba chữ để tạo kịch tính: đọc lên nghe giật. Chữ ngắn, mạnh thì để trên màn hình. Thuật ngữ như biền ngẫu, điển cố, tiểu đối thì tả bằng hình, đừng gọi tên.
 - Để động từ và danh từ gánh cảm xúc. Kể việc đã xảy ra, đừng bảo người xem phải tự hào.
 - Không chào hỏi, không giới thiệu kênh, không "hôm nay chúng ta cùng tìm hiểu".
 - Tự hào về mình mà không miệt thị dân tộc khác. Tránh lái sang tranh chấp hiện nay.

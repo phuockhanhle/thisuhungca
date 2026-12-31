@@ -5,6 +5,11 @@ CHUNG = Path(__file__).resolve().parents[2] / "shared"; TS = CHUNG / "assets"; s
 from nhac_cu import *
 from nhac_cu import _db
 from tl import *
+import tl as _tl
+from moc import kiem_giat
+
+# tập đã duyệt trước 31/12/2026 mà có chỗ chèn lặng trong câu thì đặt GIAT_CU = True trong tl.py của tập đó
+if hasattr(_tl, "B") and hasattr(_tl, "SB") and not getattr(_tl, "GIAT_CU", False): kiem_giat(_tl.B, _tl.SB)
 
 N = int(DUR * SR)
 t = np.arange(N) / SR

@@ -6,6 +6,8 @@
     cong_cu.py khop giong.mp3 "lời" --luc 3  lấy mốc từng chữ cho giọng tự thu (Whisper)
     cong_cu.py nghe FILE.mp3 ...             nhận dạng tiếng Việt độc lập, để bắt lỗi đọc
     cong_cu.py lang FILE.mp3                 in các khoảng lặng
+    cong_cu.py deu GIONG [MOC.json]          đo giọng có đều không: câu lệch cao độ, thì thầm, nhỏ hẳn, ngắt giữa câu. Chạy cho mọi bản kể, trước khi dựng
+    cong_cu.py nhac NHAC.mp3 ...             giọng trưởng hay thứ, nhịp, độ sáng của nhạc (cần pip install librosa)
   Ảnh
     cong_cu.py nhan THU_MUC_ANH [RA=img]     cắt 9:16, phóng nét, tính độ sâu -> RA/ten.jpg và RA/ten.sau.png
     cong_cu.py sau ANH RA.png                chỉ tính độ sâu cho một ảnh (trắng gần, đen xa), giữ nguyên khổ
@@ -70,6 +72,42 @@ def nghe(*fs):
 def lang(f):
     e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", f, "-af", "silencedetect=n=-38dB:d=0.18", "-f", "null", "-"], capture_output=True, text=True).stderr
     a = re.findall(r"silence_start: ([\d.]+)", e); b = re.findall(r"silence_end: ([\d.]+)", e); print(" ".join(f"[{float(x):.2f}-{float(y):.2f}]" for x, y in zip(a, b)))
+
+
+def _cao(x, sr=16000):
+    """cao độ từng 10 ms của đoạn có tiếng, bỏ đoạn vô thanh"""
+    import numpy as np
+    o = []; n = 1280; keu = 0
+    for i in range(0, len(x) - n, 160):
+        q = x[i:i + n]
+        if np.sqrt((q ** 2).mean()) < .008: continue
+        keu += 1; q = q - q.mean(); a = np.fft.irfft(np.abs(np.fft.rfft(q, 2 * n)) ** 2)[:n]; a = a / (a[0] + 1e-9); lo, hi = sr // 330, sr // 65; k = lo + a[lo:hi].argmax()
+        if a[k] > .5: o.append(sr / k)
+    return np.array(o), len(o) / max(1, keu)
+
+
+def deu(f, moc=None):
+    """Giọng kể phải là một người, một lần đọc. Ngưỡng đặt theo tập 8: bản bị chê có câu cao gấp 1,9 lần cả bài và nhiều câu thì thầm; bản sửa nằm trong 0,8-1,3."""
+    import numpy as np
+    from moc import cac_cau
+    ws = json.loads(Path(moc or Path(f).with_suffix(".json")).read_text(encoding="utf-8")); x = np.frombuffer(sh("ffmpeg", "-v", "error", "-i", f, "-ac", 1, "-ar", 16000, "-f", "f32le", "-", capture_output=True).stdout, np.float32); D = []
+    for a, b in cac_cau(ws):
+        q = x[int(ws[a]["start"] * 16000):int(ws[b]["end"] * 16000)]; h, v = _cao(q); D.append((ws[a]["start"], float(np.median(h)) if len(h) > 5 else 0., v, 20 * np.log10(np.sqrt((q ** 2).mean()) + 1e-9), max([ws[i + 1]["start"] - ws[i]["end"] for i in range(a, b)] or [0]), " ".join(w["text"] for w in ws[a:b + 1])))
+    g = float(np.median([d[1] for d in D if d[1]])); to = float(np.median([d[3] for d in D])); xau = 0; print(f"{f}: {len(D)} câu, cao độ giữa {g:.0f} Hz, âm lượng giữa {to:.1f} dB")
+    for t, h, v, r, n, c in D:
+        loi = [m for d, m in ((v < .30, "thì thầm"), (h and v >= .30 and not .70 < h / g < 1.40, f"lệch giọng: {h:.0f} Hz, gấp {h / g:.2f} lần cả bài"), (r < to - 7, f"nhỏ hơn cả bài {to - r:.0f} dB"), (n > .75, f"ngắt {n:.2f} giây giữa câu")) if d]
+        if loi: xau += 1; print(f"  {t:6.1f}s  {'; '.join(loi)}: {c[:60]}")
+    print("ĐỀU: dùng được, vẫn cần người nghe" if not xau else f"KHÔNG ĐỀU: {xau} câu lệch. Thu lại cả bài trong một lần đọc, một chỉ dẫn"); return xau
+
+
+def nhac(*fs):
+    import librosa, numpy as np
+    TR = np.array([6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88]); TH = np.array([6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17]); N = "Đô Đô# Rê Rê# Mi Fa Fa# Sol Sol# La La# Si".split()
+    def giong_(c): return max([(np.corrcoef(np.roll(TR, k), c)[0, 1], N[k] + " trưởng") for k in range(12)] + [(np.corrcoef(np.roll(TH, k), c)[0, 1], N[k] + " thứ") for k in range(12)])[1]
+    for f in fs:
+        y, sr = librosa.load(f, sr=22050); c = librosa.feature.chroma_cqt(y=librosa.effects.harmonic(y, margin=4), sr=sr); n = c.shape[1]; o = librosa.onset.onset_detect(y=y, sr=sr)
+        print(f"{f}: {giong_(c.mean(1))}; từng phần sáu: {', '.join(giong_(c[:, i * n // 6:(i + 1) * n // 6].mean(1)) for i in range(6))}; nhịp {float(np.atleast_1d(librosa.beat.beat_track(y=y, sr=sr)[0])[0]):.0f}; độ sáng {librosa.feature.spectral_centroid(y=y, sr=sr).mean():.0f} Hz; {len(o) / (len(y) / sr):.1f} nốt mỗi giây")
+    print("Máy chỉ đoán giọng trưởng hay thứ, không biết nghe vui hay buồn. Trưởng và thứ song song (La trưởng, Si thứ) hay lẫn nhau.")
 
 
 # ---------------------------------------------------------------- ảnh
@@ -163,8 +201,8 @@ def logo(vao, ra, *co):
     sh("ffmpeg", "-y", "-v", "error", "-i", vao, "-i", TS / ("logo-goc-nen-sang.png" if "--sang" in co else "logo-goc-1080x1920.png"), *ket, "-filter_complex", fc, "-map", "[vo]", "-map", "[ao]", *NEN, ra); tam and tam.unlink(); kiem(ra)
 
 
-LENH = dict(giong=giong, khop=khop, nghe=nghe, lang=lang, nhan=nhan, sau=sau, kiem=kiem, nen=nen, logo=logo)
+LENH = dict(giong=giong, khop=khop, nghe=nghe, lang=lang, deu=deu, nhac=nhac, nhan=nhan, sau=sau, kiem=kiem, nen=nen, logo=logo)
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a or a[0] not in LENH: sys.exit(__doc__)
-    LENH[a[0]](*a[1:])
+    sys.exit(1 if LENH[a[0]](*a[1:]) else 0)      # chỉ `deu` trả về số câu lỗi
