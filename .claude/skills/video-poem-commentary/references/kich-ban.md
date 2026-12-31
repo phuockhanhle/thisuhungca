@@ -7,6 +7,19 @@ Mỗi video làm hai việc, ở hai chỗ khác nhau:
 
 Cầu nối giữa hai phần là hook: nó đặt một câu hỏi mà đoạn thơ chứa sẵn lời giải.
 
+## Chọn dạng trước khi viết
+
+Series dài mà tập nào cũng giải một chữ thì nhạt. Đoạn thơ nói gì thì kể kiểu đó:
+
+- **Tả trận:** kể diễn biến và ý nghĩa. Được kể trước, xướng sau, để câu thơ thành cú nổ. Trong `tl.py`, đặt `HOOK` bằng số chữ của cả phần kể.
+- **Nêu tên kẻ thù:** hắn đã làm gì, năm nào, ở đâu. Chỉ dùng tội có sử chép.
+- **Nói đạo nghĩa, tổ tông:** kể một việc làm, không giảng đạo.
+- **Nói gian khổ, lựa chọn:** một người, một lúc khó, một quyết định.
+- **Dùng điển:** lúc này mới giải chữ. Phần "Tìm một điều đáng bình" dưới đây viết cho dạng này.
+- **Nhịp và hình đã đủ mạnh:** để thơ tự nói.
+
+Hai tập liền nhau không cùng dạng, không cùng kiểu hook.
+
 ## Quy trình
 
 ### 1. Chọn đoạn

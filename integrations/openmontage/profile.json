@@ -1,0 +1,7 @@
+{
+  "repository_url": "https://github.com/OpenMontageInc/OpenMontage.git",
+  "revision": "cdf36a075870201b164c1d865c00dbf7243c9ac0",
+  "skills": ["video-poem-commentary", "video-poem-3d", "video-poem-ink-wash", "graphics-image", "graphics-3d", "graphics-ink-wash", "shared"],
+  "production": {"pipeline": "cinematic", "render_runtime": "hyperframes", "composition_mode": "atelier", "orientation": "9:16", "draft_resolution": "540x960", "final_resolution": "1080x1920"},
+  "voice": {"tool": "elevenlabs_tts", "model_id": "eleven_v4", "language_code": "vi", "with_timestamps": true, "output_format": "mp3_44100_128", "roles": {"binh": "3vgkUMzfIXcZwpDAF4z5", "tho": "3vgkUMzfIXcZwpDAF4z5"}}
+}
