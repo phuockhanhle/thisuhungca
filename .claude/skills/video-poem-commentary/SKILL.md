@@ -55,11 +55,13 @@ Mở `tl.py`, **điền `BAI` trước tiên**: tên bài, tác giả, bản d�
 
 ### 2. Giọng
 
-Thơ một file, bình một file, mỗi file 2 bản đọc. Chọn một, đổi tên thành `audio/tho.mp3`, `tho.json`, `binh.mp3`, `binh.json`. Số đọc thành chữ, trên phụ đề đổi lại thành số bằng `phu_de`.
+Thơ một file, **toàn bộ lời bình một file, một lần đọc, một chỉ dẫn giọng**, mỗi file 2 bản đọc. Chạy `python3 $D deu audio/binh.mp3`, KHÔNG ĐỀU thì thu lại chứ không ghép. Chọn một, đổi tên thành `audio/tho.mp3`, `tho.json`, `binh.mp3`, `binh.json`. Số đọc thành chữ, trên phụ đề đổi lại thành số bằng `phu_de`.
 
 ### 3. Dòng thời gian
 
-Đặt `HOOK` (số chữ phần hook trong file bình) trong `tl.py`, rồi `python3 $D moc`. Lệnh này in số thứ tự và giây của từng chữ. **Mọi thời gian trong `canh.py` lấy từ đây, không ước lượng.**
+Đặt `HOOK` (số **câu** phần hook trong file bình) trong `tl.py`, rồi `python3 $D moc`. Lệnh này in số thứ tự và giây của từng chữ. **Mọi thời gian trong `canh.py` lấy từ đây, không ước lượng.**
+
+Cần chờ hình thì dùng `dat_cau` (lặng nằm giữa hai câu), không cắt trong câu.
 
 Cả phim 85–95 giây. Dài quá thì cắt lời, đừng tua nhanh giọng.
 
@@ -112,6 +114,8 @@ Chuyển ảnh dùng chung được sang `../images/`. Cập nhật BACKLOG và 
 
 ## Điều người dùng đã chốt
 
+- **Một giọng từ đầu tới cuối, câu liền mạch.** Không thì thầm, không hét, không chẻ câu ngắn cho kịch tính.
+- Nhạc đúng tình của đoạn: thắng trận thì nhạc khải hoàn, không dùng lại nhạc bi ([am-thanh.md](../shared/am-thanh.md)).
 - Logo ở góc suốt phim và chữ ký ở cuối, mọi tập.
 - Bình bằng lời kể cho bạn nghe, không văn mẫu.
 - Riêng series Bình Ngô đại cáo: **không phải tập nào cũng giải một chữ**. Sáu dạng tập (Trận, Kẻ thù, Đạo nghĩa, Người, Chữ, Xướng) ở đầu `binh-ngo-dai-cao/BACKLOG.md`; chỉ giải chữ khi chữ là điển, và hai tập liền nhau phải khác dạng. Kết tập này dẫn đúng sang tập sau, và kể **mình đã làm gì để có quyền nói câu đó** chứ không chấm đúng sai cho Nguyễn Trãi.

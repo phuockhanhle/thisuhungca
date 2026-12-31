@@ -5,13 +5,15 @@
   dung.py giong KET_QUA.json          lấy mp3 và mốc từng chữ từ kết quả ElevenLabs đã lưu
   dung.py nghe audio/binh.mp3 ...     nhận dạng tiếng Việt độc lập, để bắt lỗi đọc
   dung.py khop giong.mp3 "lời" --ra audio/tho.json   mốc từng chữ cho giọng tự thu
+  dung.py deu audio/binh.mp3          giọng có đều không: câu lệch giọng, thì thầm, ngắt giữa câu. Bắt buộc trước khi dựng
+  dung.py nhac audio/nhac.mp3         nhạc giọng trưởng hay thứ, nhịp, độ sáng
   dung.py lang audio/binh.mp3         in khoảng lặng, để cắt đoạn trong tl.py
   dung.py nhan THU_MUC_ANH            nhận ảnh mới: cắt 9:16, phóng nét, tính độ sâu
   dung.py moc                         in mốc giờ từng chữ trên trục phim
   dung.py soi 1,5.2,30                vẽ thử vài khung -> out/soi.jpg
   dung.py soat                        đi qua cả phim, báo chữ khó đọc, chữ đè chữ, cảnh tối, ảnh lặp. Chạy trước khi xuất
   dung.py khung 12.5                  một khung đủ cỡ -> out/khung.png
-  dung.py tieng                       trộn tiếng -> audio/mix.wav
+  dung.py tieng                       trộn tiếng -> audio/mix.wav, rồi tự đo giọng bình có đều không
   dung.py xuat TEN.mp4                vẽ cả phim (chạy nhiều nhân), ghép tiếng, tự kiểm
   dung.py kiem PHIM.mp4               độ dài, âm lượng, khung đen, ảnh ghép
   dung.py logo CLIP.mp4 RA.mp4        gắn logo góc và chữ ký cuối vào một clip bất kỳ
@@ -21,7 +23,7 @@ from pathlib import Path
 
 DAY = Path(__file__).resolve().parent; GOC = DAY.parent; CHUNG = GOC.parent / "shared"
 sys.path.append(str(CHUNG / "scripts"))
-from cong_cu import LENH, NEN, kiem, sh          # giong, khop, nghe, lang, nhan, kiem, logo nằm ở đây
+from cong_cu import LENH, NEN, deu, kiem, sh          # giong, khop, nghe, lang, nhan, kiem, logo nằm ở đây
 MOI = dict(os.environ, PYTHONPATH=os.pathsep.join([str(Path.cwd()), str(DAY), str(CHUNG / "scripts")]))
 
 
@@ -49,7 +51,10 @@ def main():
     if not a or a[0] in ("-h", "--help"): print(__doc__); return
     c, a = a[0], a[1:]
     if c == "moc": sys.exit(py("tl.py").returncode)
-    if c == "tieng": Path("audio").mkdir(exist_ok=True); sys.exit(py("am.py").returncode)
+    if c == "tieng":
+        Path("audio").mkdir(exist_ok=True); r = py("am.py").returncode; f = next((x for x in ("audio/binh.wav", "audio/binh.mp3") if Path(x).exists()), None)
+        if r == 0 and f and Path("audio/binh.json").exists(): deu(f)      # chỉ báo, không chặn: câu nào lệch giọng thì thu lại
+        sys.exit(r)
     if c == "soat": sys.exit(py("canh.py", "soat").returncode)
     if c in ("soi", "khung"):
         Path("out").mkdir(exist_ok=True); f = "out/soi.jpg" if c == "soi" else "out/khung.png"; r = py("canh.py", c, a[0], f).returncode; print("Nhìn:", f) if r == 0 else None; sys.exit(r)
