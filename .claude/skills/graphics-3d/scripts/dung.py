@@ -15,7 +15,7 @@ from pathlib import Path
 import cv2, numpy as np
 
 DAY = Path(__file__).resolve().parent; SK = DAY.parent; CHUNG = SK.parent / "shared"; REPO = SK.parents[2]; sys.path += [str(DAY), str(CHUNG / "scripts"), str(SK.parent / "graphics-image/scripts")]
-import cong_cu, tach_lop
+import cong_cu, khoi as rut_khoi, tach_lop
 KHO = cong_cu.KHO; DV = Path(os.environ.get("THUY_MAC_KHO", Path.home() / ".cache" / "thuy-mac")) / "da-voi"; VAT = KHO / "vat-dung-2"; HF = "hyperframes@0.10.71"
 AT = (300, 1240)
 PHIM = (20, 7.5)          # `so`: % điểm ảnh lạc bảng màu và sắc lệch tối đa của một khung phim
@@ -33,7 +33,7 @@ def tao(da, mau=None):
 def thu_vien(da):
     N = KHO / "js" / "node_modules"
     if not (N / "three/build/three.core.js").exists(): (KHO / "js").mkdir(parents=True, exist_ok=True); subprocess.run(["npm", "install", "--silent", "--no-audit", "--no-fund", "--prefix", KHO / "js", "three@0.188.0", "gsap@3.15.1"], check=True)
-    for f in (N / "three/build/three.module.js", N / "three/build/three.core.js", N / "gsap/dist/gsap.min.js", SK / "template/lib/may3d.js", SK / "template/lib/dia-hinh.js", SK / "template/lib/hieu-ung.js"): shutil.copy(f, da / "lib")
+    for f in (N / "three/build/three.module.js", N / "three/build/three.core.js", N / "gsap/dist/gsap.min.js", SK / "template/lib/may3d.js", SK / "template/lib/dia-hinh.js", SK / "template/lib/hieu-ung.js", SK / "template/lib/khoi.js"): shutil.copy(f, da / "lib")
     (da / "assets/fonts").mkdir(parents=True, exist_ok=True); [shutil.copy(CHUNG / "assets/fonts" / f"{x}.ttf", da / "assets/fonts") for x in ("BonaNovaSC-Bold", "BeVietnamPro-SemiBold", "MaShanZheng-Regular")]
 
 
@@ -90,6 +90,8 @@ def xay(da):
         if c["kieu"] == "lop":
             f = tim(da, K, ten, (".jpg", ".png")); n = int(c.get("lop", 3)); ds = lambda: sorted(A.glob(f"{ten}_[0-9].*"))
             if cu(A / f"{ten}_0.jpg", f) or len(ds()) > n: [x.unlink() for x in ds()]; tach_lop.tach(f, A / ten, n)
+            if (c.get("den_khoi") or c.get("duoc") or "nen_toi" in c) and cu(A / f"{ten}_khoi.png", f): rut_khoi.anh(f, A / f"{ten}_khoi.png")
+            if len(c.get("den_khoi", [])) > 3: loi(f"cảnh {i + 1}: den_khoi tối đa 3 đèn")
             c["so_lop"] = len(ds()); c.setdefault("may", [[0, 0, 0, 0], [c["den"] - c["tu"], .12, .03, .5]]); kiem_may(i, c)
         elif c["kieu"] == "khac":
             f = tim(da, K, ten, (".jpg", ".png"))
@@ -123,6 +125,9 @@ def xay(da):
         if len(h.get("moc", [])) < len(h["hinh"]) - 1: loi("hat: cần một mốc giây cho mỗi lần đổi hình ('moc')")
         for q in h["hinh"]:
             if q.get("anh"): shutil.copy(tim(da, K, q["anh"], (".png",)), A / f"{q['anh']}.png")
+    for h in K.get("hat_khoi", []):
+        f = tim(da, K, h["anh"], (".png",)); shutil.copy(f, A / f"{h['anh']}.png")
+        if cu(A / f"{h['anh']}_noi.png", f): rut_khoi.noi(f, A / f"{h['anh']}_noi.png")
     lech = [i for i, c in enumerate(canh, 1) if c["kieu"] in ("dia-hinh", "bay") and not c.get("chap_nhan")]
     if lech and co_tranh(K): print(f"CHÚ Ý: phim có tranh mà cảnh {', '.join(map(str, lech))} dựng bằng code, sẽ lạc chất liệu. Xin ảnh cho cảnh đó rồi dùng 'lop'; mưa, sét, lửa, khói, lá phủ lên được")
     # chữ
@@ -139,7 +144,7 @@ def xay(da):
         dong = "".join('<span class="d">' + " ".join(f'<span class="w">{html.escape(z)}</span>' for z in d.split()) + "</span>" for d in q["dong"]); phu = f'<span class="pa">{html.escape(q["phu"])}</span>' if q.get("phu") else ""
         khoi.append(f'  <div class="chu {sang} clip" id="l{i}" style="top:{y}px;font-size:{co}px" data-start="{a:.2f}" data-duration="{ra - a:.2f}" data-track-index="{1 + lp}" data-w="{",".join(map(str, vao))}" data-ra="{ra if ra < DAI else 0}"><div>{dong}{phu}</div></div>')
     if (A / "tieng.wav").exists(): khoi.append(f'  <audio id="a" src="assets/tieng.wav" data-start="0" data-duration="{DAI:g}" data-track-index="9" data-volume="1"></audio>')
-    D = dict(thoi_luong=DAI, hat_giong=K.get("hat_giong", 7), mau=m, canh=canh, hat=K.get("hat", []), vfx=vfx, nen_chu=nen, chuyen=chuyen); (da / "lib/data.js").write_text("export default " + json.dumps(D, ensure_ascii=False), encoding="utf-8")
+    D = dict(thoi_luong=DAI, hat_giong=K.get("hat_giong", 7), mau=m, canh=canh, hat=K.get("hat", []), hat_khoi=K.get("hat_khoi", []), vfx=vfx, nen_chu=nen, chuyen=chuyen); (da / "lib/data.js").write_text("export default " + json.dumps(D, ensure_ascii=False), encoding="utf-8")
     s = (SK / "template/index.html").read_text(encoding="utf-8")
     for a, b in (("{{DAI}}", f"{DAI:g}"), ("{{FPS}}", str(K.get("fps", 24))), ("{{KHOI}}", "\n".join(khoi))): s = s.replace(a, b)
     (da / "index.html").write_text(s, encoding="utf-8"); print(f"Đã dựng {da}/index.html: {len(canh)} cảnh, {DAI:g} giây")
@@ -161,7 +166,7 @@ def xem(da, giay):
 def co_tranh(K): return any(c["kieu"] == "lop" for c in K["canh"])
 
 
-def dau_van(da): K = json.loads((da / "canh.json").read_text(encoding="utf-8")); return hashlib.sha1(json.dumps([K.get(k) for k in ("canh", "mau", "bang_mau", "vfx", "hat")], sort_keys=True).encode()).hexdigest()      # sửa chữ, tiếng thì không phải so lại
+def dau_van(da): K = json.loads((da / "canh.json").read_text(encoding="utf-8")); return hashlib.sha1(json.dumps([K.get(k) for k in ("canh", "mau", "bang_mau", "vfx", "hat", *(["hat_khoi"] if K.get("hat_khoi") else []))], sort_keys=True).encode()).hexdigest()      # sửa chữ, tiếng thì không phải so lại
 
 
 def so(da):

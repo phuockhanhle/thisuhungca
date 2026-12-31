@@ -18,7 +18,7 @@ Ba mẫu chạy được ngay với ảnh trong repo: `examples/sau-boi-canh.jso
 
 ## Chuyển cảnh từ gl-transitions
 
-Có sẵn: `BrushWipe` cọ quét, `InkBleed` mực nở, `WatercolorDissolve` màu nước, `PaperTear` xé giấy, `PaperFold` gấp giấy, `BookFlip` lật trang, `BurnThrough` cháy thủng, `FilmBurn` phim cháy sáng, `FlameWipe` tường lửa, `SmokeDissolve` khói, `SandDrift` cát, `PetalGust` cánh hoa, `CloudDive` lao qua mây, `SkyLanterns` đèn trời, `SplatterWipe` mực bắn, `Woodcut` khắc gỗ.
+Có sẵn: `BrushWipe` cọ quét, `InkBleed` mực nở, `WatercolorDissolve` màu nước, `PaperTear` xé giấy, `PaperFold` gấp giấy, `BookFlip` lật trang, `BurnThrough` cháy thủng, `FilmBurn` phim cháy sáng, `FlameWipe` tường lửa, `SmokeDissolve` khói, `SandDrift` cát, `PetalGust` cánh hoa, `CloudDive` lao qua mây, `SkyLanterns` đèn trời, `SplatterWipe` mực bắn, `Woodcut` khắc gỗ. Của kênh: `GiotNuoc` giọt nước rơi rồi gợn sóng mở cảnh mới (`center`, `top` tính từ góc **dưới** trái; `dai` 2,2–2,8).
 
 Tham số ghi ngay trong `vao`, tên lấy ở đầu file `.glsl`: `{"kieu": "BrushWipe", "dai": 1.2, "strokes": 5, "angle": 12}`. Màu viết mã hex. Muốn kiểu khác: chép file từ [gl-transitions](https://github.com/gl-transitions/gl-transitions) vào `DU_AN/transitions/`. Loại này cần `dai` từ 1,0 trở lên mới kịp nhìn.
 
@@ -62,6 +62,16 @@ Vật vẽ sẵn: `vat-thong`, `vat-tre`, `vat-cau`, `vat-cay`, `vat-cay-kho`, `
 | `net`, `mo` | Kéo nét: `net` là độ sâu đang rõ, 0 xa tới 1 gần, một số hoặc `[[giây, độ sâu], ...]`; `mo` là mức nhoè phần còn lại (2–4) |
 | `lua`, `khoi` | Đặt vào ảnh: `[{x, y, co, sau, rong, tu, het}]`. x y là **chân** lửa, 0–1 từ góc trên trái; `co` là cao so với khung; `sau` độ sâu |
 
+### Đèn chiếu theo khối, đuốc (cảnh `lop`)
+
+| Khoá | Ý nghĩa |
+| --- | --- |
+| `den_khoi` | Đèn thật, tối đa 3: chiếu theo chiều sâu của ảnh, có bóng đổ. `[{x, y, sau, muc, tam, mau, nhay, bong}]`. x y 0–1 từ góc trên trái; `sau` độ sâu của ngọn đèn (0,5–1,1), đặt **trước** vật cần sáng một chút; `muc` 0,7–1,6; `tam` tầm sáng 0,2–0,5; `nhay` mức chập chờn (0 để tắt, dùng cho trăng); `bong` độ đậm bóng đổ. `di: [[giây phim, x, y, sau, muc, tam], ...]` để đèn di chuyển |
+| `nen_toi` | Độ sáng nền trước khi có đèn: một số hoặc `[[giây phim, mức], ...]`. Đêm có lửa 0,7–0,9; đêm trăng 0,4–0,6; đêm đen 0,3 |
+| `duoc` | Đoàn đuốc đi trên mặt tranh: `[{so, duong: [[x, y], ...], tu, den, trai, rong, co, vo, het}]`. Đầu đoàn đi hết `duong` lúc `den`; `trai` là phần đường còn đuốc khi dừng (0,55); `vo: [giây, x, y]` đẩy đuốc dạt ra từ một điểm rồi tắt |
+
+`mo` cũng nhận mốc `[[giây trong cảnh, mức], ...]`.
+
 ## `bay`: bay xuyên cảnh
 
 | Khoá | Ý nghĩa |
@@ -84,6 +94,12 @@ Vật vẽ sẵn: `vat-thong`, `vat-tre`, `vat-cau`, `vat-cay`, `vat-cay-kho`, `
 `tu`, `den`, `hinh` (danh sách `{"chu"}` hoặc `{"anh"}`, kèm `co`, `x`, `y` theo điểm ảnh), `moc` (giây bắt đầu đổi sang hình kế tiếp), `doi` (một lần đổi mất mấy giây), `vo` (giây vỡ tan), `mau`, `nen` (làm tối phía sau).
 
 Hình phải đứng yên ít nhất 1 giây để người xem nhận ra. Ảnh cho hạt: nét sáng trên nền đen, có viền và gân thì mới ra nét.
+
+## `hat_khoi`: hình nổi bằng tàn lửa
+
+Hạt bay lên từ đống lửa, tụ thành hình có chiều sâu, xoay được, rồi tan theo gió. Một phim một hình, dùng làm hình ảnh riêng của tập. Danh sách, mỗi mục: `tu`, `den`, `anh` (nét sáng trên nền đen), `co` (cao, điểm ảnh), `x`, `y` (tâm), `nguon` (nơi tàn lửa bốc lên), `tu_lai` (mấy giây thì tụ xong), `quay: [[giây, độ], ...]` (trong ±35°), `vo` (giây tan), `gio`, `so` (mặc định 60000), `day` (độ dày), `nen` (làm tối phía sau).
+
+Ảnh nguồn: vật rời hẳn khỏi nền, viền sáng liền, không có mặt đất. Vệt đất dưới chân sẽ thành một vạch hạt thẳng.
 
 ## `vfx`
 

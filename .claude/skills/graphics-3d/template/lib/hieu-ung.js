@@ -1,7 +1,7 @@
 // Hiệu ứng ghép được vào mọi cảnh: lửa, khói, thứ rơi và bay, sét. Mỗi hiệu ứng là hàm của t, không có trạng thái giữa hai khung.
 import * as THREE from "./three.module.js";
 const V2=THREE.Vector2,V3=THREE.Vector3;
-const gieo=s=>{let a=(s*2654435761>>>0)||1;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+export const gieo=s=>{let a=(s*2654435761>>>0)||1;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 
 // Lửa: dải màu theo chiều cao, bị nhiễu đẩy lên theo căn bậc hai của độ cao (cách của Fuller và cộng sự 2007, qua mattatz/THREE.Fire). Khói: cột nhiễu cuộn lên, loe dần.
 const TB=`float tb(vec2 p){return abs(n4(p).r-.5)*2.+abs(n4(p*2.03+.37).g-.5)+abs(n4(p*4.1+.71).b-.5)*.5;}`;

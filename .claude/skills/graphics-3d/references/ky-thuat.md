@@ -23,6 +23,13 @@ Bộ máy: `template/lib/may3d.js` (cảnh ảnh, bay, khắc, hạt, chuyển c
 - Mỗi tấm xoay theo góc ngang của máy, tan vào màu sương theo khoảng cách, chân tấm có sương thấp.
 - Đường bay nối bằng Hermite đơn điệu (`track`) để không vọt quá mốc.
 
+## Khối và lửa (`lib/khoi.js`, `scripts/khoi.py`)
+
+- `khoi.py anh` rút hướng mặt (R, G) và độ sâu (B) từ ảnh, thêm nét cọ thành gờ nổi nhẹ. Đèn tính Lambert trên hướng mặt, rồi dò 8 bước về phía đèn để có bóng.
+- `khoi.py noi` thổi phồng hình nét thành khối theo khoảng cách tới viền. Hai phần ba hạt nằm mặt trước, một phần ba mặt sau, nên xoay không thấy bẹt.
+- Số ngẫu nhiên lấy từ `gieo()`. Cảnh không dùng khoá mới thì mã shader không đổi một chữ, phim cũ vẽ lại giống hệt.
+- Làm tối phía sau hạt bằng phép **nhân**, không trộn màu đen: trộn làm lõi lửa hoá xám xanh.
+
 ## Thế giới `dia-hinh`
 
 - Mặt đất là lưới độ cao 384×384 trên 2 km. Núi dùng nhiễu sống núi bẻ cong, rồi thả 90.000 giọt nước cho xói thành khe. Tính một lần lúc tải, khoảng nửa giây.

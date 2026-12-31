@@ -6,8 +6,8 @@ Connector ElevenLabs, model `eleven_v4`, `language_code: vi`. Mỗi bản đọc
 
 | Vai | Mã giọng |
 | --- | --- |
-| Đọc, xướng thơ | `3vgkUMzfIXcZwpDAF4z5` (giọng của kênh) |
-| Bình | `KJmTHSk3TjHp87WObL98` (Ba Lúc) |
+| Đọc, xướng thơ | `3vgkUMzfIXcZwpDAF4z5` (`giong-ke-chuyen-hao-hung`, giọng nhân bản, chỉ có trong tài khoản của kênh) |
+| Bình | `KJmTHSk3TjHp87WObL98` (Bá Lực, tìm "Ba Luc" trong thư viện chung) |
 
 Nếu chạy qua OpenMontage, [profile của bridge](../../../integrations/openmontage/profile.json) chứa cấu hình mới cho vai bình theo yêu cầu người dùng. Hiện mã bình mới trùng mã xướng trong bảng trên; xác nhận nếu muốn hai giọng khác nhau. Không sửa giọng các tập đã thu. Dùng biến môi trường `ELEVENLABS_API_KEY`, không commit API key.
 

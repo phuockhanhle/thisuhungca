@@ -82,11 +82,13 @@ Người phải *hành động* (đi, rút gươm, ngựa phi) thì không kiể
 - **Ba lớp là mặc định.** Tăng lên 4 khi vật ở gần (cọc, giáo) bị kéo dính vào nền. Giảm khi một vật bị cắt đôi.
 - **Màu:** `"bang_mau": "bang-mau.json"` (từ `graphics-image`) làm sương, nước, chữ khắc cùng màu với ảnh, và tô lại cả cảnh `dia-hinh` theo thang mực tới giấy của kênh, chỉ giữ màu nhấn. Không có nó thì `dia-hinh` dùng màu đặt sẵn: đêm xanh, hoàng hôn cam tím.
 - **Trên nền giấy sáng, nhấn bằng một mảng đỏ** (mặt trời, vải), đừng dùng `tia` hay `quang` cao: giấy sẽ cháy trắng.
-- **Chuyển cảnh theo nghĩa:** mất mát thì `PaperTear`, `BurnThrough`; đổi thời gian thì `muc`, `InkBleed`; vẽ ra một nơi mới thì `BrushWipe`, `WatercolorDissolve`; lên cao thì `CloudDive`. Mỗi phim hai kiểu là đủ, còn lại `cat` theo tiếng trống.
+- **Chuyển cảnh theo nghĩa:** mất mát thì `PaperTear`, `BurnThrough`; đổi thời gian thì `muc`, `InkBleed`; vẽ ra một nơi mới thì `BrushWipe`, `WatercolorDissolve`; lên cao thì `CloudDive` (mây trắng xanh, lạc với tranh giấy nâu: chỉ dùng khi phim có tông lạnh). Mỗi phim hai kiểu là đủ, còn lại `cat` theo tiếng trống.
 - **Lửa, khói trên ảnh vẽ:** đặt nhỏ, đúng chỗ ảnh đã có lửa. Màu mặc định đã hạ cho hợp nét mực; tăng nữa là lạc phong cách.
 - **Kéo nét** (`net` và `mo`) hợp với ảnh có người gần và cảnh xa kể thêm chuyện. Kết thúc ở chỗ câu thơ nói tới.
 - **Núi của `dia-hinh` khô hơn núi vẽ tay.** Cần chất tranh mực thì dùng ảnh ChatGPT.
 - `rung` và `loe` chỉ ở một hai cú trống lớn.
+- **Cảnh đêm có lửa, trăng:** dùng `den_khoi` thay cho `den_sang`. Ánh sáng bám theo mặt người và vách núi, đẹp hơn hẳn.
+- **Hình ảnh riêng của tập** (con ngựa, thanh gươm, con thuyền): `hat_khoi`. **Bị vây, hành quân đêm:** `duoc`. **Nước mắt, mưa, sông:** chuyển cảnh `GiotNuoc`.
 
 Kỹ thuật bên trong, cách thêm kiểu cảnh mới và lỗi đã gặp: [references/ky-thuat.md](references/ky-thuat.md). Rút từ repo nào, giấy phép, luật khi rút thêm: [references/nguon-repo.md](references/nguon-repo.md).
 
