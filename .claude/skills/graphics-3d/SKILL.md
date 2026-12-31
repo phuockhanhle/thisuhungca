@@ -25,7 +25,7 @@ Vì sao: tập 4 Bình Ngô đại cáo có 9 cảnh tranh và 3 cảnh code. Ng
 4. `$D xay DU_AN`. Lệnh báo chữ ra ngoài vùng an toàn và máy quay làm lộ mép ảnh. **Mở `assets/<ảnh>_lop.jpg` ra nhìn**: mỗi vật phải nằm trọn trong một lớp.
 5. `$D xem DU_AN 0.5,2,4,...` rồi mở `xem.jpg`. Mỗi cảnh xem khung đầu, khung cuối và giữa lần chuyển cảnh. Rẻ, nên làm nhiều lần. **Chưa xem hết các cảnh thì chưa xuất.**
 6. `$D so DU_AN` rồi mở `so.jpg`: mọi cảnh xếp cạnh nhau, đo màu và độ đậm theo bảng màu của kênh. Cảnh viền đỏ là lệch. **Còn cảnh lệch thì `xuat` không chạy.** Số đo không thấy được nét vẽ: cảnh nào kéo mắt lại vì khác nét, khác chất giấy thì cũng là lệch, dù viền xanh.
-7. `$D xuat DU_AN phim.mp4`. Máy 2 nhân không GPU: cảnh `lop`, `bay` mất khoảng 25–45 giây máy cho mỗi giây phim; `dia-hinh` và kéo nét nặng gấp hai, 18 giây phim mất 25 phút. Giữ tiến trình sống tới khi xong. Máy có GPU thì đặt `CO_GPU=1`.
+7. `$D xuat DU_AN phim.mp4`. Máy không có GPU thì nhờ GitHub dựng: [references/xuat-github.md](references/xuat-github.md). Máy 2 nhân không GPU: cảnh `lop`, `bay` mất khoảng 25–45 giây máy cho mỗi giây phim; `dia-hinh` và kéo nét nặng gấp hai, 18 giây phim mất 25 phút. Giữ tiến trình sống tới khi xong. Máy có GPU thì đặt `CO_GPU=1`.
 
 Cài đặt: [shared/README.md](../shared/README.md).
 

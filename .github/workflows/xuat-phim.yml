@@ -1,0 +1,89 @@
+# Xuất phim graphics-3d trên máy của GitHub: chia phim thành nhiều đoạn, mỗi máy dựng một đoạn, rồi nối lại.
+# Chỉ dựng HÌNH, không có tiếng: giọng đọc không nằm trong repo công khai. Ghép tiếng, logo sau bằng `github.py ghep`.
+# Cách chạy: .claude/skills/graphics-3d/references/xuat-github.md
+name: Xuất phim 3D
+on:
+  push:
+    branches: ['xuat/**']
+    paths: ['.github/xuat.json']
+  workflow_dispatch:
+    inputs:
+      du_an: { description: 'Thư mục có canh.json, ví dụ binh-ngo-dai-cao/ep-04-bamboo', required: true, type: string }
+      fps: { description: 'Số hình mỗi giây', default: '30', type: string }
+      het: { description: 'Chỉ xuất tới giây này để thử. Để trống: cả phim', default: '', type: string }
+permissions:
+  contents: read
+concurrency:
+  group: xuat-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  HF: hyperframes@0.10.71
+jobs:
+  chuan-bi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      doan: ${{ steps.chia.outputs.doan }}
+      fps: ${{ steps.chia.outputs.fps }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install --quiet numpy opencv-python-headless pillow fonttools scipy cairocffi
+      - name: Dựng dự án và chia đoạn
+        id: chia
+        env:
+          DU_AN: ${{ inputs.du_an }}
+          FPS: ${{ inputs.fps }}
+          HET: ${{ inputs.het }}
+        run: python3 .claude/skills/graphics-3d/scripts/github.py chia "$RUNNER_TEMP/phim"
+      - uses: actions/upload-artifact@v4
+        with: { name: du-an, path: '${{ runner.temp }}/phim', retention-days: 1, compression-level: 1, if-no-files-found: error }
+  dung:
+    needs: chuan-bi
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      max-parallel: 20
+      matrix:
+        doan: ${{ fromJSON(needs.chuan-bi.outputs.doan) }}
+    name: Đoạn ${{ matrix.doan.so }} (${{ matrix.doan.tu }}–${{ matrix.doan.den }}s)
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: du-an, path: phim }
+      - name: Cài ffmpeg và trình duyệt
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          npx --yes "$HF" browser ensure
+      - name: Dựng hình
+        env:
+          SO: ${{ matrix.doan.so }}
+          TU: ${{ matrix.doan.tu }}
+          DEN: ${{ matrix.doan.den }}
+          FPS: ${{ needs.chuan-bi.outputs.fps }}
+        run: |
+          mkdir -p ra
+          npx --yes "$HF" render phim --fps "$FPS" --crf 13 --start "$TU" --end "$DEN" --no-browser-gpu --quiet -o "$PWD/ra/$SO.mp4"
+          ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets,width,height -of csv=p=0 "ra/$SO.mp4"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'doan-${{ matrix.doan.so }}', path: ra, retention-days: 1, compression-level: 0, if-no-files-found: error }
+  noi:
+    needs: [chuan-bi, dung]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'doan-*', path: doan, merge-multiple: true }
+      - name: Nối các đoạn và đếm khung
+        env:
+          DOAN: ${{ needs.chuan-bi.outputs.doan }}
+          FPS: ${{ needs.chuan-bi.outputs.fps }}
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          python3 .claude/skills/graphics-3d/scripts/github.py noi doan hinh.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: hinh, path: hinh.mp4, retention-days: 7, compression-level: 0, if-no-files-found: error }
