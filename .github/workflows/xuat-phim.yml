@@ -1,0 +1,99 @@
+# Vẽ phim trên máy của GitHub: chia thành 20 đoạn, 20 máy vẽ cùng lúc, nối lại.
+# Không bấm tay: `github.py gui` đẩy phim lên nhánh tạm xuat/TEN, workflow tự chạy. Không có tiếng trong repo.
+# Hướng dẫn: .claude/skills/graphics-3d/references/xuat-github.md
+name: Vẽ phim
+on:
+  push:
+    branches: ['xuat/**']
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+env:
+  HF: hyperframes@0.10.71
+  PY: numpy opencv-python-headless pillow fonttools scipy cairocffi
+  CONG_CU: .claude/skills/graphics-3d/scripts/github.py
+jobs:
+  chuan-bi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      doan: ${{ steps.chia.outputs.doan }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # trình duyệt, ffmpeg, hyperframes: tải một lần rồi 20 máy dùng chung. Để mỗi máy tự tải thì từng có máy kẹt 5-13 phút
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/hyperframes
+            ~/.npm
+            ~/cong-cu
+          key: cong-cu-1-${{ env.HF }}
+      - run: |
+          npx --yes "$HF" browser ensure
+          [ -x ~/cong-cu/ffmpeg ] || { mkdir -p ~/cong-cu /tmp/ff && cd /tmp/ff && npm install --silent ffmpeg-static@5 ffprobe-static@3 && cp node_modules/ffmpeg-static/ffmpeg node_modules/ffprobe-static/bin/linux/x64/ffprobe ~/cong-cu/; }
+          ~/cong-cu/ffmpeg -version | head -1
+      - run: pip install --quiet $PY
+      - id: chia
+        run: python3 "$CONG_CU" chia "$RUNNER_TEMP/phim"
+      - uses: actions/upload-artifact@v4
+        with: { name: phim, path: '${{ runner.temp }}/phim', retention-days: 1, compression-level: 1, if-no-files-found: error }
+  ve:
+    needs: chuan-bi
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      max-parallel: 20
+      matrix:
+        doan: ${{ fromJSON(needs.chuan-bi.outputs.doan) }}
+    name: Đoạn ${{ matrix.doan.so }} (${{ matrix.doan.tu }}–${{ matrix.doan.den }}s)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: phim, path: phim }
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/hyperframes
+            ~/.npm
+            ~/cong-cu
+          key: cong-cu-1-${{ env.HF }}
+          fail-on-cache-miss: true
+      - run: |
+          echo "$HOME/cong-cu" >> "$GITHUB_PATH"
+          pip install --quiet $PY
+      - env:
+          SO: ${{ matrix.doan.so }}
+          TU: ${{ matrix.doan.tu }}
+          DEN: ${{ matrix.doan.den }}
+        run: python3 "$CONG_CU" ve phim "$SO" "$TU" "$DEN" ra
+      - uses: actions/upload-artifact@v4
+        with: { name: 'doan-${{ matrix.doan.so }}', path: ra, retention-days: 1, compression-level: 0, if-no-files-found: error }
+  noi:
+    needs: [chuan-bi, ve]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'doan-*', path: doan, merge-multiple: true }
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/hyperframes
+            ~/.npm
+            ~/cong-cu
+          key: cong-cu-1-${{ env.HF }}
+          fail-on-cache-miss: true
+      - env:
+          DOAN: ${{ needs.chuan-bi.outputs.doan }}
+        run: |
+          export PATH="$HOME/cong-cu:$PATH"
+          python3 "$CONG_CU" noi doan hinh.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: hinh, path: hinh.mp4, retention-days: 7, compression-level: 0, if-no-files-found: error }
