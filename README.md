@@ -9,6 +9,17 @@ Kịch bản và tư liệu cho các video về lịch sử và thần thoại V
 - [Lĩnh Nam chích quái: 22 kịch bản video](linh-nam-chich-quai/22-kich-ban.md) (dàn ý, phần sử liệu chưa kiểm chứng)
 - [Lĩnh Nam chích quái: 22 kịch bản TikTok](linh-nam-chich-quai/22-kich-ban-tiktok.md) (lời dẫn, chữ trên màn hình và hình cho từng cảnh)
 
+## Ra phim
+
+Đủ ảnh, giọng, cảnh rồi thì một lệnh:
+
+```
+python3 render.py binh-ngo-dai-cao/ep-08-tot-dong           # phim thật
+python3 render.py binh-ngo-dai-cao/ep-08-tot-dong --nhap    # phim nháp, nhanh hơn nhiều
+```
+
+Máy cần Node 22, ffmpeg và các gói Python ở `.claude/skills/shared/README.md`. Có GPU thì tự dùng. Bị ngắt thì chạy lại, khung 3D đã vẽ xong được giữ. Thiếu thành phần nào thì lệnh dừng và báo.
+
 ## Skill
 
 Mở repo bằng Claude Code rồi nói điều mình muốn; Claude tự chọn skill.

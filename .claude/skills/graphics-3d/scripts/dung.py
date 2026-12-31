@@ -5,6 +5,7 @@
   dung.py xay  DU_AN                 đọc canh.json, tách lớp ảnh, sinh index.html. Chạy lại mỗi khi sửa canh.json
   dung.py xem  DU_AN 0.5,2,4         chụp thử các giây này -> DU_AN/xem.jpg
   dung.py so   DU_AN                 xếp mọi cảnh thành một hàng cạnh ảnh chuẩn, đo màu và độ đậm -> DU_AN/so.jpg. Có cảnh lệch thì `xuat` không chạy
+  dung.py nhap DU_AN [RA.mp4]        phim nháp 540×960, 12 hình/giây, để duyệt nhịp và chuyển cảnh trước khi xuất thật
   dung.py xuat DU_AN [RA.mp4]        xuất và nén phim, rồi tự kiểm
 
 Dự án: canh.json, images/ (ảnh nguồn 9:16; ảnh .png nền trong suốt cho cảnh bay), assets/ và lib/ là file sinh ra.
@@ -200,6 +201,25 @@ def so(da):
     if hong: print(f"Chưa xuất được: sửa cảnh {', '.join(map(str, hong))}. Người dùng đã xem và chịu cảnh nào thì thêm \"chap_nhan\": true vào cảnh đó.")
 
 
+def ve_thang(da, ra, ds, fps, co=1):
+    """vẽ các khung số `ds` thành RA/00000.jpg, lấy thẳng từ canvas (ve_khung.mjs). Trả về False nếu máy này không chạy được, để nơi gọi dùng HyperFrames"""
+    if not ds: return True
+    c = os.environ.get("HYPERFRAMES_BROWSER_PATH") or subprocess.run(["npx", "--yes", HF, "browser", "path"], capture_output=True, text=True).stdout.strip().splitlines()[-1:]; c = c if isinstance(c, str) else (c or [""])[0]
+    if not Path(c).exists(): subprocess.run(["npx", "--yes", HF, "browser", "ensure"], capture_output=True); c = (subprocess.run(["npx", "--yes", HF, "browser", "path"], capture_output=True, text=True).stdout.strip().splitlines() or [""])[-1]
+    if not Path(c).exists(): print("không tìm thấy trình duyệt để vẽ thẳng"); return False
+    lenh = " ".join(f'"{x}"' for x in ["node", DAY / "ve_khung.mjs", Path(da).resolve(), Path(ra).resolve(), c, fps, co, "1" if os.environ.get("CO_GPU") else "0"])
+    return subprocess.run(["npx", "--yes", "-p", HF, "-c", lenh], input=" ".join(map(str, ds)), text=True).returncode == 0
+
+
+def nhap(da, ra=None):
+    da = Path(da).resolve(); f = da / "lib/data.js"; cu_ = f.read_text(encoding="utf-8"); gpu = [] if os.environ.get("CO_GPU") else ["--no-browser-gpu"]
+    try:
+        f.write_text(cu_.replace("export default {", 'export default {"co": 0.5, ', 1), encoding="utf-8")
+        subprocess.run(["npx", "--yes", HF, "render", ".", "--fps", "12", "--crf", "18", "-o", "nhap-goc.mp4", *gpu], check=True, cwd=da)
+    finally: f.write_text(cu_, encoding="utf-8")
+    ra = str(ra or da / "nhap.mp4"); subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(da / "nhap-goc.mp4"), "-vf", "scale=540:960:flags=area", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", ra], check=True); (da / "nhap-goc.mp4").unlink(); print("Phim nháp:", ra)
+
+
 def xuat(da, ra=None):
     da = Path(da).resolve(); q = json.loads((da / "so.json").read_text()) if (da / "so.json").exists() else {}
     if q.get("dau_van") != dau_van(da): sys.exit(f"Chưa so cả phim, hoặc cảnh đã đổi từ lần so trước. Chạy: dung.py so {da}")
@@ -210,5 +230,5 @@ def xuat(da, ra=None):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if len(a) < 2 or a[0] not in ("tao", "xay", "xem", "so", "xuat"): sys.exit(__doc__)
+    if len(a) < 2 or a[0] not in ("tao", "xay", "xem", "so", "nhap", "xuat"): sys.exit(__doc__)
     globals()[a[0]](*a[1:])

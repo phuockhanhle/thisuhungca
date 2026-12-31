@@ -36,7 +36,7 @@ Hình do skill `graphics-3d` dựng, ảnh do `graphics-image` xin từ ChatGPT:
 4. **Ảnh** theo `graphics-image`. Rút bảng màu trước, dùng chung cho mọi ảnh và cho `canh.json`.
 5. **Dựng cảnh** theo `graphics-3d`. Mốc `vao` của chữ là mốc giọng cộng giây đặt giọng. Đầu cảnh đặt sớm hơn chữ đầu của câu khoảng 0,3 giây.
 6. **Tiếng:** `python3 $V/tieng.py <dự-án> --giong tho.mp3 --luc 1.2`, rồi `$D xay <dự-án>` một lần để trang nhận file tiếng. Trống, chiêng, đục đá, gió, lửa, sấm tự đặt theo `rung`, `loe`, `khac`, `vao`, `co`, `lua`, `set`. Chỉnh tay bằng khoá `tieng` trong `canh.json` (xem đầu file `tieng.py`).
-7. **Xuất, gắn logo:**
+7. **Xuất, gắn logo:** một lệnh `python3 <gốc repo>/render.py <dự-án>` làm hết (thêm `--nhap` để xem nháp). Hoặc từng bước:
 
    ```
    $D so <dự-án>                              # còn cảnh lệch thì xuat không chạy
