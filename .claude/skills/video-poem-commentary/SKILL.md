@@ -114,7 +114,8 @@ Chuyển ảnh dùng chung được sang `../images/`. Cập nhật BACKLOG và 
 
 ## Điều người dùng đã chốt
 
-- Logo ở góc suốt phim và chữ ký ở cuối, mọi tập.
-- Bình bằng lời kể cho bạn nghe, không văn mẫu. **Một giọng từ đầu tới cuối, câu liền mạch**; không thì thầm, không hét, không chẻ câu ngắn cho kịch tính.
+- **Một giọng từ đầu tới cuối, câu liền mạch.** Không thì thầm, không hét, không chẻ câu ngắn cho kịch tính.
 - Nhạc đúng tình của đoạn: thắng trận thì nhạc khải hoàn, không dùng lại nhạc bi ([am-thanh.md](../shared/am-thanh.md)).
+- Logo ở góc suốt phim và chữ ký ở cuối, mọi tập.
+- Bình bằng lời kể cho bạn nghe, không văn mẫu.
 - Riêng series Bình Ngô đại cáo: **không phải tập nào cũng giải một chữ**. Sáu dạng tập (Trận, Kẻ thù, Đạo nghĩa, Người, Chữ, Xướng) ở đầu `binh-ngo-dai-cao/BACKLOG.md`; chỉ giải chữ khi chữ là điển, và hai tập liền nhau phải khác dạng. Kết tập này dẫn đúng sang tập sau, và kể **mình đã làm gì để có quyền nói câu đó** chứ không chấm đúng sai cho Nguyễn Trãi.
