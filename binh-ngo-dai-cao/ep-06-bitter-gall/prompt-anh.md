@@ -42,4 +42,25 @@ Mục tiêu: bằng hình tượng cờ đã hạ, thấy sự kết thúc của
 
 ## Soát
 
-Chạy `kiem_anh.py` và `bang_mau.py do`. Mở từng ảnh, so với reference; nếu lệch màu chỉnh lại bằng ImageGen rồi đo lại. Không nhận cảnh có chữ lạ, viền, sai tư thế giải phẫu rõ hoặc lệch ý. 
+Chạy `kiem_anh.py` và `bang_mau.py do`. Mở từng ảnh, so với reference; nếu lệch màu chỉnh lại bằng ImageGen rồi đo lại. Không nhận cảnh có chữ lạ, viền, sai tư thế giải phẫu rõ hoặc lệch ý.
+
+---
+
+# Đợt 2: tám ảnh cho phần xướng (29/12/2026)
+
+Vẽ bằng Canva AI, mỗi ảnh kèm một ảnh mẫu của series (`haokiet` cho cảnh ngày, `trai` cho cảnh đêm). Khổ gốc 1080×1920. `loi-rung` và `ruong-nut` đã cân màu bằng `bang_mau.py can`.
+
+Khung prompt chung: chỉ lấy bảng màu, chất giấy và nét cọ từ ảnh mẫu, không chép bố cục; ba lớp xa gần tách bạch; một phần ba trên chừa trời cho chữ; nét cọ khô, mảng mực đọng; không chữ, không dấu triện, không máu, không sét, mưa, khói lớn (code vẽ những thứ đó).
+
+| Ảnh | Mẫu | Cảnh |
+| --- | --- | --- |
+| dung-co | ngày | Hơn chục dân làng Lam Sơn dùng dây kéo cột tre, lá cờ đỏ gạch rách bay trên núi rừng |
+| loi-rung | ngày | Sáu người lội suối đá trong rừng già, người đi đầu chống gậy, cõng chiếu cuộn |
+| duoi-troi | ngày | Một người đứng trên mỏm đá, nắm chặt tay, làng cháy dưới thung lũng, mây giông đè xuống |
+| hoi-the | đêm | Khoảng mười lăm người quỳ quanh lửa trong rừng, tay phải đặt lên ngực, bát và gươm trên chiếu |
+| ruong-nut | ngày | Người đàn ông ôm trán bên gốc cây khô, ruộng nứt nẻ, cán cày gãy |
+| cong-do | ngày | Vòm cổng thành đá đổ nửa, rễ đa phủ, một người đứng nhìn qua vòm |
+| thao-thuc | đêm | Người nằm chiếu mở mắt, trăng rọi qua cửa sổ, sông núi hiện mờ trong sương trên cao |
+| rang-dong | ngày | Thủ lĩnh khoác áo lót đỏ gạch trên đèo, thành xa trên sông, mặt trời mọc |
+
+Tất cả là phỏng dựng. Cảnh hội thề gợi chuyện Lũng Nhai, không dựng đúng số người hay nghi thức có thật.
