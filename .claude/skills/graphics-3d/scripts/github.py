@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Xuất phim trên máy của GitHub khi máy đang dùng không có GPU (iPad, phiên Claude trên web).
 
-  github.py ghep HINH.mp4 TIENG.wav RA.mp4 [--sang]   ghép tiếng vào hình tải về, rồi gắn logo và chữ ký (chạy ở máy mình)
+  github.py ghep HINH.mp4 TIENG.wav RA.mp4            ghép tiếng vào hình tải về, không nén lại hình (chạy ở máy mình)
   github.py chia THU_MUC_RA                           workflow gọi: dựng dự án, chia đoạn
-  github.py noi THU_MUC_DOAN RA.mp4                   workflow gọi: nối các đoạn, đếm khung
+  github.py noi THU_MUC_DOAN RA.mp4                   workflow gọi: nối các đoạn, đếm khung, gắn logo và chữ ký, nén
 
 Cách làm trọn vẹn: references/xuat-github.md"""
 import json, os, shutil, subprocess, sys
 from pathlib import Path
 
-DAY = Path(__file__).resolve().parent; REPO = DAY.parents[3]; MAY = 20      # gói GitHub Free chạy được 20 việc cùng lúc
+DAY = Path(__file__).resolve().parent; REPO = DAY.parents[3]; TS = DAY.parents[1] / "shared/assets"; KET = TS / "chu-ky-cuoi.mp4"; MAY = 20      # gói GitHub Free chạy được 20 việc cùng lúc
 
 
 def loi(s): sys.exit("LỖI: " + s)
@@ -41,16 +41,19 @@ def noi(thu_muc, ra):
     for x, f in zip(d, fs):
         can, co = round((x["den"] - x["tu"]) * fps), dem(f)
         if co != can: loi(f"đoạn {x['so']} có {co} khung, đáng ra {can}: tiếng sẽ lệch hình")
-    ds = Path(thu_muc) / "ds.txt"; ds.write_text("".join(f"file '{f.resolve()}'\n" for f in fs)); subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(ds), "-an", "-c", "copy", "-movflags", "+faststart", str(ra)], check=True)
-    print(f"Đã nối {len(fs)} đoạn: {dem(ra)} khung, {os.path.getsize(ra) / 1e6:.0f} MB")
+    ds = Path(thu_muc) / "ds.txt"; ds.write_text("".join(f"file '{f.resolve()}'\n" for f in fs)); n = sum(dem(f) for f in fs)
+    logo = TS / ("logo-goc-nen-sang.png" if os.environ.get("LOGO") == "sang" else "logo-goc-1080x1920.png")
+    fc = f"[0:v]setsar=1,format=yuv420p[a];[a][1:v]overlay=0:0,format=yuv420p,setpts=N/{fps}/TB[p];[2:v]scale=1080:1920,setsar=1,fps={fps},format=yuv420p[k];[p][k]concat=n=2:v=1:a=0[v]"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(ds), "-i", str(logo), "-i", str(KET), "-filter_complex", fc, "-map", "[v]", "-r", str(fps), "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", str(ra)], check=True)
+    print(f"Đã nối {len(fs)} đoạn: {n} khung phim, {dem(ra) - n} khung chữ ký, {os.path.getsize(ra) / 1e6:.0f} MB")
 
 
-def ghep(hinh, tieng, ra, *co):
+def ghep(hinh, tieng, ra):
     sys.path.insert(0, str(DAY.parents[1] / "shared/scripts")); import cong_cu
-    a, b = cong_cu.dai(hinh), cong_cu.dai(tieng)
-    if abs(a - b) > .1: print(f"CHÚ Ý: hình {a:.2f} giây, tiếng {b:.2f} giây. Phim thử thì không sao, phim thật thì có gì đó sai")
-    tam = str(Path(ra).with_suffix(".tam.mp4")); subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(hinh), "-i", str(tieng), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-t", str(a), tam], check=True)
-    cong_cu.logo(tam, str(ra), *co); os.remove(tam)
+    k = cong_cu.dai(KET); a = cong_cu.dai(hinh) - k; b = cong_cu.dai(tieng)
+    if abs(a - b) > .1: print(f"CHÚ Ý: hình {a:.2f} giây (không kể chữ ký), tiếng {b:.2f} giây. Phim thử thì không sao, phim thật thì có gì đó sai")
+    fc = f"[1:a]aresample=48000,aformat=channel_layouts=stereo,alimiter=limit=0.84:level=0,apad,atrim=duration={a}[p];[2:a]aresample=48000,aformat=channel_layouts=stereo[k];[p][k]concat=n=2:v=0:a=1[t]"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(hinh), "-i", str(tieng), "-i", str(KET), "-filter_complex", fc, "-map", "0:v", "-map", "[t]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(ra)], check=True); cong_cu.kiem(str(ra))
 
 
 if __name__ == "__main__":

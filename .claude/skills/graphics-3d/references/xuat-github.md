@@ -26,16 +26,23 @@ Khi workflow đã nằm trên `main` thì có thể bấm tay: tab **Actions →
 
 ## Lấy phim về
 
-Artifact `hinh` giữ 7 ngày. Workflow tự đếm khung từng đoạn, thiếu một khung là dừng.
+Artifact `hinh` là **phim câm đã có logo và chữ ký**, giữ 7 ngày. Workflow tự đếm khung từng đoạn, thiếu một khung là dừng.
+
+Trên iPad: tab **Actions**, mở lần chạy, cuộn xuống **Artifacts**, bấm `hinh` (phải đăng nhập GitHub). Giải nén trong app Files rồi gửi `hinh.mp4` vào phiên Claude. Phiên Claude trên web thường **không tự tải được** artifact, vì mạng của nó chặn kho lưu của GitHub (`*.blob.core.windows.net`); người dùng có thể cho phép địa chỉ này trong cài đặt claude.ai, mục Capabilities. Đừng tìm cách đi vòng.
+
+Máy tải được thì:
 
 ```
 R=phuockhanhle/thisuhungca
 gh api "repos/$R/actions/runs?branch=xuat/tap-4" --jq '.workflow_runs[0]|[.id,.status,.conclusion]'
 gh api repos/$R/actions/runs/<id>/artifacts --jq '.artifacts[]|[.id,.name,.size_in_bytes]|@tsv'
 gh api repos/$R/actions/artifacts/<id artifact hinh>/zip > hinh.zip && unzip hinh.zip
-python3 .claude/skills/graphics-3d/scripts/github.py ghep hinh.mp4 DU_AN/assets/tieng.wav dang.mp4
 ```
 
-`ghep` nối tiếng, gắn logo, chữ ký, rồi tự kiểm. Phim nền giấy sáng thì thêm `--sang`.
+Ghép tiếng, không nén lại hình:
+
+```
+python3 .claude/skills/graphics-3d/scripts/github.py ghep hinh.mp4 DU_AN/assets/tieng.wav dang.mp4
+```
 
 Nên xuất ở 30 hình/giây vì chữ ký của kênh là 30.
